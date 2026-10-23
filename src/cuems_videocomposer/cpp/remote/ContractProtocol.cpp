@@ -47,6 +47,19 @@ double floatValue(float v) {
     return std::strtod(buf, nullptr);
 }
 
+json colorJson(const ContractOutputColor& c) {
+    return json{
+        {"brightness", floatValue(c.brightness)},
+        {"contrast", floatValue(c.contrast)},
+        {"saturation", floatValue(c.saturation)},
+        {"hue", floatValue(c.hue)},
+        {"gamma", floatValue(c.gamma)},
+        {"lut", c.lut.empty() ? json(nullptr) : json(c.lut)},
+        {"lut_status", c.lutStatus},
+        {"applied", c.applied},
+    };
+}
+
 json modeJson(const ContractMode& m) {
     const auto& t = m.timing;
     return json{
@@ -132,6 +145,7 @@ json stateDoc(const ContractSnapshot& s, bool showLoaded) {
                            {"top", floatValue(o.blendTop)}, {"bottom", floatValue(o.blendBottom)},
                            {"gamma", floatValue(o.blendGamma)}}},
             {"current", o.modeId.empty() ? json(nullptr) : json(o.modeId)},
+            {"color", colorJson(o.color)},
         });
     }
     return json{
@@ -209,6 +223,14 @@ std::string ContractProtocol::handle(const std::string& request, const ContractS
         return ok(id, stateDoc(snapshot, lockPresent(identity.showLockPath)));
     }
     return err(id, "unsupported_op", "unknown op '" + op + "'");
+}
+
+std::vector<std::string> ContractProtocol::caps(bool outputColor) {
+    std::vector<std::string> list = {"report_v1", "mode_timing", "interlace_flag", "gpu_pci"};
+    if (outputColor) {
+        list.push_back("output_color");
+    }
+    return list;
 }
 
 std::string ContractProtocol::hardwareJson(const ContractSnapshot& snapshot) {
