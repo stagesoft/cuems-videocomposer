@@ -21,6 +21,8 @@ except ImportError:
     print("ERROR: python-osc not installed. Install with: pip install python-osc")
     sys.exit(1)
 
+from osc_ready import udp_port_open, wait_for_osc
+
 # Import shared MTC helper
 try:
     from mtc_helper import MTCHelper, MTC_AVAILABLE
@@ -59,6 +61,10 @@ def main():
         print(f"ERROR: Video file not found: {video1}")
         sys.exit(1)
     
+    if udp_port_open(args.osc_port):
+        print(f"ERROR: UDP port {args.osc_port} is already in use, choose another with --osc-port")
+        sys.exit(1)
+    
     # Setup MTC
     mtc_helper = None
     if MTC_AVAILABLE:
@@ -78,6 +84,7 @@ def main():
         str(videocomposer_bin),
         "--osc", str(args.osc_port),
         "--midi", "-1",
+        "--no-splash",
         "--verbose"
     ]
     
@@ -86,17 +93,17 @@ def main():
     # or fall back to DRM/KMS/headless mode if no display server is available
     
     print(f"Starting videocomposer: {' '.join(cmd)}")
-    process = subprocess.Popen(
-        cmd,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
-        text=True,
-        bufsize=1,
-        env=env
-    )
+    # Let the output go to the terminal: nothing reads a pipe here, and a full one
+    # would block the videocomposer
+    process = subprocess.Popen(cmd, env=env)
     
     print(f"Started videocomposer (PID: {process.pid})")
-    time.sleep(3)  # Wait for initialization
+    if not wait_for_osc(process, args.osc_port):
+        process.kill()
+        if mtc_helper:
+            mtc_helper.stop()
+            mtc_helper.cleanup()
+        sys.exit(1)
     
     # Connect OSC
     osc_client = pythonosc.udp_client.SimpleUDPClient('127.0.0.1', args.osc_port)
@@ -130,6 +137,11 @@ def main():
     osc_client.send_message(f"/videocomposer/layer/{cue_id_2}/position", [-100, -100])
     osc_client.send_message(f"/videocomposer/layer/{cue_id_2}/scale", [0.5, 0.5])
     osc_client.send_message(f"/videocomposer/layer/{cue_id_2}/zorder", [2])
+    
+    # A newly loaded layer is hidden until it is told to show
+    print("Showing both layers")
+    osc_client.send_message(f"/videocomposer/layer/{cue_id_1}/visible", [1])
+    osc_client.send_message(f"/videocomposer/layer/{cue_id_2}/visible", [1])
     time.sleep(0.5)
     
     print(f"\n=== Running for {args.duration} seconds with NO continuous OSC updates ===")

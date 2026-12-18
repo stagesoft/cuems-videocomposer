@@ -29,6 +29,8 @@ except ImportError:
     print("ERROR: python-osc not installed. Install with: pip install python-osc")
     sys.exit(1)
 
+from osc_ready import udp_port_open, wait_for_osc
+
 # Import shared MTC helper
 try:
     from mtc_helper import MTCHelper, MTC_AVAILABLE
@@ -41,6 +43,7 @@ except ImportError:
 class DynamicFileManagementTest:
     # Virtual Canvas bounds (two 1920x1080 displays side by side)
     # Total canvas: 3840x1080
+    # Layer positions are pixels from the canvas centre (+x right, +y down)
     CANVAS_WIDTH = 3840
     CANVAS_HEIGHT = 1080
     WINDOW_WIDTH = CANVAS_WIDTH   # For backward compatibility
@@ -73,15 +76,14 @@ class DynamicFileManagementTest:
         scaled_width = self.ASSUMED_VIDEO_WIDTH * scale
         scaled_height = self.ASSUMED_VIDEO_HEIGHT * scale
         
+        # (x, y) is the offset of the layer's centre from the canvas centre
         # Clamp x: ensure layer doesn't go outside left or right
-        x_min = 0
-        x_max = self.WINDOW_WIDTH - scaled_width
-        x = max(x_min, min(x, x_max))
+        x_max = max(0, (self.WINDOW_WIDTH - scaled_width) / 2)
+        x = max(-x_max, min(x, x_max))
         
         # Clamp y: ensure layer doesn't go outside top or bottom
-        y_min = 0
-        y_max = self.WINDOW_HEIGHT - scaled_height
-        y = max(y_min, min(y, y_max))
+        y_max = max(0, (self.WINDOW_HEIGHT - scaled_height) / 2)
+        y = max(-y_max, min(y, y_max))
         
         return x, y
         
@@ -152,6 +154,10 @@ class DynamicFileManagementTest:
             print(f"ERROR: videocomposer not found at {self.videocomposer_bin}")
             return False
         
+        if udp_port_open(self.osc_port):
+            print(f"ERROR: UDP port {self.osc_port} is already in use, choose another with --osc-port")
+            return False
+        
         cmd = [str(self.videocomposer_bin)]
         
         # Don't add video file - we'll load via OSC
@@ -160,6 +166,9 @@ class DynamicFileManagementTest:
         
         # Add MIDI port for MTC (use -1 for autodetect)
         cmd.extend(["--midi", "-1"])
+        
+        # Start without the splash screen
+        cmd.append("--no-splash")
         
         # Add verbose for debugging
         cmd.append("--verbose")
@@ -182,7 +191,9 @@ class DynamicFileManagementTest:
             
             print(f"Started videocomposer (PID: {self.videocomposer_process.pid})")
             print(f"OSC port: {self.osc_port}")
-            time.sleep(3)  # Give it time to initialize
+            if not wait_for_osc(self.videocomposer_process, self.osc_port):
+                self.videocomposer_process.kill()
+                return False
             return True
             
         except Exception as e:
@@ -280,8 +291,8 @@ class DynamicFileManagementTest:
         
         Uses Virtual Canvas coordinates for multi-display setup:
         - Canvas is 3840x1080 (two 1920x1080 displays side by side)
-        - Display 1 (eDP-1): X 0-1919
-        - Display 2 (HDMI-A-1): X 1920-3839
+        - Positions count from the canvas centre: display 1 is centred at x=-960,
+          display 2 at x=+960
         """
         print(f"\n=== Test: Image controls for layer {layer_num} (second {second}) ===")
         print(f"Cue ID: {cue_id}")
@@ -290,8 +301,8 @@ class DynamicFileManagementTest:
         # Layers positioned to appear on BOTH displays
         if layer_num == 1:
             # Layer 1: Center of Display 1 (left monitor)
-            position_x = 960   # Center of first 1920px (display 1)
-            position_y = 540   # Center vertically
+            position_x = -960  # Center of display 1 (left half of the canvas)
+            position_y = 0     # Center vertically
             opacity = 0.9
             scale = 0.8  # 80% scale - larger to be visible
             rotation = 0.0
@@ -309,8 +320,8 @@ class DynamicFileManagementTest:
             ]
         elif layer_num == 2:
             # Layer 2: Center of Display 2 (right monitor)
-            position_x = 2880  # Center of second 1920px (1920 + 960 = 2880)
-            position_y = 540   # Center vertically
+            position_x = 960   # Center of display 2 (right half of the canvas)
+            position_y = 0     # Center vertically
             opacity = 0.9
             scale = 0.8  # 80% scale - larger to be visible
             rotation = 0.0
@@ -328,8 +339,8 @@ class DynamicFileManagementTest:
             ]
         else:  # layer_num == 3
             # Layer 3: Spanning both displays (centered at boundary)
-            position_x = 1920  # Exactly at the boundary between displays
-            position_y = 540   # Center vertically
+            position_x = 0     # Canvas centre: the boundary between displays
+            position_y = 0     # Center vertically
             opacity = 0.9
             scale = 1.0  # Full scale - spans both displays
             rotation = 0.0
@@ -412,14 +423,14 @@ class DynamicFileManagementTest:
             # Use very small thresholds to allow smooth interpolation
             
             # Layer 1 adjustments (on Display 1 - left monitor)
-            # Virtual Canvas: 3840x1080, Display 1 is X 0-1919
+            # Virtual Canvas: 3840x1080, Display 1 is centred at x=-960
             # Scale: smooth oscillation between 0.7 and 0.9
             scale1 = 0.7 + 0.2 * (0.5 + 0.5 * sin_val2)  # Scale: 0.7-0.9
             
             # Position: move in a smooth circular pattern on Display 1
             radius = 200  # Larger radius for bigger canvas
-            center_x1 = 960  # Center of display 1
-            center_y1 = 540  # Center vertically
+            center_x1 = -960  # Center of display 1
+            center_y1 = 0  # Center vertically
             x1 = center_x1 + radius * math.cos(progress * math.pi)
             y1 = center_y1 + radius * 0.5 * math.sin(progress * math.pi)  # Less vertical movement
             # Send position as FLOATS for sub-pixel smoothness
@@ -443,14 +454,14 @@ class DynamicFileManagementTest:
             prev_values['rotation1'] = rotation1
             
             # Layer 2 adjustments (on Display 2 - right monitor)
-            # Virtual Canvas: 3840x1080, Display 2 is X 1920-3839
+            # Virtual Canvas: 3840x1080, Display 2 is centred at x=+960
             # Scale: smooth oscillation (between 0.7 and 0.9 - same as layer 1)
             scale2 = 0.7 + 0.2 * (0.5 + 0.5 * -sin_val2)  # Scale: 0.7-0.9
             
             # Position: move in opposite circular pattern on Display 2
             radius2 = 200  # Larger radius for bigger canvas
-            center_x2 = 2880  # Center of display 2 (1920 + 960)
-            center_y2 = 540  # Center vertically
+            center_x2 = 960  # Center of display 2
+            center_y2 = 0  # Center vertically
             x2 = center_x2 + radius2 * -math.cos(progress * 0.8 * math.pi)
             y2 = center_y2 + radius2 * 0.5 * -math.sin(progress * 0.8 * math.pi)
             # Send position as FLOATS for sub-pixel smoothness
@@ -480,8 +491,8 @@ class DynamicFileManagementTest:
                 
                 # Position: figure-8 pattern at the display boundary (spans both)
                 radius3 = 300  # Larger radius
-                center_x3 = 1920  # At the boundary between displays
-                center_y3 = 540
+                center_x3 = 0  # At the boundary between displays
+                center_y3 = 0
                 x3 = center_x3 + radius3 * math.sin(progress * 2 * math.pi)
                 y3 = center_y3 + radius3 * 0.3 * math.sin(progress * 4 * math.pi)
                 self.send_osc(f"/videocomposer/layer/{cue_id_3}/position", float(x3), float(y3), verbose=False)
@@ -535,9 +546,9 @@ class DynamicFileManagementTest:
     def reset_and_distribute_layers(self, cue_id_1, cue_id_2, cue_id_3=None, duration=10):
         """Progressively reset rotation, set scale to 80%, and distribute layers across Virtual Canvas.
         
-        Virtual Canvas coordinates: 3840x1080 (two 1920x1080 displays)
-        - Display 1: X 0-1919
-        - Display 2: X 1920-3839
+        Virtual Canvas: 3840x1080 (two 1920x1080 displays), positions from its centre
+        - Display 1: centred at x=-960
+        - Display 2: centred at x=+960
         """
         print(f"\n=== Reset and Distribute Layers ({duration} seconds) ===")
         print("Resetting rotation to 0, setting scale to 80%, and distributing layers across both displays...")
@@ -549,15 +560,15 @@ class DynamicFileManagementTest:
         if cue_id_3:
             # 3 layers: one on each display, one spanning both
             target_positions = [
-                (960, 540),      # Layer 1: Center of display 1
-                (2880, 540),     # Layer 2: Center of display 2
-                (1920, 540),     # Layer 3: Spanning both (at boundary)
+                (-960, 0),       # Layer 1: Center of display 1
+                (960, 0),        # Layer 2: Center of display 2
+                (0, 0),          # Layer 3: Spanning both (at boundary)
             ]
         else:
             # 2 layers: one on each display
             target_positions = [
-                (960, 540),      # Layer 1: Center of display 1
-                (2880, 540),     # Layer 2: Center of display 2
+                (-960, 0),       # Layer 1: Center of display 1
+                (960, 0),        # Layer 2: Center of display 2
             ]
         
         start_time = time.time()
@@ -569,12 +580,12 @@ class DynamicFileManagementTest:
         # Store initial values (we'll interpolate from these)
         # Starting from progressive_image_adjustments end state
         initial_values = {
-            'rotation1': 15.0, 'scale1': 0.8, 'x1': 960, 'y1': 400,
-            'rotation2': -10.0, 'scale2': 0.8, 'x2': 2880, 'y2': 400,
+            'rotation1': 15.0, 'scale1': 0.8, 'x1': -960, 'y1': -140,
+            'rotation2': -10.0, 'scale2': 0.8, 'x2': 960, 'y2': -140,
         }
         if cue_id_3:
             initial_values.update({
-                'rotation3': 20.0, 'scale3': 1.0, 'x3': 1920, 'y3': 540,
+                'rotation3': 20.0, 'scale3': 1.0, 'x3': 0, 'y3': 0,
             })
         
         while time.time() - start_time < duration:
@@ -647,8 +658,8 @@ class DynamicFileManagementTest:
         last_log_time = start_time
         log_interval = 2.0
         
-        # Assume layer size for corner calculations (normalized 0-1 coordinates)
-        # Corners are: corner1 (top-left), corner2 (top-right), corner3 (bottom-right), corner4 (bottom-left)
+        # Each corner value is an offset from the undeformed corner (0 = no deformation);
+        # the layer spans -1..+1, so 0.1 moves a corner by 5 % of its width or height
         # Format: x1, y1, x2, y2, x3, y3, x4, y4
         
         while time.time() - start_time < duration:
@@ -662,29 +673,28 @@ class DynamicFileManagementTest:
             cos_val2 = math.cos(progress * 1.5 * math.pi)
             
             # Layer 1: Wave distortion
-            # Corners in normalized coordinates (0.0-1.0)
-            corner1_x = 0.0 + 0.1 * sin_val  # Top-left
-            corner1_y = 0.0 + 0.1 * cos_val
-            corner2_x = 1.0 + 0.1 * -sin_val  # Top-right
-            corner2_y = 0.0 + 0.1 * cos_val2
-            corner3_x = 1.0 + 0.1 * sin_val2  # Bottom-right
-            corner3_y = 1.0 + 0.1 * -cos_val
-            corner4_x = 0.0 + 0.1 * -sin_val2  # Bottom-left
-            corner4_y = 1.0 + 0.1 * cos_val2
+            corner1_x = 0.1 * sin_val
+            corner1_y = 0.1 * cos_val
+            corner2_x = 0.1 * -sin_val
+            corner2_y = 0.1 * cos_val2
+            corner3_x = 0.1 * sin_val2
+            corner3_y = 0.1 * -cos_val
+            corner4_x = 0.1 * -sin_val2
+            corner4_y = 0.1 * cos_val2
             
             self.send_osc(f"/videocomposer/layer/{cue_id_1}/corners",
                          corner1_x, corner1_y, corner2_x, corner2_y,
                          corner3_x, corner3_y, corner4_x, corner4_y, verbose=False)
             
             # Layer 2: Different pattern
-            corner1_x = 0.0 + 0.15 * cos_val
-            corner1_y = 0.0 + 0.15 * sin_val2
-            corner2_x = 1.0 + 0.15 * -cos_val2
-            corner2_y = 0.0 + 0.15 * -sin_val
-            corner3_x = 1.0 + 0.15 * sin_val
-            corner3_y = 1.0 + 0.15 * cos_val
-            corner4_x = 0.0 + 0.15 * -sin_val2
-            corner4_y = 1.0 + 0.15 * -cos_val2
+            corner1_x = 0.15 * cos_val
+            corner1_y = 0.15 * sin_val2
+            corner2_x = 0.15 * -cos_val2
+            corner2_y = 0.15 * -sin_val
+            corner3_x = 0.15 * sin_val
+            corner3_y = 0.15 * cos_val
+            corner4_x = 0.15 * -sin_val2
+            corner4_y = 0.15 * -cos_val2
             
             self.send_osc(f"/videocomposer/layer/{cue_id_2}/corners",
                          corner1_x, corner1_y, corner2_x, corner2_y,
@@ -692,14 +702,14 @@ class DynamicFileManagementTest:
             
             # Layer 3: If provided
             if cue_id_3:
-                corner1_x = 0.0 + 0.12 * sin_val2
-                corner1_y = 0.0 + 0.12 * -cos_val
-                corner2_x = 1.0 + 0.12 * cos_val2
-                corner2_y = 0.0 + 0.12 * sin_val
-                corner3_x = 1.0 + 0.12 * -sin_val
-                corner3_y = 1.0 + 0.12 * cos_val2
-                corner4_x = 0.0 + 0.12 * -cos_val
-                corner4_y = 1.0 + 0.12 * -sin_val2
+                corner1_x = 0.12 * sin_val2
+                corner1_y = 0.12 * -cos_val
+                corner2_x = 0.12 * cos_val2
+                corner2_y = 0.12 * sin_val
+                corner3_x = 0.12 * -sin_val
+                corner3_y = 0.12 * cos_val2
+                corner4_x = 0.12 * -cos_val
+                corner4_y = 0.12 * -sin_val2
                 
                 self.send_osc(f"/videocomposer/layer/{cue_id_3}/corners",
                              corner1_x, corner1_y, corner2_x, corner2_y,
