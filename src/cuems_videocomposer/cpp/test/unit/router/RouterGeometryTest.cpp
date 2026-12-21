@@ -161,8 +161,7 @@ UNIT_TEST(router_pan_moves_the_half_width_window_and_stays_inside) {
     return true;
 }
 
-UNIT_XFAIL(router_pan_sent_before_the_load_completes_is_kept,
-           "with no input yet the offset is clamped against width 0, so the pan is lost") {
+UNIT_TEST(router_pan_sent_before_the_load_completes_is_kept) {
     Rig rig;
     VideoLayer* a = rig.addLayer("a");
     // §4.2: layer commands may be sent right after layer/load, before loading finishes

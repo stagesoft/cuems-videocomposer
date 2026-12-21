@@ -143,8 +143,7 @@ UNIT_TEST(router_registered_commands_are_routed) {
     return true;
 }
 
-UNIT_XFAIL(router_address_without_separator_is_not_a_command,
-           "\"/videocomposerreset\" is run as \"reset\": the prefix is stripped without its slash") {
+UNIT_TEST(router_address_without_separator_is_not_a_command) {
     Rig rig;
     rig.addLayer("a");
     captureLog([&] { rig.router->routeCommand("/videocomposerreset", {}); });
