@@ -466,7 +466,7 @@ UNIT_TEST(canvas_multi_sinks_receive_the_canvas_when_capture_is_on) {
     layer->update();
     TEST_ASSERT(layers.addLayer(std::move(layer)) >= 0);
     pair.renderer.render(&layers);
-    frames.clear();  // the very first hand-out is the defect canvas_virtual_first_async_capture_has_no_result
+    TEST_ASSERT(frames.empty());  // nothing has been read into the other buffer yet
     pair.renderer.render(&layers);
     TEST_ASSERT_EQ(frames.size(), static_cast<size_t>(1));
     TEST_ASSERT_EQ(frames[0].width, 64);
@@ -482,8 +482,7 @@ UNIT_TEST(canvas_multi_sinks_receive_the_canvas_when_capture_is_on) {
     return true;
 }
 
-UNIT_XFAIL(canvas_multi_capture_resolution_is_honoured,
-           "setCaptureResolution() (output/capture enable <w> <h>) is stored and never used") {
+UNIT_TEST(canvas_multi_capture_resolution_is_honoured) {
     CANVAS_REQUIRE_GL();
     Pair pair;
     TEST_ASSERT(pair.setUp());

@@ -381,13 +381,14 @@ void MultiOutputRenderer::captureForVirtualOutputs() {
     }
     
     // Start async capture from canvas (double-buffered PBO)
-    canvas_->startAsyncCapture();
+    const bool scaled = captureWidth_ > 0 && captureHeight_ > 0;
+    canvas_->startAsyncCapture(scaled ? captureWidth_ : 0, scaled ? captureHeight_ : 0);
     
     // Check if previous capture is ready
     if (canvas_->isAsyncCaptureReady()) {
         // Allocate frame data
-        int width = canvas_->getWidth();
-        int height = canvas_->getHeight();
+        int width = scaled ? captureWidth_ : canvas_->getWidth();
+        int height = scaled ? captureHeight_ : canvas_->getHeight();
         size_t bufferSize = static_cast<size_t>(width * height * 4);
         
         FrameData frame;
