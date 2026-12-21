@@ -169,8 +169,9 @@ void main() {
     float y = texture(uTexY, vTexCoord).r;
     vec2 uv = texture(uTexUV, vTexCoord).rg;
     
-    // YUV values are in range [0, 1], adjust to standard range
-    vec3 yuv = vec3(y - 0.0625, uv.r - 0.5, uv.g - 0.5);
+    // The planes are video range (Y 16-235, chroma 16-240): expand, so that white is 255
+    vec3 yuv = (vec3(y, uv.r, uv.g) - vec3(16.0, 128.0, 128.0) / 255.0)
+               * vec3(255.0 / 219.0, 255.0 / 224.0, 255.0 / 224.0);
     
     // Convert to RGB
     vec3 rgb = yuv2rgb * yuv;
@@ -217,8 +218,9 @@ void main() {
     float u = texture(uTexU, vTexCoord).r;
     float v = texture(uTexV, vTexCoord).r;
     
-    // YUV values are in range [0, 1], adjust to standard range
-    vec3 yuv = vec3(y - 0.0625, u - 0.5, v - 0.5);
+    // The planes are video range (Y 16-235, chroma 16-240): expand, so that white is 255
+    vec3 yuv = (vec3(y, u, v) - vec3(16.0, 128.0, 128.0) / 255.0)
+               * vec3(255.0 / 219.0, 255.0 / 224.0, 255.0 / 224.0);
     
     // Convert to RGB
     vec3 rgb = yuv2rgb * yuv;

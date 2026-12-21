@@ -299,8 +299,7 @@ UNIT_TEST(render_yuv_frames_are_upright_and_take_opacity_colour_and_warp) {
     return true;
 }
 
-UNIT_XFAIL(render_yuv_video_white_reaches_full_white,
-           "the YUV shaders remove the 16 offset but do not expand the video range: white (Y=235) shows as 219") {
+UNIT_TEST(render_yuv_video_white_reaches_full_white) {
     RENDER_RIG(rig, 32, 32);
     GPUTextureFrameBuffer frame;
     TEST_ASSERT(nv12(frame, flat(235), 128, 128));
