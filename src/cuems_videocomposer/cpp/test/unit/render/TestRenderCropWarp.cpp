@@ -215,8 +215,7 @@ UNIT_TEST(render_corners_warp_gpu_frames) {
 
 // A square picture on a 2:1 output occupies columns 32..96. Moving only its top right corner must leave the
 // other three where they are.
-UNIT_XFAIL(render_corner_offset_on_a_pillarboxed_layer_leaves_the_other_corners,
-           "the homography is built on the fitted quad but applied to the unit quad: other corners move too") {
+UNIT_TEST(render_corner_offset_on_a_pillarboxed_layer_leaves_the_other_corners) {
     RENDER_RIG(rig, 128, 64);
     Still still(solid(64, 64, kRed));
     setCorners(still.props(), {0, 0, 0, 0, -0.5f, -0.5f, 0, 0});

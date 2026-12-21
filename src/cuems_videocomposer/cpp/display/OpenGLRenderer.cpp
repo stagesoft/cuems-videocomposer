@@ -748,11 +748,12 @@ bool OpenGLRenderer::renderLayer(const VideoLayer* layer) {
             
             // Handle corner deformation
             if (props.cornerDeform.enabled) {
+                // In unit-quad space: the vertex shader applies this before uMVP scales to the fitted size
                 Point src[4], dst[4];
-                src[0].x = -quad_x; src[0].y = -quad_y;
-                src[1].x = quad_x;  src[1].y = -quad_y;
-                src[2].x = quad_x;  src[2].y = quad_y;
-                src[3].x = -quad_x; src[3].y = quad_y;
+                src[0].x = -1.0f; src[0].y = -1.0f;
+                src[1].x = 1.0f;  src[1].y = -1.0f;
+                src[2].x = 1.0f;  src[2].y = 1.0f;
+                src[3].x = -1.0f; src[3].y = 1.0f;
                 
                 for (int i = 0; i < 4; ++i) {
                     dst[i].x = src[i].x + props.cornerDeform.corners[i * 2];
@@ -1131,16 +1132,16 @@ bool OpenGLRenderer::renderLayerFromGPU(const GPUTextureFrameBuffer& gpuFrame, c
         
         // Handle corner deformation (homography warping) - works with all shader types
         if (properties.cornerDeform.enabled) {
-            // Calculate source corners (base quad before warping)
+            // Source corners in unit-quad space: the vertex shader applies this before uMVP scales to the fit
             Point src[4];
-            src[0].x = -quad_x;
-            src[0].y = -quad_y;
-            src[1].x = quad_x;
-            src[1].y = -quad_y;
-            src[2].x = quad_x;
-            src[2].y = quad_y;
-            src[3].x = -quad_x;
-            src[3].y = quad_y;
+            src[0].x = -1.0f;
+            src[0].y = -1.0f;
+            src[1].x = 1.0f;
+            src[1].y = -1.0f;
+            src[2].x = 1.0f;
+            src[2].y = 1.0f;
+            src[3].x = -1.0f;
+            src[3].y = 1.0f;
             
             // Calculate destination corners (with deformation offsets)
             Point dst[4];
@@ -1584,22 +1585,19 @@ void OpenGLRenderer::computeMVPMatrix(float* mvp, float x, float y, float width,
     mvp[0] = scaleX;   // Scale X
     mvp[5] = scaleY;   // Scale Y
     
-    // Rotation (around Z axis)
+    // Rotation (around Z axis). It turns the scaled picture in pixel space: normalised device coordinates
+    // are not square on a non-square target, so the cross terms carry the target's aspect.
     if (props.rotation != 0.0f) {
         float rad = props.rotation * M_PI / 180.0f;
         float cosR = std::cos(rad);
         float sinR = std::sin(rad);
+        const float aspect = (viewportWidth_ > 0 && viewportHeight_ > 0)
+            ? static_cast<float>(viewportWidth_) / viewportHeight_ : 1.0f;
         
-        // Combine scale and rotation
-        float m00 = scaleX * cosR;
-        float m01 = scaleX * (-sinR);
-        float m10 = scaleY * sinR;
-        float m11 = scaleY * cosR;
-        
-        mvp[0] = m00;
-        mvp[1] = m10;
-        mvp[4] = m01;
-        mvp[5] = m11;
+        mvp[0] = scaleX * cosR;
+        mvp[1] = scaleX * sinR * aspect;
+        mvp[4] = -scaleY * sinR / aspect;
+        mvp[5] = scaleY * cosR;
     }
     
     // Translation

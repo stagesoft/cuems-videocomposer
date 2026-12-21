@@ -393,8 +393,7 @@ UNIT_TEST(render_framebuffer_hap_q_alpha_holds_colour_and_alpha) {
     return true;
 }
 
-UNIT_XFAIL(render_framebuffer_moved_from_one_can_be_used_again,
-           "a move leaves hasStorage_ set on the source: its next HAP texture is updated in place with no storage") {
+UNIT_TEST(render_framebuffer_moved_from_one_can_be_used_again) {
     RENDER_REQUIRE_GL();
     drainGlErrors();
     const std::vector<uint8_t> data(32, 0);
@@ -410,8 +409,7 @@ UNIT_XFAIL(render_framebuffer_moved_from_one_can_be_used_again,
 }
 
 // A 12 pixel wide picture has 6 pixel wide chroma rows.
-UNIT_XFAIL(render_framebuffer_unpadded_chroma_rows_of_any_width,
-           "the plane upload leaves GL_UNPACK_ALIGNMENT at 4: tight rows whose width is no multiple of 4 are skewed") {
+UNIT_TEST(render_framebuffer_unpadded_chroma_rows_of_any_width) {
     RENDER_REQUIRE_GL();
     GPUTextureFrameBuffer buffer;
     TEST_ASSERT(buffer.allocateMultiPlane(frameInfo(12, 8), TexturePlaneType::YUV_420P));
