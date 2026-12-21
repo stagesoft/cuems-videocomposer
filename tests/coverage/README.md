@@ -31,7 +31,8 @@ $t build && $t unit && $t media && $t e2e && $t report
 Results go to `/var/lib/cuems-coverage/results`: four CSV and text tables, the logs, `cases.json` and `meta.txt`.
 `unit-original` is the release's own test program alone; `unit` adds the extended tests of
 `src/cuems_videocomposer/cpp/test/unit/` (see its README). Those also need `libegl-mesa0` and `libgl1-mesa-dri`.
-Do not commit them to this repository.
+Do not commit that folder as it is; records worth keeping go in
+`results/`, each with a README saying what it does and does not show.
 
 `$t e2e --only c02 c05 --no-sweep` runs part of the stage, for trying things out. A counted run takes all of it.
 
@@ -53,7 +54,8 @@ The compositor does not handle SIGTERM, so `systemctl stop` would lose the count
 
 ## Not tested yet
 
-The end-to-end stage on the bench (service override, the cases, restore) has **not been run**. Tried so far: `check`,
+The end-to-end stage on the bench (service override, the cases, restore) has **not been run**. The unit stage has been
+run on an FP530, by hand: `results/2026-12-21-fp530-unit/`. Tried so far: `check`,
 `build`, `unit`, `media`, `e2e-local` and `report` in a Debian 12 container without NDI, and `stop.py` under a user
 systemd unit with a stand-in process.
 

@@ -41,5 +41,5 @@ from the documentation rather than from what the code returns. Tests run in one 
 
 ## Not covered
 
-The DRM output code, which needs a display card or a stand-in `libdrm`. Never run on a real GPU, on an FP530, or
-built with the NDI SDK.
+The DRM output code, which needs a display card or a stand-in `libdrm`. Run on an FP530 on 2026-12-21. Built with
+the NDI SDK only for coverage, where the one test that would search the network skips itself.

@@ -13,19 +13,21 @@ The criterion written on 2026-12-18, before the first measurement, was: lines of
 That result stands.** This is a second criterion, added after the result was known, that also counts lines executed by
 running the program. Reports must give both and say which is which.
 
-**Results already seen.** All from a container without a display card and without NDI, compositor on the X11 backend:
+**Results already seen.** The first three are from a container without a display card and without NDI, compositor on the
+X11 backend. The last is the unit stage alone on an FP530, NDI enabled ([record](results/2026-12-21-fp530-unit/README.md)):
 
 | When | What ran end to end | Unit | End-to-end | Combined |
 |---|---|---|---|---|
 | 2026-12-19 | short smoke run, before 45 % was proposed here | 27.7 % | 15.5 % | 37.7 % |
 | 2026-12-20 | this folder's sweep (`e2e-local`), before approval | 27.7 % | 33.2 % | 47.1 % |
 | 2026-12-21 | the same, with the extended unit tests added to the unit stage | 48.4 % | 33.2 % | 56.8 % |
+| 2026-12-21 | unit stage on an FP530 (release's tests alone: 27.7 %) | 47.9 % | not run | not run |
 
 The extended unit tests (`cpp/test/unit/`) were written **after** the 27.1 % result was known. With them the unit figure
-alone is above 45 % in this container. They do not change the result of the original criterion, which was measured with
+alone is above 45 %, in the container and on an FP530. They do not change the result of the original criterion, which was measured with
 the release's own tests.
 **So the proposed threshold is already exceeded in development, and passing it on the bench would show little by
-itself.** The bench figure is not known: it runs the DRM path and the cases, and does not run the X11 code. Whoever
+itself.** The end-to-end figure on the bench is not known: it runs the DRM path and the cases, and does not run the X11 code. Whoever
 approves this file chooses: keep 45 %, set a higher value, or report the figures with no threshold.
 
 ## Measure
