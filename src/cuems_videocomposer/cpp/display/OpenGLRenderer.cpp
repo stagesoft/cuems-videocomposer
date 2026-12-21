@@ -242,7 +242,9 @@ void OpenGLRenderer::uploadCpuFrame(int layerId, LayerTextureCache& cache, const
     using Clock = std::chrono::steady_clock;
     const int width = cache.width;
     const int height = cache.height;
-    const size_t dataSize = static_cast<size_t>(width) * height * 4;  // BGRA
+    const size_t dataSize = static_cast<size_t>(width) * height * 4;
+    // RGBA32 sources (live FFmpeg inputs, HAP decoded on the CPU) store red first, the others blue first
+    const GLenum order = frame.info().format == PixelFormat::RGBA32 ? GL_RGBA : GL_BGRA;
     const Clock::time_point t0 = cpuUploadStatsEnabled_ ? Clock::now() : Clock::time_point();
 
     // Stage THIS draw's frame: orphan the store (the GL keeps the old one alive for any pending read, so
@@ -269,9 +271,9 @@ void OpenGLRenderer::uploadCpuFrame(int layerId, LayerTextureCache& cache, const
     if (d.directFromCpu) {
         // The data pointer is client memory only with no unpack buffer bound.
         glBindBuffer(GL_PIXEL_UNPACK_BUFFER, 0);
-        glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, width, height, GL_BGRA, GL_UNSIGNED_BYTE, frame.data());
+        glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, width, height, order, GL_UNSIGNED_BYTE, frame.data());
     } else {
-        glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, width, height, GL_BGRA, GL_UNSIGNED_BYTE, nullptr);  // offset 0
+        glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, width, height, order, GL_UNSIGNED_BYTE, nullptr);  // offset 0
         glBindBuffer(GL_PIXEL_UNPACK_BUFFER, 0);
     }
 
@@ -379,13 +381,18 @@ bool OpenGLRenderer::bindGPUTexture(const GPUTextureFrameBuffer& gpuFrame) {
     
     // CRITICAL: Disable GL_TEXTURE_RECTANGLE_ARB before enabling GL_TEXTURE_2D
     // Having both enabled simultaneously causes rendering issues
-    glDisable(GL_TEXTURE_RECTANGLE_ARB);
+    // (fixed-function state, as the calls below: GL errors in a core profile)
+    if (!isCoreProfile_) {
+        glDisable(GL_TEXTURE_RECTANGLE_ARB);
+    }
     
     // CRITICAL: Ensure we're using texture unit 0 for shader-based rendering
     // Without this, the texture may be bound to the wrong unit
     glActiveTexture(GL_TEXTURE0);
     
-    glEnable(target);
+    if (!isCoreProfile_) {
+        glEnable(target);
+    }
     glBindTexture(target, textureId);
     
     // Set texture parameters
@@ -397,7 +404,9 @@ bool OpenGLRenderer::bindGPUTexture(const GPUTextureFrameBuffer& gpuFrame) {
     // Set texture environment mode
     // GL_REPLACE: Use texture color directly (ignores vertex color, preserves texture alpha)
     // This is appropriate for video textures where we want the exact texture colors
-    glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
+    if (!isCoreProfile_) {
+        glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
+    }
     
     // Update texture dimensions for rendering
     const FrameInfo& info = gpuFrame.info();
@@ -565,21 +574,29 @@ void OpenGLRenderer::applyBlendMode(const VideoLayer* layer) {
 }
 
 void OpenGLRenderer::applyBlendModeFromProps(const LayerProperties& props) {
+    // The alpha factors (ZERO, ONE) leave the target's alpha as cleared: it stays opaque, so the master
+    // pass and the captures do not blend a translucent layer in twice.
     switch (props.blendMode) {
         case LayerProperties::NORMAL:
-            glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+            glBlendFuncSeparate(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, GL_ZERO, GL_ONE);
             break;
         case LayerProperties::MULTIPLY:
-            glBlendFunc(GL_DST_COLOR, GL_ZERO);
+            // The shaders premultiply in this mode (needsPremultiply), so opacity 0 leaves what is below
+            glBlendFuncSeparate(GL_DST_COLOR, useShaders_ ? GL_ONE_MINUS_SRC_ALPHA : GL_ZERO, GL_ZERO, GL_ONE);
             break;
         case LayerProperties::SCREEN:
-            glBlendFunc(GL_ONE, GL_ONE_MINUS_SRC_COLOR);
+            glBlendFuncSeparate(GL_ONE, GL_ONE_MINUS_SRC_COLOR, GL_ZERO, GL_ONE);
             break;
         case LayerProperties::OVERLAY:
             // Simplified overlay blend
-            glBlendFunc(GL_SRC_ALPHA, GL_ONE);
+            glBlendFuncSeparate(GL_SRC_ALPHA, GL_ONE, GL_ZERO, GL_ONE);
             break;
     }
+}
+
+// Multiply and screen take their colour already scaled by alpha: the blend factors cannot do it.
+static int needsPremultiply(const LayerProperties& props) {
+    return props.blendMode == LayerProperties::MULTIPLY || props.blendMode == LayerProperties::SCREEN;
 }
 
 bool OpenGLRenderer::renderLayer(const VideoLayer* layer) {
@@ -724,6 +741,7 @@ bool OpenGLRenderer::renderLayer(const VideoLayer* layer) {
             shader->use();
             shader->setUniform("uTexture", 0);
             shader->setUniform("uOpacity", props.opacity);
+            shader->setUniform("uPremultiply", needsPremultiply(props));
             
             // Set color correction uniforms (uses uniform branch for zero-cost when disabled)
             setColorCorrectionUniforms(shader, props.colorAdjust);
@@ -1106,6 +1124,7 @@ bool OpenGLRenderer::renderLayerFromGPU(const GPUTextureFrameBuffer& gpuFrame, c
         }
         
         shader->setUniform("uOpacity", properties.opacity);
+        shader->setUniform("uPremultiply", needsPremultiply(properties));
         
         // Set color correction uniforms for per-layer color adjustment
         setColorCorrectionUniforms(shader, properties.colorAdjust);
@@ -1736,7 +1755,9 @@ void OpenGLRenderer::renderMasterQuadWithTransforms() {
         glEnable(GL_BLEND);
         glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
         
-        // Save matrix state for transforms
+        // Transforms are built on the fixed-function matrix stack, which only a compatibility context has
+        // (a core profile ignores them: see masterPassActive)
+        if (!isCoreProfile_) {
         glPushMatrix();
         
         // Apply position offset
@@ -1772,17 +1793,25 @@ void OpenGLRenderer::renderMasterQuadWithTransforms() {
             findHomography(src, dst, homography);
             glMultMatrixf(homography);
         }
+        }
+        
+        GLfloat mvp[16] = {1, 0, 0, 0,  0, 1, 0, 0,  0, 0, 1, 0,  0, 0, 0, 1};
+        if (!isCoreProfile_) {
+            glGetFloatv(GL_MODELVIEW_MATRIX, mvp);
+        }
+        masterShader_->setUniformMatrix4fv("uMVP", mvp);
         
         // Draw fullscreen quad using VAO
         glBindVertexArray(quadVAO_);
         glDrawArrays(GL_TRIANGLE_FAN, 0, 4);
         glBindVertexArray(0);
         
-        glPopMatrix();
+        if (!isCoreProfile_) {
+            glPopMatrix();
+        }
         masterShader_->unbind();
         
         glBindTexture(GL_TEXTURE_2D, 0);
-        glDisable(GL_BLEND);
     } else {
         // Fixed-function fallback (no color correction)
         // Note: This path won't work in Core Profile (DRM mode)
@@ -1791,7 +1820,7 @@ void OpenGLRenderer::renderMasterQuadWithTransforms() {
         }
         glBindTexture(GL_TEXTURE_2D, masterFBOTexture_);
         
-        glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
+        glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);  // glColor carries the opacity
         
         glPushMatrix();
         
@@ -1848,7 +1877,6 @@ void OpenGLRenderer::renderMasterQuadWithTransforms() {
         
         glBindTexture(GL_TEXTURE_2D, 0);
         glDisable(GL_TEXTURE_2D);
-        glDisable(GL_BLEND);
         glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
     }
 }

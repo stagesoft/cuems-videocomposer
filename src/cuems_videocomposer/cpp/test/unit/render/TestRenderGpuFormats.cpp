@@ -194,8 +194,7 @@ UNIT_TEST(render_hap_q_alpha_frame_combines_both_textures) {
     return true;
 }
 
-UNIT_XFAIL(render_hap_q_opacity_fades_once,
-           "the HAP Q shader multiplies colour by the opacity and the blend does it again: 0.5 shows as 0.25") {
+UNIT_TEST(render_hap_q_opacity_fades_once) {
     RENDER_RIG(rig, 32, 32);
     GPUTextureFrameBuffer frame;
     TEST_ASSERT(hapQ(frame, {203, 116, 0, 113}));
@@ -205,8 +204,7 @@ UNIT_XFAIL(render_hap_q_opacity_fades_once,
     return true;
 }
 
-UNIT_XFAIL(render_hap_q_alpha_opacity_fades_once,
-           "the HAP Q Alpha shader multiplies colour by the opacity and the blend does it again") {
+UNIT_TEST(render_hap_q_alpha_opacity_fades_once) {
     RENDER_RIG(rig, 32, 32);
     GPUTextureFrameBuffer frame;
     TEST_ASSERT(frame.allocateHapQAlpha(frameInfo(kSize, kSize, PixelFormat::RGBA32)));
@@ -218,8 +216,7 @@ UNIT_XFAIL(render_hap_q_alpha_opacity_fades_once,
     return true;
 }
 
-UNIT_XFAIL(render_hap_q_obeys_layer_colour_settings,
-           "the HAP Q shaders have no colour correction: brightness, saturation and the rest are ignored") {
+UNIT_TEST(render_hap_q_obeys_layer_colour_settings) {
     RENDER_RIG(rig, 32, 32);
     GPUTextureFrameBuffer frame;
     TEST_ASSERT(hapQ(frame, {203, 116, 0, 113}));

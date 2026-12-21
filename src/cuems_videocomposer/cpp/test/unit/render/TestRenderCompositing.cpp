@@ -161,8 +161,7 @@ UNIT_TEST(render_blend_mode_of_one_layer_does_not_carry_to_the_next) {
     return true;
 }
 
-UNIT_XFAIL(render_blend_multiply_obeys_opacity,
-           "multiply uses GL_DST_COLOR/GL_ZERO: a layer at opacity 0 still darkens what is below") {
+UNIT_TEST(render_blend_multiply_obeys_opacity) {
     RENDER_RIG(rig, 32, 32);
     Pair pair(kUnder, kOver);
     pair.over.props().blendMode = LayerProperties::MULTIPLY;
@@ -172,8 +171,7 @@ UNIT_XFAIL(render_blend_multiply_obeys_opacity,
     return true;
 }
 
-UNIT_XFAIL(render_blend_screen_obeys_opacity,
-           "screen uses GL_ONE/GL_ONE_MINUS_SRC_COLOR: a layer at opacity 0 still brightens what is below") {
+UNIT_TEST(render_blend_screen_obeys_opacity) {
     RENDER_RIG(rig, 32, 32);
     Pair pair(kUnder, kOver);
     pair.over.props().blendMode = LayerProperties::SCREEN;

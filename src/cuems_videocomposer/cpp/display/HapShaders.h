@@ -22,11 +22,15 @@
 #ifndef VIDEOCOMPOSER_HAPSHADERS_H
 #define VIDEOCOMPOSER_HAPSHADERS_H
 
+#include "ColorCorrectionGlsl.h"
+
+#include <string>
+
 namespace videocomposer {
 
 // Vertex shader for HAP (compatible with standard renderer uniforms)
 // Uses same uniform names and layout as VideoShaders.h for compatibility
-static const char* HAP_VERTEX_SHADER = R"(
+static const std::string HAP_VERTEX_SHADER = R"(
 #version 330 core
 
 layout(location = 0) in vec2 aPos;
@@ -51,11 +55,14 @@ void main() {
 // Fragment shader for HAP Q (YCoCg DXT5 to RGB conversion)
 // Uses same uniform names as VideoShaders.h for compatibility
 // Based on official Vidvox HAP shader implementation
-static const char* HAP_Q_FRAGMENT_SHADER = R"(
+static const std::string HAP_Q_FRAGMENT_SHADER = std::string(R"(
 #version 330 core
 
 uniform sampler2D uTexture;
 uniform float uOpacity;
+uniform bool uPremultiply;  // multiply and screen take colour scaled by alpha
+uniform bool uColorCorrectionEnabled;
+)") + kColorMatrixUniformsGlsl + kColorCorrectionGlsl + R"(
 
 in vec2 vTexCoord;
 out vec4 FragColor;
@@ -82,20 +89,29 @@ void main() {
     float G = Y + Cg;
     float B = Y - Co - Cg;
     
-    // Clamp to valid range and apply opacity
-    FragColor = vec4(clamp(R, 0.0, 1.0), clamp(G, 0.0, 1.0), clamp(B, 0.0, 1.0), 1.0) * uOpacity;
+    // Clamp to valid range, then the layer's colour settings. Opacity goes into alpha only: the blend
+    // applies it to the colour
+    vec3 rgb = clamp(vec3(R, G, B), 0.0, 1.0);
+    if (uColorCorrectionEnabled) {
+        rgb = applyColorMatrix(rgb, uColorMatrix, uColorOffset, uInvGamma);
+    }
+    float a = uOpacity;
+    FragColor = vec4(uPremultiply ? rgb * a : rgb, a);
 }
 )";
 
 // Fragment shader for HAP Q Alpha (dual texture: YCoCg color + separate alpha)
 // Uses same uniform names as VideoShaders.h for compatibility
 // Based on official Vidvox HAP shader implementation
-static const char* HAP_Q_ALPHA_FRAGMENT_SHADER = R"(
+static const std::string HAP_Q_ALPHA_FRAGMENT_SHADER = std::string(R"(
 #version 330 core
 
 uniform sampler2D uTexture;      // YCoCg DXT5 texture (texture unit 0)
 uniform sampler2D uTextureAlpha; // Alpha RGTC1 texture (texture unit 1)
 uniform float uOpacity;
+uniform bool uPremultiply;  // multiply and screen take colour scaled by alpha
+uniform bool uColorCorrectionEnabled;
+)") + kColorMatrixUniformsGlsl + kColorCorrectionGlsl + R"(
 
 in vec2 vTexCoord;
 out vec4 FragColor;
@@ -121,8 +137,14 @@ void main() {
     vec4 alphaTex = texture(uTextureAlpha, vTexCoord);
     float alpha = alphaTex.r;
     
-    // Clamp to valid range and apply opacity
-    FragColor = vec4(clamp(R, 0.0, 1.0), clamp(G, 0.0, 1.0), clamp(B, 0.0, 1.0), alpha) * uOpacity;
+    // Clamp to valid range, then the layer's colour settings. Opacity goes into alpha only: the blend
+    // applies it to the colour
+    vec3 rgb = clamp(vec3(R, G, B), 0.0, 1.0);
+    if (uColorCorrectionEnabled) {
+        rgb = applyColorMatrix(rgb, uColorMatrix, uColorOffset, uInvGamma);
+    }
+    float a = alpha * uOpacity;
+    FragColor = vec4(uPremultiply ? rgb * a : rgb, a);
 }
 )";
 

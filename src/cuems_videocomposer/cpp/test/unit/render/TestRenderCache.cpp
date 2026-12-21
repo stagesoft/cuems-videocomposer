@@ -200,8 +200,7 @@ UNIT_TEST(render_cpu_and_yuv_draws_raise_no_gl_error) {
     return true;
 }
 
-UNIT_XFAIL(render_single_plane_gpu_draw_raises_no_gl_error,
-           "bindGPUTexture uses fixed-function calls, which raise GL errors on every frame in a core profile") {
+UNIT_TEST(render_single_plane_gpu_draw_raises_no_gl_error) {
     RENDER_RIG(rig, 32, 32);
     GPUTextureFrameBuffer frame;
     TEST_ASSERT(gpuPicture(frame, 16, 16, [](int, int) { return kRed; }));
@@ -213,8 +212,7 @@ UNIT_XFAIL(render_single_plane_gpu_draw_raises_no_gl_error,
     return true;
 }
 
-UNIT_XFAIL(render_master_colour_pass_raises_no_gl_error,
-           "the master pass calls glPushMatrix/glTranslatef on a core profile: GL errors on every frame") {
+UNIT_TEST(render_master_colour_pass_raises_no_gl_error) {
     RENDER_RIG(rig, 32, 32);
     Still still(solid(32, 32, kRed));
     rig.renderer.masterProperties().colorAdjust.brightness = 0.1f;
@@ -228,8 +226,7 @@ UNIT_XFAIL(render_master_colour_pass_raises_no_gl_error,
 }
 
 // V4L2 and network stream inputs (FFmpegLiveInput) deliver RGBA32 frames.
-UNIT_XFAIL(render_rgba32_cpu_frames_keep_their_colours,
-           "CPU frames are uploaded as BGRA whatever their format: red and blue are swapped for RGBA32 sources") {
+UNIT_TEST(render_rgba32_cpu_frames_keep_their_colours) {
     RENDER_RIG(rig, 32, 32);
     Still still(picture(32, 32, [](int, int) { return kRed; }, PixelFormat::RGBA32));
     rig.draw(still);
