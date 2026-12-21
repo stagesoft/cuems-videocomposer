@@ -38,7 +38,7 @@ build() {
     check
     for tool in cmake ffmpeg ffprobe "$GCOVR"; do command -v "$tool" >/dev/null || die "missing: $tool"; done
     rm -rf "$BUILD"
-    cmake -S "$SRC" -B "$BUILD" -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTS=ON -DENABLE_NDI=ON \
+    cmake -S "$SRC" -B "$BUILD" -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTS=ON -DBUILD_UNIT_EXTENDED=ON -DENABLE_NDI=ON \
         -DCMAKE_C_FLAGS=--coverage -DCMAKE_CXX_FLAGS=--coverage -DCMAKE_EXE_LINKER_FLAGS=--coverage \
         -DCMAKE_C_FLAGS_DEBUG="-g -O0" -DCMAKE_CXX_FLAGS_DEBUG="-g -O0" 2>&1 | tee "$BUILD.cmake.log"
     if grep -q 'NDI SDK not found' "$BUILD.cmake.log" && [ "${ALLOW_NO_NDI:-0}" != 1 ]; then
@@ -47,13 +47,17 @@ build() {
     cmake --build "$BUILD" -j"$(nproc)"
 }
 
-unit() {
-    built; wipe; rm -f "$RES/unit.json"
+unit() {  # two figures: the test program of the release alone, then with the extended tests added
+    built; wipe; rm -f "$RES/unit.json" "$RES/unit-original.json"
     (cd "$BUILD" && ./cuems_videocomposer_test) >"$RES/unit.log" 2>&1 || die "unit tests failed: $RES/unit.log"
     grep '^Results' "$RES/unit.log"
     echo "tests that skipped themselves (they are counted as passed by the test program):"
     grep -E '\(.*skipped' "$RES/unit.log" || echo "  none"
     ! grep -q 'skipped: no ffmpeg' "$RES/unit.log" || die "ffmpeg is needed by the tests"
+    collect --json "$RES/unit-original.json"
+    (cd "$BUILD" && VC_UNIT_NO_SKIP=1 ./cuems_videocomposer_unit) >"$RES/unit-extended.log" 2>&1 \
+        || die "extended unit tests failed or skipped: $RES/unit-extended.log"
+    grep '^Results' "$RES/unit-extended.log"
     collect --json "$RES/unit.json"
 }
 
@@ -90,12 +94,12 @@ report() {
         echo "uncommitted changes:"; git -C "$SRC" status --porcelain -- tests CMakeLists.txt
         echo "build file changes against the tag:"; git -C "$SRC" diff --stat "$TAG" -- CMakeLists.txt
     } >"$RES/meta.txt"
-    for kind in unit e2e combined; do
+    for kind in unit-original unit e2e combined; do
         local add=(-a "$RES/$kind.json")
         [ "$kind" = combined ] && add=(-a "$RES/unit.json" -a "$RES/e2e.json")
         gc "${add[@]}" --csv "$RES/$kind.csv" --txt "$RES/$kind.txt" --print-summary | grep -E '^(lines|functions|branches)' >"$RES/$kind.summary"
     done
-    cat "$RES/meta.txt"; for kind in unit e2e combined; do echo "== $kind"; cat "$RES/$kind.summary"; done
+    cat "$RES/meta.txt"; for kind in unit-original unit e2e combined; do echo "== $kind"; cat "$RES/$kind.summary"; done
 }
 
 case ${1:-} in
