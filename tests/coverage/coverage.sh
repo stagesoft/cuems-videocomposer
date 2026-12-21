@@ -8,6 +8,7 @@
 #   ALLOW_NO_NDI=1, COV_OUTPUTS=HDMI-A-2,HDMI-A-4, COV_PROJECT (engine project name for case C18).
 set -euo pipefail
 TAG=v0.1.2-16
+THRESHOLD=45   # percent of lines; achievement = coverage / THRESHOLD (CRITERION.md)
 HERE=$(cd "$(dirname "$0")" && pwd)
 SRC=$(realpath "$HERE/../..")
 export COV_WORK=${COV_WORK:-/var/lib/cuems-coverage}
@@ -102,6 +103,10 @@ report() {
         local add=(-a "$RES/$kind.json")
         [ "$kind" = combined ] && add=(-a "$RES/unit.json" -a "$RES/e2e.json")
         gc "${add[@]}" --csv "$RES/$kind.csv" --txt "$RES/$kind.txt" --print-summary | grep -E '^(lines|functions|branches)' >"$RES/$kind.summary"
+        awk -F'[( )]+' -v t="$THRESHOLD" '/^lines/ { printf "achievement: %.1f%% of the %d%% line threshold\n", $3 * 10000 / ($6 * t), t; exit }' \
+            "$RES/$kind.summary" >"$RES/$kind.achievement"
+        cat "$RES/$kind.achievement" >>"$RES/$kind.summary"
+        rm "$RES/$kind.achievement"
     done
     cat "$RES/meta.txt"; for kind in unit-original unit e2e combined; do echo "== $kind"; cat "$RES/$kind.summary"; done
 }

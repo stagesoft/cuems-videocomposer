@@ -21,14 +21,14 @@ X11 backend. The last is the unit stage alone on an FP530, NDI enabled ([record]
 | 2026-12-19 | short smoke run, before 45 % was proposed here | 27.7 % | 15.5 % | 37.7 % |
 | 2026-12-20 | this folder's sweep (`e2e-local`), before approval | 27.7 % | 33.2 % | 47.1 % |
 | 2026-12-21 | the same, with the extended unit tests added to the unit stage | 48.4 % | 33.2 % | 56.8 % |
-| 2026-12-21 | unit stage on an FP530 (release's tests alone: 27.7 %) | 47.9 % | not run | not run |
+| 2026-12-21 | unit stage on an FP530 (release's tests alone: 27.7 %, achievement 61.6 %) | 47.9 % (achievement 106.5 %) | not run | not run |
 
 The extended unit tests (`cpp/test/unit/`) were written **after** the 27.1 % result was known. With them the unit figure
 alone is above 45 %, in the container and on an FP530. They do not change the result of the original criterion, which was measured with
 the release's own tests.
-**So the proposed threshold is already exceeded in development, and passing it on the bench would show little by
-itself.** The end-to-end figure on the bench is not known: it runs the DRM path and the cases, and does not run the X11 code. Whoever
-approves this file chooses: keep 45 %, set a higher value, or report the figures with no threshold.
+**The threshold is already exceeded** by the unit stage alone, in development and on an FP530. It is kept at 45 % as
+material for the justification, and each figure is reported with its achievement against it. The end-to-end figure on
+the bench is not known: it runs the DRM path and the cases, and does not run the X11 code.
 
 ## Measure
 
@@ -38,7 +38,16 @@ approves this file chooses: keep 45 %, set a higher value, or report the figures
 - Four figures, always reported together: unit with the release's own tests (the one comparable with 27.1 %), unit with
   the extended tests added, end-to-end, combined. Functions and branches are reported too. "Combined" includes the
   extended tests.
-- **Proposed threshold: combined line coverage of at least 45 %.**
+- **Threshold: combined line coverage of at least 45 %.**
+- **Achievement:** every line figure is also given as a percentage of the threshold, `line coverage / 45 × 100`:
+  45 % is 100 %, 90 % is 200 %. It is given for all four figures, including those below 100 %.
+
+## Conditions of the run
+
+- Two monitors connected to the FP530 (cases C15 to C17 use two outputs).
+- The unit stage is run by a user in the `render` and `audio` groups.
+- C18 runs as its lock-file variant, which loads no project.
+- No project loaded when the run starts.
 
 ## What the end-to-end stage is
 

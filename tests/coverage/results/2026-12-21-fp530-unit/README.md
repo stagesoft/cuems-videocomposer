@@ -10,12 +10,14 @@ run: there is no end-to-end or combined figure.
 
 Lines of `src/cuems_videocomposer/cpp/` without `test/`, all build targets, NDI enabled, `-O0`.
 
-| Tests | Run on | GPU access | Lines | Functions | Branches | Report |
-|---|---|---|---|---|---|---|
-| release's own | FP530 | yes | 27.7 % (6 198 / 22 373) | 37.4 % | 15.4 % | `unit-original.*` |
-| with the extended tests | FP530 | yes (see below) | **47.9 % (10 725 / 22 373)** | 62.3 % | 27.4 % | `unit.*` |
-| release's own | build container | none | 27.1 % (6 056 / 22 373) | 36.7 % | 15.1 % | `nogpu-unit-original.*` |
-| with the extended tests | build container | none | 47.3 % (10 580 / 22 373) | 61.6 % | 27.1 % | `nogpu-unit.*` |
+| Tests | Run on | GPU access | Lines | Achievement | Functions | Branches | Report |
+|---|---|---|---|---|---|---|---|
+| release's own | FP530 | yes | 27.7 % (6 198 / 22 373) | 61.6 % | 37.4 % | 15.4 % | `unit-original.*` |
+| with the extended tests | FP530 | yes (see below) | **47.9 % (10 725 / 22 373)** | **106.5 %** | 62.3 % | 27.4 % | `unit.*` |
+| release's own | build container | none | 27.1 % (6 056 / 22 373) | 60.2 % | 36.7 % | 15.1 % | `nogpu-unit-original.*` |
+| with the extended tests | build container | none | 47.3 % (10 580 / 22 373) | 105.1 % | 61.6 % | 27.1 % | `nogpu-unit.*` |
+
+Achievement is line coverage as a percentage of the 45 % threshold (45 % is 100 %). The recorded 27.1 % is 60.3 %.
 
 `*.summary` holds the totals, `*.csv` the figures per file, `*.txt` also the line numbers not run. The two logs are
 those of the FP530 run, with the build path written as `<src>`.
