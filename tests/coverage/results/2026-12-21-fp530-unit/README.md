@@ -3,7 +3,7 @@
 
 # Unit-test coverage of 0.1.2-16 on an FP530, 2026-12-21
 
-**Not a counted run.** [`CRITERION.md`](../../CRITERION.md) is a draft and not approved, and only the unit stage was
+**Not a counted run.** [`CRITERION.md`](../../CRITERION.md) was still a draft when this ran, and only the unit stage was
 run: there is no end-to-end or combined figure.
 
 ## Figures

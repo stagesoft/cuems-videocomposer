@@ -3,7 +3,7 @@
 
 # Coverage criterion for cuems-videocomposer 0.1.2-16, unit and end-to-end
 
-**Status: DRAFT, written 2026-12-20. Not approved.** It takes effect only when the project lead approves it and the
+**Status: APPROVED by the project lead on 2026-12-21** (written 2026-12-20). It takes effect only when the project lead approves it and the
 approved text, with the scripts beside it, is committed before the first counted run.
 
 ## What it changes, and why that has to be said
@@ -44,10 +44,23 @@ the bench is not known: it runs the DRM path and the cases, and does not run the
 
 ## Conditions of the run
 
-- Two monitors connected to the FP530 (cases C15 to C17 use two outputs).
+- Two monitors connected to the FP530 (cases C15 to C17 use two outputs), except as in "Split run" below.
 - The unit stage is run by a user in the `render` and `audio` groups.
 - C18 runs as its lock-file variant, which loads no project.
 - No project loaded when the run starts.
+
+## Split run
+
+On 2026-12-21 only one monitor can be connected, so the end-to-end stage is run in two parts, on the same instrumented
+binary:
+
+- **Part A:** the sweep and every case except C15, C16 and C17, with one monitor. They are not run in part A, so it has
+  no failures of theirs.
+- **Part B:** C15, C16 and C17, with two monitors.
+
+The end-to-end and combined figures are those of A and B added together. Until B has run, A's figures are reported on
+their own, labelled "without C15–C17". Part B is not a repeat of the stage. The sweep is not run again in B, so its
+commands that name the second output are refused in this run.
 
 ## What the end-to-end stage is
 

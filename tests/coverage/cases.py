@@ -52,7 +52,8 @@ class MTC:
     def pos(s,t): return s.f0+(t-s.t0)*25
     def stop(s):
         if s.run: s.run=False; s.th.join()
-def snap(n=2):
+def snap(n=None):
+    n=n or len({O1,O2}&set(connected()))  # one file per driven output; a listed but unplugged one writes none
     for f in glob.glob(SN+"/*"): os.remove(f)
     t=time.time(); os.kill(pid(),signal.SIGUSR2)
     for _ in range(100):
