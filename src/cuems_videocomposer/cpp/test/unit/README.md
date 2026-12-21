@@ -13,6 +13,9 @@ LIBGL_ALWAYS_SOFTWARE=1 ./build-unit/cuems_videocomposer_unit              # all
 LIBGL_ALWAYS_SOFTWARE=1 ./build-unit/cuems_videocomposer_unit router_      # names containing "router_"
 ```
 
+The program sets `LP_NUM_THREADS=0` unless it is already set: with several threads Mesa 22.3's software renderer
+sometimes loses the first draw after a clear.
+
 Needs Mesa's EGL and software OpenGL (`libegl-mesa0`, `libgl1-mesa-dri`), and the `ffmpeg` tool for some clips. No X
 server, display card or MIDI hardware.
 

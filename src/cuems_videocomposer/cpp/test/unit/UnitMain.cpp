@@ -13,6 +13,9 @@
 
 int main(int argc, char** argv) {
     using namespace videocomposer::unit;
+    // Mesa's software renderer (llvmpipe 22.3) with several threads sometimes loses the first draw after a clear:
+    // a capture test failed about 1 run in 8. One thread is deterministic. Set LP_NUM_THREADS to override.
+    setenv("LP_NUM_THREADS", "0", 0);
     const bool noSkip = std::getenv("VC_UNIT_NO_SKIP") != nullptr;
     std::vector<Case> all = cases();
     std::sort(all.begin(), all.end(), [](const Case& a, const Case& b) { return std::strcmp(a.name, b.name) < 0; });
