@@ -78,11 +78,11 @@ bool ConfigurationManager::loadFromFile(const std::string& filename) {
             std::string key = line.substr(0, pos);
             std::string value = line.substr(pos + 1);
             
-            // Trim whitespace
-            key.erase(0, key.find_first_not_of(" \t"));
-            key.erase(key.find_last_not_of(" \t") + 1);
-            value.erase(0, value.find_first_not_of(" \t"));
-            value.erase(value.find_last_not_of(" \t") + 1);
+            // Trim whitespace, including the '\r' getline leaves on a CRLF line
+            key.erase(0, key.find_first_not_of(" \t\r"));
+            key.erase(key.find_last_not_of(" \t\r") + 1);
+            value.erase(0, value.find_first_not_of(" \t\r"));
+            value.erase(value.find_last_not_of(" \t\r") + 1);
             
             config_[key] = value;
         }
@@ -104,7 +104,8 @@ bool ConfigurationManager::saveToFile(const std::string& filename) const {
         file << pair.first << "=" << pair.second << "\n";
     }
 
-    return true;
+    file.flush();
+    return static_cast<bool>(file);
 }
 
 int ConfigurationManager::parseCommandLine(int argc, char** argv) {
@@ -122,7 +123,7 @@ int ConfigurationManager::parseCommandLine(int argc, char** argv) {
             printVersion();
             return 1; // Signal to exit
         } else if (arg == "--osc" || arg == "-O") {
-            if (i + 1 < argc) {
+            if (i + 1 < argc && argv[i + 1][0] != '-') {  // the port is optional: leave a following option alone
                 setInt("osc_port", std::atoi(argv[++i]));
             } else {
                 setInt("osc_port", 7000); // Default port

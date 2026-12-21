@@ -92,23 +92,19 @@ UNIT_TEST(config_display_unparsable_numbers_keep_the_defaults) {
     return true;
 }
 
-UNIT_XFAIL(config_display_non_numeric_refresh_is_ignored,
-           "refresh= goes through std::stod with no catch: the load throws and the videocomposer stops at start") {
+UNIT_TEST(config_display_non_numeric_refresh_is_ignored) {
     return survivesRefresh("auto");
 }
 
-UNIT_XFAIL(config_display_empty_refresh_is_ignored,
-           "an empty refresh= throws std::invalid_argument out of loadFromFile") {
+UNIT_TEST(config_display_empty_refresh_is_ignored) {
     return survivesRefresh("");
 }
 
-UNIT_XFAIL(config_display_overflowing_refresh_is_ignored,
-           "refresh=1e999 throws std::out_of_range out of loadFromFile") {
+UNIT_TEST(config_display_overflowing_refresh_is_ignored) {
     return survivesRefresh("1e999");
 }
 
-UNIT_XFAIL(config_display_loading_a_directory_fails,
-           "a directory opens as a file: loadFromFile returns true and throws away the current configuration") {
+UNIT_TEST(config_display_loading_a_directory_fails) {
     TempDir tmp;
     TEST_ASSERT(tmp.ok());
     DisplayConfigurationManager m;
