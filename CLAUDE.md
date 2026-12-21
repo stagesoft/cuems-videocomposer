@@ -325,7 +325,7 @@ The VC warns about that shape: `OutputColor: [output:X] in … has color_* keys 
 
 ### Where it sits: trims → LUT → blend ramp
 
-- The blit pass computes canvas color → the five trims → the LUT → the edge-blend ramp. The ramp code (`smoothstep` + `pow(alpha, gamma)`) is unchanged.
+- The blit pass computes canvas color → the five trims → the LUT → the edge-blend ramp. The ramp is `smoothstep` + `pow(alpha, 1/gamma)`, gamma being the projector's (2.2), so that the light of an overlap adds up to full; `top` and `bottom` are the edges of the picture as seen (`canvas_region` y, in contrast, counts from the bottom).
 - The trims come before the LUT: the LUT is the device characterisation, and the trims are the on-site adjustment on top of it.
 - The ramp multiplies the **corrected** color, so an overlap of outputs A and B shows `T_A(c)·w_A + T_B(c)·w_B`.
 - **Offsets double in the overlap.** Anything a transform adds to black (`color_brightness > 0`, or a LUT that lifts black) is multiplied by both ramps and summed, so black in the overlap is lifted twice. This is inherent to edge blending. There is no black-level compensation of the non-overlap zone yet.

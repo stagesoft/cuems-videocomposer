@@ -684,8 +684,10 @@ std::uint64_t fnv1a64(std::string_view text) {
 
 // Program A: pinned from origin/rc_1 e699229 (0.1.2-11), extracted byte for byte
 // from the R"(...)" literal of OutputBlitShader.cpp (getFragmentShaderSource).
-constexpr std::uint64_t kFragmentAFnv = 0x0fc4941bb432ca71ull;
-constexpr std::size_t kFragmentALength = 2489;
+// Re-pinned DELIBERATELY for the edge-blend fix (the ramp is alpha^(1/gamma), and top/bottom are the edges
+// of the picture as seen): the 0.1.2-11 text was FNV 0x0fc4941bb432ca71, 2489 bytes.
+constexpr std::uint64_t kFragmentAFnv = 0xec2f29fd49d4c736ull;
+constexpr std::size_t kFragmentALength = 2601;
 // The shared color text. Re-pinned DELIBERATELY in rev 4 of programme phase 3 (the
 // trims as a CPU-composed matrix, applyColorMatrix): the 0.1.2-11 text was FNV
 // 0xfb73f10656df2e68, 1912 bytes. A change here changes every layer, the master and
@@ -695,8 +697,8 @@ constexpr std::size_t kColorFunctionsLength = 315;
 
 } // namespace
 
-// Program A - what every output without color draws with - is the 0.1.2-11 text,
-// not one character changed (K5/K6a identity by construction)
+// Program A - what every output without color draws with - is pinned: a change to it is
+// a change to every output, so it must be as deliberate as the one recorded above
 bool test_OutputBlitShader_ProgramATextUnchanged() {
     const std::string_view a(OutputBlitGlsl::fragmentA());
     TEST_ASSERT_EQ(a.size(), kFragmentALength);

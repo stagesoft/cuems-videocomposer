@@ -118,20 +118,20 @@ void main() {
         alpha *= smoothstep(0.0, uBlendWidths.y, uOutputSize.x - pixelPos.x);
     }
     
-    // Top edge blend
-    if (uBlendWidths.z > 0.0 && pixelPos.y < uBlendWidths.z) {
-        alpha *= smoothstep(0.0, uBlendWidths.z, pixelPos.y);
+    // Top edge blend (pixelPos.y counts from the bottom row of the picture)
+    if (uBlendWidths.z > 0.0 && pixelPos.y > (uOutputSize.y - uBlendWidths.z)) {
+        alpha *= smoothstep(0.0, uBlendWidths.z, uOutputSize.y - pixelPos.y);
     }
     
     // Bottom edge blend
-    if (uBlendWidths.w > 0.0 && pixelPos.y > (uOutputSize.y - uBlendWidths.w)) {
-        alpha *= smoothstep(0.0, uBlendWidths.w, uOutputSize.y - pixelPos.y);
+    if (uBlendWidths.w > 0.0 && pixelPos.y < uBlendWidths.w) {
+        alpha *= smoothstep(0.0, uBlendWidths.w, pixelPos.y);
     }
     
-    // Apply gamma correction for perceptual blending
-    // This ensures the overlap region appears correctly bright
-    if (alpha < 1.0) {
-        alpha = pow(alpha, uBlendGamma);
+    // The projector applies its gamma to this signal, so the ramp is the inverse: the light of two
+    // overlapping outputs then adds up to full
+    if (alpha < 1.0 && uBlendGamma > 0.0) {
+        alpha = pow(alpha, 1.0 / uBlendGamma);
     }
     
     // Output with blending applied

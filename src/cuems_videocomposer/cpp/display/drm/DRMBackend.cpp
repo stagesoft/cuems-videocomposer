@@ -2414,8 +2414,9 @@ void DRMBackend::autoConfigureOutputs(const std::string& arrangement, int overla
             // Blend with previous output
             if (!outputRegions_.empty() && overlap > 0) {
                 region.canvasY -= overlap;
-                region.blend.top = static_cast<float>(overlap);
-                outputRegions_.back().blend.bottom = static_cast<float>(overlap);
+                // canvas y counts from the bottom of the picture: this output is above the previous one
+                region.blend.bottom = static_cast<float>(overlap);
+                outputRegions_.back().blend.top = static_cast<float>(overlap);
             }
             
             canvasY += info.height;

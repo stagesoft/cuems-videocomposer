@@ -87,7 +87,7 @@ UNIT_TEST(canvas_blend_gamma_shapes_the_ramp) {
         rig.region.blend.gamma = gamma;
         rig.draw();
         for (int x : {4, 16, 28}) {
-            TEST_ASSERT(close(rig.at(x, 5), to8(std::pow(smooth(32, x + 0.5), gamma))));
+            TEST_ASSERT(close(rig.at(x, 5), to8(std::pow(smooth(32, x + 0.5), 1.0 / gamma))));
         }
         TEST_ASSERT(close(rig.at(40, 5), 255, 0));  // gamma touches the ramp only
     }
@@ -130,8 +130,7 @@ UNIT_TEST(canvas_blend_width_is_in_output_pixels_when_scaled) {
     return true;
 }
 
-UNIT_XFAIL(canvas_blend_top_fades_the_top_of_the_picture,
-           "blend 'top' fades the bottom rows of the scanned-out picture and 'bottom' the top rows") {
+UNIT_TEST(canvas_blend_top_fades_the_top_of_the_picture) {
     CANVAS_REQUIRE_GL();
     Rig rig;
     TEST_ASSERT(rig.ready);
@@ -144,8 +143,7 @@ UNIT_XFAIL(canvas_blend_top_fades_the_top_of_the_picture,
     return true;
 }
 
-UNIT_XFAIL(canvas_blend_overlap_of_two_projectors_keeps_full_brightness,
-           "the ramp signal is alpha^gamma instead of alpha^(1/gamma): the overlap's middle gets 7 % of the light") {
+UNIT_TEST(canvas_blend_overlap_of_two_projectors_keeps_full_brightness) {
     CANVAS_REQUIRE_GL();
     constexpr int kOverlap = 32;
     Rig left, right;
