@@ -152,6 +152,7 @@ UNIT_TEST(render_eviction_keeps_the_live_layers) {
 
 UNIT_TEST(render_cpu_upload_statistics_are_logged_per_layer) {
     RENDER_REQUIRE_GL();
+    if (!logCanBeCaptured()) UNIT_SKIP("the logger writes to the journal");
     std::ostringstream log;
     Target target(32, 32);
     Still still(solid(64, 32, kRed), 7);

@@ -15,6 +15,7 @@
 #include "../../../layer/VideoLayer.h"
 #include "../../../sync/SyncSource.h"
 
+#include <cstdlib>
 #include <cstring>
 #include <memory>
 #include <vector>
@@ -139,6 +140,9 @@ struct Still {
     }
     const VideoLayer* get() const { return layer.get(); }
 };
+
+// Under systemd (JOURNAL_STREAM set) the logger writes to the journal, where a test cannot read it back.
+inline bool logCanBeCaptured() { return std::getenv("JOURNAL_STREAM") == nullptr; }
 
 inline void drainGlErrors() {
     for (int i = 0; i < 32 && glGetError() != GL_NO_ERROR; ++i) {
