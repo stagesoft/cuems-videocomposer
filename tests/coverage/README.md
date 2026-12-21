@@ -28,7 +28,9 @@ t=tests/coverage/coverage.sh
 $t build && $t unit && $t media && $t e2e && $t report
 ```
 
-Results go to `/var/lib/cuems-coverage/results`: three CSV and text tables, the logs, `cases.json` and `meta.txt`.
+Results go to `/var/lib/cuems-coverage/results`: four CSV and text tables, the logs, `cases.json` and `meta.txt`.
+`unit-original` is the release's own test program alone; `unit` adds the extended tests of
+`src/cuems_videocomposer/cpp/test/unit/` (see its README). Those also need `libegl-mesa0` and `libgl1-mesa-dri`.
 Do not commit them to this repository.
 
 `$t e2e --only c02 c05 --no-sweep` runs part of the stage, for trying things out. A counted run takes all of it.

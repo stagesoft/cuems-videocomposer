@@ -19,7 +19,11 @@ running the program. Reports must give both and say which is which.
 |---|---|---|---|---|
 | 2026-12-19 | short smoke run, before 45 % was proposed here | 27.7 % | 15.5 % | 37.7 % |
 | 2026-12-20 | this folder's sweep (`e2e-local`), before approval | 27.7 % | 33.2 % | 47.1 % |
+| 2026-12-21 | the same, with the extended unit tests added to the unit stage | 48.4 % | 33.2 % | 56.8 % |
 
+The extended unit tests (`cpp/test/unit/`) were written **after** the 27.1 % result was known. With them the unit figure
+alone is above 45 % in this container. They do not change the result of the original criterion, which was measured with
+the release's own tests.
 **So the proposed threshold is already exceeded in development, and passing it on the bench would show little by
 itself.** The bench figure is not known: it runs the DRM path and the cases, and does not run the X11 code. Whoever
 approves this file chooses: keep 45 %, set a higher value, or report the figures with no threshold.
@@ -29,7 +33,9 @@ approves this file chooses: keep 45 %, set a higher value, or report the figures
 - Code: the program source of tag `v0.1.2-16` (`c8d3933`), unchanged; `coverage.sh check` enforces it.
 - Lines of `src/cuems_videocomposer/cpp/` without `test/`, all build targets, NDI enabled, `-O0`. Nothing is excluded
   from the total.
-- Three figures, always reported together: unit, end-to-end, combined. Functions and branches are reported too.
+- Four figures, always reported together: unit with the release's own tests (the one comparable with 27.1 %), unit with
+  the extended tests added, end-to-end, combined. Functions and branches are reported too. "Combined" includes the
+  extended tests.
 - **Proposed threshold: combined line coverage of at least 45 %.**
 
 ## What the end-to-end stage is
