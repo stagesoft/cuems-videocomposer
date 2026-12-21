@@ -55,9 +55,13 @@ unit() {  # two figures: the test program of the release alone, then with the ex
     grep -E '\(.*skipped' "$RES/unit.log" || echo "  none"
     ! grep -q 'skipped: no ffmpeg' "$RES/unit.log" || die "ffmpeg is needed by the tests"
     collect --json "$RES/unit-original.json"
-    (cd "$BUILD" && VC_UNIT_NO_SKIP=1 ./cuems_videocomposer_unit) >"$RES/unit-extended.log" 2>&1 \
-        || die "extended unit tests failed or skipped: $RES/unit-extended.log"
+    # software OpenGL, so that the pixel values the drawing tests expect do not depend on the box's GPU
+    (cd "$BUILD" && LIBGL_ALWAYS_SOFTWARE=1 ./cuems_videocomposer_unit) >"$RES/unit-extended.log" 2>&1 \
+        || die "extended unit tests failed: $RES/unit-extended.log"
     grep '^Results' "$RES/unit-extended.log"
+    grep 'SKIPPED (' "$RES/unit-extended.log" || true
+    ! grep -qE 'SKIPPED \((no offscreen OpenGL|no EGL|no compatibility|no ffmpeg)' "$RES/unit-extended.log" \
+        || die "drawing or clip tests skipped: the figure would be missing a whole group"
     collect --json "$RES/unit.json"
 }
 
