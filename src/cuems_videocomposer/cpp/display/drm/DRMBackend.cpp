@@ -1570,11 +1570,7 @@ void DRMBackend::setCaptureEnabled(bool enabled, int width, int height) {
         return;
     }
     
-    if (width > 0 && height > 0) {
-        multiRenderer_->setCaptureResolution(width, height);
-    }
-    
-    multiRenderer_->setCaptureEnabled(enabled);
+    multiRenderer_->setCaptureEnabled(enabled, width, height);
     
     LOG_INFO << "DRMBackend: Capture " << (enabled ? "enabled" : "disabled");
     if (enabled && width > 0 && height > 0) {

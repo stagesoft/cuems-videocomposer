@@ -132,8 +132,7 @@ UNIT_TEST(canvas_virtual_recovers_after_a_size_the_gpu_refuses) {
     return true;
 }
 
-UNIT_XFAIL(canvas_virtual_failed_configure_leaves_no_phantom_size,
-           "after a refused size the framebuffer is gone but getWidth()/getHeight() still report the old canvas") {
+UNIT_TEST(canvas_virtual_failed_configure_leaves_no_phantom_size) {
     CANVAS_REQUIRE_GL();
     GLint maxTexture = 0;
     glGetIntegerv(GL_MAX_TEXTURE_SIZE, &maxTexture);
@@ -259,8 +258,7 @@ UNIT_TEST(canvas_virtual_capture_rejects_bad_arguments) {
     return true;
 }
 
-UNIT_XFAIL(canvas_virtual_capture_rejects_negative_sizes,
-           "captureRegion() with width and height both negative returns true and copies nothing") {
+UNIT_TEST(canvas_virtual_capture_rejects_negative_sizes) {
     CANVAS_REQUIRE_GL();
     VirtualCanvas canvas;
     TEST_ASSERT(start(canvas));
@@ -306,8 +304,7 @@ UNIT_TEST(canvas_virtual_async_capture_is_one_frame_behind) {
     return true;
 }
 
-UNIT_XFAIL(canvas_virtual_first_async_capture_has_no_result,
-           "the first async capture reports a result although no earlier frame was read into that buffer") {
+UNIT_TEST(canvas_virtual_first_async_capture_has_no_result) {
     CANVAS_REQUIRE_GL();
     VirtualCanvas canvas;
     TEST_ASSERT(start(canvas));
@@ -321,6 +318,32 @@ UNIT_XFAIL(canvas_virtual_first_async_capture_has_no_result,
     if (canvas.getAsyncCaptureResult(pixels.data(), pixels.size())) {
         TEST_ASSERT(isColour(at(pixels, 16, 0, 0), 255, 0, 0));
     }
+    return true;
+}
+
+UNIT_TEST(canvas_virtual_async_capture_can_be_scaled) {
+    CANVAS_REQUIRE_GL();
+    VirtualCanvas canvas;
+    TEST_ASSERT(start(canvas));
+    TEST_ASSERT(canvas.configure(64, 32));
+    canvas.beginFrame();
+    fill(0, 0, 32, 32, 1.0f, 0.0f, 0.0f);
+    fill(32, 0, 32, 32, 0.0f, 0.0f, 1.0f);
+    canvas.endFrame();
+    std::vector<uint8_t> pixels(16 * 8 * 4, 9);
+    canvas.startAsyncCapture(16, 8);
+    canvas.startAsyncCapture(16, 8);
+    TEST_ASSERT(canvas.getAsyncCaptureResult(pixels.data(), pixels.size()));
+    TEST_ASSERT(isColour(at(pixels, 16, 2, 4), 255, 0, 0));    // the whole canvas, scaled: left half red
+    TEST_ASSERT(isColour(at(pixels, 16, 13, 4), 0, 0, 255));
+    // back to the canvas size: the scaled frames are dropped
+    std::vector<uint8_t> full(64 * 32 * 4, 9);
+    canvas.startAsyncCapture();
+    TEST_ASSERT(!canvas.getAsyncCaptureResult(full.data(), full.size()));
+    canvas.startAsyncCapture();
+    TEST_ASSERT(canvas.getAsyncCaptureResult(full.data(), full.size()));
+    TEST_ASSERT(isColour(at(full, 64, 40, 4), 0, 0, 255));
+    TEST_ASSERT_EQ(glGetError(), static_cast<GLenum>(GL_NO_ERROR));
     return true;
 }
 

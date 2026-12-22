@@ -84,8 +84,7 @@ UNIT_TEST(config_app_file_is_read_with_trimming_and_comments) {
     return true;
 }
 
-UNIT_XFAIL(config_app_file_with_crlf_lines_is_read,
-           "only spaces and tabs are trimmed: a CRLF file keeps '\\r' in every value, so booleans read false") {
+UNIT_TEST(config_app_file_with_crlf_lines_is_read) {
     TempDir tmp;
     TEST_ASSERT(tmp.ok());
     ConfigurationManager c;
@@ -135,8 +134,7 @@ UNIT_TEST(config_app_save_into_a_missing_directory_fails) {
     return true;
 }
 
-UNIT_XFAIL(config_app_save_on_a_full_disk_fails,
-           "saveToFile never checks the stream after writing: a failed write is reported as success") {
+UNIT_TEST(config_app_save_on_a_full_disk_fails) {
     if (::access("/dev/full", W_OK) != 0) UNIT_SKIP("no /dev/full");
     ConfigurationManager c;
     TEST_ASSERT(!c.saveToFile("/dev/full"));

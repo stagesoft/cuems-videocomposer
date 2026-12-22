@@ -157,8 +157,7 @@ UNIT_TEST(config_display_save_into_a_missing_directory_fails) {
     return true;
 }
 
-UNIT_XFAIL(config_display_save_on_a_full_disk_fails,
-           "saveToFile never checks the stream after writing: a failed write is reported as success") {
+UNIT_TEST(config_display_save_on_a_full_disk_fails) {
     if (::access("/dev/full", W_OK) != 0) UNIT_SKIP("no /dev/full");
     DisplayConfigurationManager m;
     m.setOutputEnabled("A", true);
@@ -183,8 +182,7 @@ UNIT_TEST(config_display_default_path_follows_xdg_then_home) {
 }
 
 // XDG Base Directory specification: unset *or empty* means ~/.config
-UNIT_XFAIL(config_display_empty_xdg_config_home_means_dot_config,
-           "an empty XDG_CONFIG_HOME gives /cuems-videocomposer/display.conf, at the filesystem root") {
+UNIT_TEST(config_display_empty_xdg_config_home_means_dot_config) {
     ScopedEnv home("HOME", "/home/somebody");
     ScopedEnv xdg("XDG_CONFIG_HOME", "");
     TEST_ASSERT_EQ(DisplayConfigurationManager::getDefaultConfigPath(),
@@ -192,8 +190,7 @@ UNIT_XFAIL(config_display_empty_xdg_config_home_means_dot_config,
     return true;
 }
 
-UNIT_XFAIL(config_display_default_save_creates_its_directory,
-           "nothing creates cuems-videocomposer/: a default display/save fails until someone makes it by hand") {
+UNIT_TEST(config_display_default_save_creates_its_directory) {
     TempDir tmp;
     TEST_ASSERT(tmp.ok());
     ScopedEnv xdg("XDG_CONFIG_HOME", tmp.dir().c_str());

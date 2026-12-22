@@ -89,6 +89,7 @@ in vec2 vTexCoord;
 
 uniform sampler2D uTexture;
 uniform float uOpacity;
+uniform bool uPremultiply;  // multiply and screen take colour scaled by alpha
 
 )" + COLOR_MATRIX_UNIFORMS + R"(uniform bool uColorCorrectionEnabled;
 
@@ -104,7 +105,8 @@ void main() {
         rgb = applyColorMatrix(rgb, uColorMatrix, uColorOffset, uInvGamma);
     }
     
-    FragColor = vec4(rgb, color.a * uOpacity);
+    float alpha = color.a * uOpacity;
+    FragColor = vec4(uPremultiply ? rgb * alpha : rgb, alpha);
 }
 )";
 
@@ -116,6 +118,7 @@ in vec2 vTexCoord;
 
 uniform sampler2D uTexture;
 uniform float uOpacity;
+uniform bool uPremultiply;  // multiply and screen take colour scaled by alpha
 uniform float uAnisotropy;  // 1.0 = normal, 2.0-16.0 = enhanced filtering
 
 )" + COLOR_MATRIX_UNIFORMS + R"(uniform bool uColorCorrectionEnabled;
@@ -135,7 +138,8 @@ void main() {
         rgb = applyColorMatrix(rgb, uColorMatrix, uColorOffset, uInvGamma);
     }
     
-    FragColor = vec4(rgb, color.a * uOpacity);
+    float alpha = color.a * uOpacity;
+    FragColor = vec4(uPremultiply ? rgb * alpha : rgb, alpha);
 }
 )";
 
@@ -150,6 +154,7 @@ in vec2 vTexCoord;
 uniform sampler2D uTexY;   // Luma plane (R8)
 uniform sampler2D uTexUV;  // Chroma plane (RG8)
 uniform float uOpacity;
+uniform bool uPremultiply;  // multiply and screen take colour scaled by alpha
 
 )" + COLOR_MATRIX_UNIFORMS + R"(uniform bool uColorCorrectionEnabled;
 
@@ -184,7 +189,7 @@ void main() {
         rgb = applyColorMatrix(rgb, uColorMatrix, uColorOffset, uInvGamma);
     }
     
-    FragColor = vec4(rgb, uOpacity);
+    FragColor = vec4(uPremultiply ? rgb * uOpacity : rgb, uOpacity);
 }
 )";
 
@@ -199,6 +204,7 @@ uniform sampler2D uTexY;  // Luma plane (R8)
 uniform sampler2D uTexU;  // U chroma plane (R8)
 uniform sampler2D uTexV;  // V chroma plane (R8)
 uniform float uOpacity;
+uniform bool uPremultiply;  // multiply and screen take colour scaled by alpha
 
 )" + COLOR_MATRIX_UNIFORMS + R"(uniform bool uColorCorrectionEnabled;
 
@@ -233,7 +239,7 @@ void main() {
         rgb = applyColorMatrix(rgb, uColorMatrix, uColorOffset, uInvGamma);
     }
     
-    FragColor = vec4(rgb, uOpacity);
+    FragColor = vec4(uPremultiply ? rgb * uOpacity : rgb, uOpacity);
 }
 )";
 
@@ -245,10 +251,12 @@ const std::string MASTER_VERTEX_SHADER = R"(
 layout(location = 0) in vec2 aPos;
 layout(location = 1) in vec2 aTexCoord;
 
+uniform mat4 uMVP;  // master transforms (identity in a core profile)
+
 out vec2 vTexCoord;
 
 void main() {
-    gl_Position = vec4(aPos, 0.0, 1.0);
+    gl_Position = uMVP * vec4(aPos, 0.0, 1.0);
     // The shared quad flips v for video frames (stored top-down); the master
     // FBO texture is stored bottom-up, so flip it back or the master comes out
     // upside down (1amfwm7fp88).

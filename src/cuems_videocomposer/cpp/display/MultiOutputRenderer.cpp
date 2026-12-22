@@ -186,8 +186,11 @@ void MultiOutputRenderer::setOutputSinkManager(OutputSinkManager* sinkManager) {
     outputSinkManager_ = sinkManager;
 }
 
-void MultiOutputRenderer::setCaptureEnabled(bool enabled) {
+void MultiOutputRenderer::setCaptureEnabled(bool enabled, int width, int height) {
     captureEnabled_ = enabled;
+    if (enabled) {
+        setCaptureResolution(width, height);  // none given: the canvas size, not the one of an earlier enable
+    }
 }
 
 void MultiOutputRenderer::setCaptureResolution(int width, int height) {
@@ -381,13 +384,14 @@ void MultiOutputRenderer::captureForVirtualOutputs() {
     }
     
     // Start async capture from canvas (double-buffered PBO)
-    canvas_->startAsyncCapture();
+    const bool scaled = captureWidth_ > 0 && captureHeight_ > 0;
+    canvas_->startAsyncCapture(scaled ? captureWidth_ : 0, scaled ? captureHeight_ : 0);
     
     // Check if previous capture is ready
     if (canvas_->isAsyncCaptureReady()) {
         // Allocate frame data
-        int width = canvas_->getWidth();
-        int height = canvas_->getHeight();
+        int width = scaled ? captureWidth_ : canvas_->getWidth();
+        int height = scaled ? captureHeight_ : canvas_->getHeight();
         size_t bufferSize = static_cast<size_t>(width * height * 4);
         
         FrameData frame;

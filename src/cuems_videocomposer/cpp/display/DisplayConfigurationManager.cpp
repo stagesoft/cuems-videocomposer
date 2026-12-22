@@ -32,6 +32,9 @@
 #include <ctime>
 #include <algorithm>
 #include <cctype>
+#include <cmath>
+#include <cstdlib>
+#include <filesystem>
 
 namespace videocomposer {
 
@@ -351,6 +354,13 @@ void DisplayConfigurationManager::setOutputEnabled(const std::string& name, bool
 // ============================================================================
 
 bool DisplayConfigurationManager::saveToFile(const std::string& path) const {
+    // Nothing else creates the default location's directory; any other path is the caller's to prepare.
+    if (path == getDefaultConfigPath()) {
+        const std::filesystem::path parent = std::filesystem::path(path).parent_path();
+        std::error_code ec;  // a failure shows as the open below failing
+        if (!parent.empty()) std::filesystem::create_directories(parent, ec);
+    }
+
     std::ofstream file(path);
     if (!file.is_open()) {
         LOG_ERROR << "DisplayConfigurationManager: Failed to open file for writing: " << path;
@@ -392,13 +402,21 @@ bool DisplayConfigurationManager::saveToFile(const std::string& path) const {
         file << "\n";
     }
     
+    file.flush();
+    if (!file) {
+        LOG_ERROR << "DisplayConfigurationManager: Failed to write " << path;
+        return false;
+    }
+
     LOG_INFO << "DisplayConfigurationManager: Saved configuration to " << path;
     return true;
 }
 
 bool DisplayConfigurationManager::loadFromFile(const std::string& path) {
     std::ifstream file(path);
-    if (!file.is_open()) {
+    // A directory opens as a stream too, and reads as an empty file
+    std::error_code ec;
+    if (!file.is_open() || std::filesystem::is_directory(path, ec)) {
         LOG_WARNING << "DisplayConfigurationManager: Failed to open file: " << path;
         return false;
     }
@@ -478,12 +496,20 @@ bool DisplayConfigurationManager::loadFromFile(const std::string& path) {
             if (key == "resolution") {
                 sscanf(value.c_str(), "%dx%d", &out->width, &out->height);
             } else if (key == "refresh") {
-                out->refreshRate = std::stod(value);
-                // refresh=<field rate>i. Values are not trimmed in this file, so look past a trailing space or the
-                // carriage return of a CRLF file: missing the "i" would set the output progressive without a word.
-                const size_t lastChar = value.find_last_not_of(" \t\r\n");
-                out->refreshInterlaced =
-                    lastChar != std::string::npos && (value[lastChar] == 'i' || value[lastChar] == 'I');
+                // A value that is not a number must not stop the start: log it and keep the default
+                char* end = nullptr;
+                const double rate = std::strtod(value.c_str(), &end);
+                if (end == value.c_str() || !std::isfinite(rate) || rate < 0.0) {
+                    LOG_WARNING << "DisplayConfigurationManager: " << currentOutput << " refresh=" << value
+                                << " in " << path << " is not a refresh rate - ignored";
+                } else {
+                    out->refreshRate = rate;
+                    // refresh=<field rate>i. Values are not trimmed in this file, so look past a trailing space or
+                    // the carriage return of a CRLF file: missing the "i" would set the output progressive silently.
+                    const size_t lastChar = value.find_last_not_of(" \t\r\n");
+                    out->refreshInterlaced =
+                        lastChar != std::string::npos && (value[lastChar] == 'i' || value[lastChar] == 'I');
+                }
             } else if (key == "canvas_region") {
                 sscanf(value.c_str(), "%d,%d,%d,%d",
                        &out->canvasX, &out->canvasY,
@@ -544,7 +570,7 @@ bool DisplayConfigurationManager::loadFromFile(const std::string& path) {
 std::string DisplayConfigurationManager::getDefaultConfigPath() {
     // Use XDG config directory if available
     const char* xdgConfig = getenv("XDG_CONFIG_HOME");
-    if (xdgConfig) {
+    if (xdgConfig && *xdgConfig) {  // unset or empty means ~/.config (XDG Base Directory)
         return std::string(xdgConfig) + "/cuems-videocomposer/display.conf";
     }
     

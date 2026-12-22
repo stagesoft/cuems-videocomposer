@@ -118,8 +118,7 @@ UNIT_TEST(config_cli_osc_without_a_port_is_the_default_port) {
     return true;
 }
 
-UNIT_XFAIL(config_cli_osc_without_a_port_leaves_the_next_option,
-           "--osc takes the next word even if it is an option: --osc --verbose sets port 0 and loses --verbose") {
+UNIT_TEST(config_cli_osc_without_a_port_leaves_the_next_option) {
     ConfigurationManager c;
     TEST_ASSERT_EQ(parse(c, {"--osc", "--verbose"}), 0);
     TEST_ASSERT(c.getBool("want_verbose", false));

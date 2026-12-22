@@ -197,8 +197,7 @@ UNIT_TEST(render_rotation_45_draws_a_diamond) {
 }
 
 // A 128x64 picture turned a quarter turn is 64 wide and 128 tall (cut off by the output above and below).
-UNIT_XFAIL(render_rotation_keeps_the_shape_on_a_wide_output,
-           "rotation is applied in normalised device coordinates: on a non-square output the picture is stretched") {
+UNIT_TEST(render_rotation_keeps_the_shape_on_a_wide_output) {
     RENDER_RIG(rig, 128, 64);
     Still still(solid(128, 64, kRed));
     still.props().rotation = 90.0f;
