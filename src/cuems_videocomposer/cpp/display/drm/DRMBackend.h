@@ -387,6 +387,7 @@ private:
 #ifdef HAVE_CONTRACT
     ContractSnapshotHolder contractSnapshot_;
     std::unique_ptr<ContractServer> contractServer_;
+    std::string contractGpuPci_;   // read once at start: the device does not change under a running VC
     void startContract();
     void publishContractSnapshot(bool announce);
     void publishContractWarning(const std::string& kind, const std::string& detail);

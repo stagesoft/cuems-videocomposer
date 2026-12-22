@@ -61,6 +61,8 @@ struct ContractOutputHardware {
     std::string connector;            // "HDMI-A-1"
     std::string connection;           // "connected" | "disconnected" | "unknown"
     std::string make, model, serial;  // EDID, empty when unknown
+    std::string gpuPci;               // PCI address of the GPU that owns the connector,
+                                      // "0000:00:02.0"; empty when not a PCI device
     int physicalWidthMm = 0;
     int physicalHeightMm = 0;
     bool hasCurrent = false;          // false: the VC drives no surface on it
@@ -99,6 +101,10 @@ std::string baseModeId(const ContractMode& m);
 /// people and tools quote -- the FIELD rate for interlaced modes (1080i60 ->
 /// "1920x1080@60.00i"), matching modetest and display.conf refresh=60i.
 std::string contractModeId(const ContractMode& m);
+
+/// The PCI address in the form the kernel and the hardware manager use:
+/// "<domain 4 hex>:<bus 2 hex>:<device 2 hex>.<function 1 hex>", lower case.
+std::string formatPciAddress(unsigned domain, unsigned bus, unsigned device, unsigned function);
 
 /// Thread-safe holder: the backend publishes, the contract threads read copies.
 class ContractSnapshotHolder {

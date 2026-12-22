@@ -67,6 +67,7 @@ ContractSnapshot sampleSnapshot() {
     a.connection = "connected";
     a.make = "GSM"; a.model = "LG UltraFine"; a.serial = "EXAMPLE0001";
     a.physicalWidthMm = 600; a.physicalHeightMm = 340;
+    a.gpuPci = "0000:00:02.0";
     a.modes.push_back(ContractMode::fromTiming(timing(148500, 1920, 2200, 1080, 1125, 0, 1u << 3)));
     a.modes.push_back(ContractMode::fromTiming(timing(74250, 1920, 2200, 1080, 1125, 1u << 4)));
     assignModeIds(a.modes);
@@ -221,6 +222,20 @@ bool test_Contract_HardwareShape() {
     const bool full = fa["modes"][1]["timing"]["htotal"] == 2200 && fa["modes"][1]["field_rate_hz"] == 60.0 &&
         fa["modes"][1]["id"] == "1920x1080@60.00i" && fa["current"]["mode_id"] == "1920x1080@60.00p";
     return simple && full;
+}
+
+bool test_Contract_GpuPciAddress() {
+    // The form the kernel and the hardware manager's port ids use (pci-<BDF>).
+    const bool fmt = formatPciAddress(0, 0, 2, 0) == "0000:00:02.0" &&
+                     formatPciAddress(0, 0xc1, 0, 0) == "0000:c1:00.0" &&
+                     formatPciAddress(0x10, 3, 0x1f, 7) == "0010:03:1f.7";
+    // Both views: the string when known, null when the device is not on PCI.
+    auto r = call(R"({"v":1,"id":"g","op":"get_hardware"})");
+    auto f = call(R"({"v":1,"id":"g","op":"get_hardware","detail":"full"})");
+    const auto& s = r["result"]["outputs"];
+    const auto& d = f["result"]["outputs"];
+    return fmt && s[0]["gpu_pci"] == "0000:00:02.0" && s[1].contains("gpu_pci") && s[1]["gpu_pci"].is_null() &&
+           d[0]["gpu_pci"] == "0000:00:02.0" && d[1]["gpu_pci"].is_null();
 }
 
 bool test_Contract_DuplicateModesCollapse() {

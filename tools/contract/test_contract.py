@@ -23,6 +23,7 @@ from vc_contract_client import ContractError, VcContractClient, VcContractEvents
 
 REAL = os.environ.get("VC_CONTRACT_REAL") == "1"
 MODE_ID = re.compile(r"^(\d+)x(\d+)@(\d+\.\d{2})([pi])$")
+PCI_ADDRESS = re.compile(r"^[0-9a-f]{4}:[0-9a-f]{2}:[0-9a-f]{2}\.[0-7]$")
 
 
 @pytest.fixture(scope="module")
@@ -85,6 +86,17 @@ def test_hardware_schema(client):
             assert "timing" not in m
         for ref in (o["current"], o["preferred"]):
             assert ref is None or ref in ids
+
+
+def test_gpu_pci(client):
+    if "gpu_pci" not in client.caps():
+        pytest.skip("this videocomposer does not report gpu_pci")
+    views = (client.hardware()["outputs"], client.request_raw({"op": "get_hardware", "detail": "full"})["outputs"])
+    for outputs in views:
+        values = {o["gpu_pci"] for o in outputs}  # KeyError if an output lacks the field
+        assert len(values) == 1, f"one videocomposer drives one GPU, got {values}"
+        value = values.pop()
+        assert value is None or PCI_ADDRESS.match(value), value
 
 
 def test_hardware_full_detail(client):

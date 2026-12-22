@@ -49,7 +49,8 @@ def simple(hw):
             seen.add(m["id"])
             modes.append({"id": m["id"], "width": m["width"], "height": m["height"],
                           "hz": m["field_rate_hz"], "interlaced": m["interlaced"]})
-        outs.append({"connector": o["connector"], "connection": o["connection"], "edid": o["edid"],
+        outs.append({"connector": o["connector"], "connection": o["connection"],
+                     "gpu_pci": o["gpu_pci"], "edid": o["edid"],
                      "current": o["current"]["id"] if o["current"] else None,
                      "preferred": preferred, "modes": modes})
     return {"outputs": outs}
@@ -61,10 +62,10 @@ def canned_hardware():
              mode(1920, 1080, 74250, 2200, 1125, interlaced=True)]
     out = []
     for name, serial in (("HDMI-A-1", "MOCK0001"), ("HDMI-A-2", "MOCK0002")):
-        out.append({"connector": name, "connection": "connected",
+        out.append({"connector": name, "connection": "connected", "gpu_pci": "0000:00:02.0",
                     "edid": {"make": "MCK", "model": "Mock 4K", "serial": serial},
                     "physical_mm": [600, 340], "current": modes[0], "modes": modes})
-    out.append({"connector": "HDMI-A-3", "connection": "disconnected",
+    out.append({"connector": "HDMI-A-3", "connection": "disconnected", "gpu_pci": "0000:00:02.0",
                 "edid": {"make": "", "model": "", "serial": ""}, "physical_mm": [0, 0],
                 "current": None, "modes": []})
     return {"outputs": out}
@@ -104,7 +105,7 @@ def handle(raw, ident):
     if req["v"] > VERSION:
         return err("version_unsupported", "this videocomposer speaks contract v1", max_v=VERSION)
     if op == "get_caps":
-        return ok({"caps": ["report_v1", "mode_timing", "interlace_flag"]})
+        return ok({"caps": ["report_v1", "mode_timing", "interlace_flag", "gpu_pci"]})
     if op == "get_hardware":
         full = canned_hardware()
         return ok(full if req.get("detail") == "full" else simple(full))

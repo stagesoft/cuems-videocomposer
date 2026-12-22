@@ -83,4 +83,11 @@ void assignModeIds(std::vector<ContractMode>& modes) {
     }
 }
 
+std::string formatPciAddress(unsigned domain, unsigned bus, unsigned device, unsigned function) {
+    char buf[16];
+    std::snprintf(buf, sizeof(buf), "%04x:%02x:%02x.%x", domain & 0xffffu, bus & 0xffu, device & 0x1fu,
+                  function & 0x7u);
+    return buf;
+}
+
 } // namespace videocomposer

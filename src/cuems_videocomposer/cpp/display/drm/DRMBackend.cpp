@@ -2824,6 +2824,21 @@ ContractModeTiming toContractTiming(const drmModeModeInfo& m) {
     t.type = m.type;
     return t;
 }
+// PCI address of the GPU behind a DRM fd, "" when the device is not on PCI
+// (or libdrm cannot tell). The hardware manager keys video ports on it.
+std::string pciAddressOfDrmFd(int fd) {
+    drmDevicePtr dev = nullptr;
+    if (fd < 0 || drmGetDevice2(fd, 0, &dev) != 0 || !dev) {
+        return {};
+    }
+    std::string address;
+    if (dev->bustype == DRM_BUS_PCI && dev->businfo.pci) {
+        const auto* p = dev->businfo.pci;
+        address = formatPciAddress(p->domain, p->bus, p->dev, p->func);
+    }
+    drmFreeDevice(&dev);
+    return address;
+}
 bool sameTiming(const ContractModeTiming& a, const ContractModeTiming& b) {
     return a.clockKhz == b.clockKhz && a.hdisplay == b.hdisplay && a.hsyncStart == b.hsyncStart &&
            a.hsyncEnd == b.hsyncEnd && a.htotal == b.htotal && a.vdisplay == b.vdisplay &&
@@ -2844,7 +2859,10 @@ void DRMBackend::startContract() {
         id.hostname = host;
     }
     id.pid = static_cast<int64_t>(getpid());
-    id.caps = {"report_v1", "mode_timing", "interlace_flag"};
+    id.caps = {"report_v1", "mode_timing", "interlace_flag", "gpu_pci"};
+    contractGpuPci_ = outputManager_ ? pciAddressOfDrmFd(outputManager_->getFd()) : std::string();
+    LOG_INFO << "Contract: GPU PCI address "
+             << (contractGpuPci_.empty() ? std::string("unknown (not a PCI device)") : contractGpuPci_);
     contractServer_ = std::make_unique<ContractServer>(contractSnapshot_, id);
     publishContractSnapshot(false);
     if (!contractServer_->start()) {
@@ -2862,6 +2880,7 @@ void DRMBackend::publishContractSnapshot(bool announce) {
         ContractOutputHardware hw;
         hw.connector = r.info.name;
         hw.connection = r.connection == 1 ? "connected" : (r.connection == 2 ? "disconnected" : "unknown");
+        hw.gpuPci = contractGpuPci_;
         hw.make = r.info.make;
         hw.model = r.info.model;
         hw.serial = r.info.serialNumber;

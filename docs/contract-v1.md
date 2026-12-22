@@ -70,11 +70,21 @@ fields they do not know. Anything that changes meaning bumps `v`. Capabilities a
 ### 2.2 `get_caps`
 
 ```json
-→ {"result": {"caps": ["report_v1", "mode_timing", "interlace_flag"]}}
+→ {"result": {"caps": ["report_v1", "mode_timing", "interlace_flag", "gpu_pci"]}}
 ```
 
+| Token | Means |
+|---|---|
+| `report_v1` | The read-only requests and events of this document |
+| `mode_timing` | `get_hardware` with `"detail": "full"` returns the raw DRM timings |
+| `interlace_flag` | Modes carry `interlaced`, and interlaced ids end in `i` |
+| `gpu_pci` | Every `get_hardware` output carries `gpu_pci` (§2.3). A VC without the token does not send the field |
+
 `hotplug` is **not** in v1's list yet: cable plug/unplug events will be announced by that token when they
-exist. Until then, re-read `get_hardware` when you need fresh connector state.
+exist. **Until then the VC does not see cable changes at all.** It reads the connectors once, when it
+starts, and `get_hardware` keeps answering with what it saw then: re-reading it does **not** give fresh
+connector state. A cable plugged or unplugged later, or a monitor swapped, shows only after a VC restart. For
+live presence, read the kernel (`/sys/class/drm/card*-<connector>/status`).
 
 ### 2.3 `get_hardware`
 
@@ -90,6 +100,7 @@ One entry per connector of the GPU, connected or not (example values):
 {"outputs": [
   {"connector": "HDMI-A-1",
    "connection": "connected",
+   "gpu_pci": "0000:00:02.0",
    "edid": {"make": "GSM", "model": "LG ULTRAFINE", "serial": "EXAMPLE0001"},
    "current": "3840x2160@29.97p",
    "preferred": "3840x2160@60.00p",
@@ -98,7 +109,8 @@ One entry per connector of the GPU, connected or not (example values):
      {"id": "3840x2160@29.97p", "width": 3840, "height": 2160, "hz": 29.97, "interlaced": false},
      {"id": "1920x1080@60.00i", "width": 1920, "height": 1080, "hz": 60.0,  "interlaced": true}
    ]},
-  {"connector": "HDMI-A-3", "connection": "disconnected", "edid": {"make": "", "model": "", "serial": ""},
+  {"connector": "HDMI-A-3", "connection": "disconnected", "gpu_pci": "0000:00:02.0",
+   "edid": {"make": "", "model": "", "serial": ""},
    "current": null, "preferred": null, "modes": []}
 ]}
 ```
@@ -112,10 +124,15 @@ One entry per connector of the GPU, connected or not (example values):
   `refresh=60i` asks for. Interlaced modes are listed but the VC never selects one unless asked explicitly.
 - Modes that differ only in timing details (CEA and CVT variants, EDID duplicates) collapse onto one `id`.
 - `connection`: `connected`, `disconnected` or `unknown` (the kernel could not tell; do not treat it as
-  disconnected).
-- `current` is the mode the VC **drives** on that connector, or `null` when it drives nothing there
-  (disconnected, `enabled=false` in `display.conf`, or plugged after the VC started — the VC builds its outputs
-  only at start).
+  disconnected). It is the state **when the VC started** (§2.2), and so are `edid` and `modes`.
+- `gpu_pci` (with the `gpu_pci` cap): the PCI address of the GPU that owns the connector, in the kernel's
+  form `<domain>:<bus>:<device>.<function>`, lower-case hex (`0000:00:02.0`, `0000:c1:00.0`); `null` when the
+  GPU is not a PCI device. Connector names repeat across GPUs, so join on the pair (`gpu_pci`, `connector`).
+  One VC drives one GPU: every output of a reply has the same value.
+- `current` is the mode the VC **drives** on that connector, or `null` when it drives nothing there:
+  disconnected; `enabled=false` in `display.conf`; connected but without an `[output:…]` section under
+  `canvas_layout=custom` (the VC switches such an output off, unless no listed, enabled output is
+  connected); or plugged after the VC started (the VC builds its outputs only at start).
 - EDID serial numbers are personal-ish data; the socket permissions keep them to `cuems`.
 
 **Diagnostics view.** `{"v": 1, "id": …, "op": "get_hardware", "detail": "full"}` returns every mode as reported

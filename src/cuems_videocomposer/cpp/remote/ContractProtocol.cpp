@@ -81,6 +81,7 @@ json simpleHardwareDoc(const ContractSnapshot& s) {
         outputs.push_back(json{
             {"connector", o.connector},
             {"connection", o.connection},
+            {"gpu_pci", o.gpuPci.empty() ? json(nullptr) : json(o.gpuPci)},
             {"edid", json{{"make", o.make}, {"model", o.model}, {"serial", o.serial}}},
             {"current", o.hasCurrent ? json(contractModeId(o.current)) : json(nullptr)},
             {"preferred", preferred.empty() ? json(nullptr) : json(preferred)},
@@ -100,6 +101,7 @@ json hardwareDoc(const ContractSnapshot& s) {
         outputs.push_back(json{
             {"connector", o.connector},
             {"connection", o.connection},
+            {"gpu_pci", o.gpuPci.empty() ? json(nullptr) : json(o.gpuPci)},
             {"edid", json{{"make", o.make}, {"model", o.model}, {"serial", o.serial}}},
             {"physical_mm", json::array({o.physicalWidthMm, o.physicalHeightMm})},
             {"current", o.hasCurrent ? modeJson(o.current) : json(nullptr)},
