@@ -90,7 +90,7 @@ One entry per connector of the GPU, connected or not (example values):
 {"outputs": [
   {"connector": "HDMI-A-1",
    "connection": "connected",
-   "edid": {"make": "GSM", "model": "LG ULTRAFINE", "serial": "506NTMXDV771"},
+   "edid": {"make": "GSM", "model": "LG ULTRAFINE", "serial": "EXAMPLE0001"},
    "current": "3840x2160@29.97p",
    "preferred": "3840x2160@60.00p",
    "modes": [

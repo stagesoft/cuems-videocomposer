@@ -65,7 +65,7 @@ ContractSnapshot sampleSnapshot() {
     ContractOutputHardware a;
     a.connector = "HDMI-A-1";
     a.connection = "connected";
-    a.make = "GSM"; a.model = "LG UltraFine"; a.serial = "506NTMXDV771";
+    a.make = "GSM"; a.model = "LG UltraFine"; a.serial = "EXAMPLE0001";
     a.physicalWidthMm = 600; a.physicalHeightMm = 340;
     a.modes.push_back(ContractMode::fromTiming(timing(148500, 1920, 2200, 1080, 1125, 0, 1u << 3)));
     a.modes.push_back(ContractMode::fromTiming(timing(74250, 1920, 2200, 1080, 1125, 1u << 4)));
@@ -209,7 +209,7 @@ bool test_Contract_HardwareShape() {
     const auto& a = outs[0];
     const auto& b = outs[1];
     const bool simple = a["connector"] == "HDMI-A-1" && a["connection"] == "connected" &&
-        a["edid"]["serial"] == "506NTMXDV771" && a["current"] == "1920x1080@60.00p" &&
+        a["edid"]["serial"] == "EXAMPLE0001" && a["current"] == "1920x1080@60.00p" &&
         a["preferred"] == "1920x1080@60.00p" && a["modes"].size() == 2 &&
         a["modes"][1]["id"] == "1920x1080@60.00i" && a["modes"][1]["hz"] == 60.0 &&
         a["modes"][1]["interlaced"] == true && !a["modes"][0].contains("timing") &&
