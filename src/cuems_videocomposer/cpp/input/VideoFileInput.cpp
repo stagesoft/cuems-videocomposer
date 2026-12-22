@@ -21,6 +21,7 @@
 
 #include "VideoFileInput.h"
 #include "AsyncWaitPolicy.h"
+#include "SwsColor.h"
 #include "../../ffcompat.h"
 #include "../utils/CLegacyBridge.h"
 #include "../utils/Logger.h"
@@ -1770,6 +1771,7 @@ bool VideoFileInput::readFrame(int64_t frameNumber, FrameBuffer& buffer) {
         if (!swsCtx_) {
             return false;
         }
+        setSwsSourceColor(swsCtx_, *frame_, streamCodecParams());
         swsCtxWidth_ = frameInfo_.width;
         swsCtxHeight_ = frameInfo_.height;
     }
@@ -2297,6 +2299,7 @@ bool VideoFileInput::transferHardwareFrameToGPU(AVFrame* hwFrame, GPUTextureFram
         if (!swsCtx_) {
             return false;
         }
+        setSwsSourceColor(swsCtx_, *sourceFrame, streamCodecParams());
         swsCtxWidth_ = sourceFrame->width;
         swsCtxHeight_ = sourceFrame->height;
         swsCtxFormat_ = srcFormat;
