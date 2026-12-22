@@ -45,6 +45,9 @@
 #include "DRMSurface.h"
 #include "../CadenceStats.h"
 #include "../CanvasSize.h"
+#ifdef HAVE_CONTRACT
+#include "../../remote/ContractServer.h"
+#endif
 #include <vector>
 #include <map>
 #include <array>
@@ -376,6 +379,18 @@ private:
     std::map<std::string, int64_t> cadenceStampedMsc_;
     std::vector<CadenceStats::Sample> collectCadenceSamples(LayerManager* layerManager) const;
     void stampCadenceFlips();
+    // Hardware-configuration contract, phase 2a: report only (docs/contract-v1.md).
+    // The snapshot is rebuilt on the render thread when contractDirty_ is set by
+    // a configuration change, copied into the holder, served by the server's
+    // own threads.
+    bool contractDirty_ = false;
+#ifdef HAVE_CONTRACT
+    ContractSnapshotHolder contractSnapshot_;
+    std::unique_ptr<ContractServer> contractServer_;
+    void startContract();
+    void publishContractSnapshot(bool announce);
+    void publishContractWarning(const std::string& kind, const std::string& detail);
+#endif
 
     /**
      * Surfaces that may present this iteration, in physical layout order.

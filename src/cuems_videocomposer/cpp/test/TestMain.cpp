@@ -355,6 +355,19 @@ extern bool test_CadenceStats_IrregularPairCountedOutsideA();
 extern bool test_CadenceStats_MissedVsyncFromMscGap();
 extern bool test_CadenceStats_WrapSkipBackDiscontinuity();
 extern bool test_CadenceStats_PerOutputAndLayerRemoval();
+#ifdef HAVE_CONTRACT_TESTS
+extern bool test_Contract_ModeFromTimingAndIds();
+extern bool test_Contract_HelloIgnoresVersion();
+extern bool test_Contract_Errors();
+extern bool test_Contract_HardwareShape();
+extern bool test_Contract_DuplicateModesCollapse();
+extern bool test_Contract_StateShowLock();
+extern bool test_Contract_CachedHardwareMatches();
+extern bool test_Contract_ServerRoundTripAndBindFailure();
+extern bool test_Contract_ServerLifecycleStress();
+extern bool test_Contract_OversizedRequestDoesNotKillServer();
+extern bool test_Contract_PubEventsReachSubscriber();
+#endif
 extern bool test_PresentationTiming_CaptureDisabled_NoOp();
 extern bool test_PresentationTiming_FifoPairing();
 extern bool test_PresentationTiming_FifoPairing_UsesKernelUst();
@@ -682,6 +695,19 @@ int main() {
     TestFramework::instance().addTest("CadenceStats_MissedVsyncFromMscGap", test_CadenceStats_MissedVsyncFromMscGap);
     TestFramework::instance().addTest("CadenceStats_WrapSkipBackDiscontinuity", test_CadenceStats_WrapSkipBackDiscontinuity);
     TestFramework::instance().addTest("CadenceStats_PerOutputAndLayerRemoval", test_CadenceStats_PerOutputAndLayerRemoval);
+#ifdef HAVE_CONTRACT_TESTS
+    TestFramework::instance().addTest("Contract_ModeFromTimingAndIds", test_Contract_ModeFromTimingAndIds);
+    TestFramework::instance().addTest("Contract_HelloIgnoresVersion", test_Contract_HelloIgnoresVersion);
+    TestFramework::instance().addTest("Contract_Errors", test_Contract_Errors);
+    TestFramework::instance().addTest("Contract_HardwareShape", test_Contract_HardwareShape);
+    TestFramework::instance().addTest("Contract_DuplicateModesCollapse", test_Contract_DuplicateModesCollapse);
+    TestFramework::instance().addTest("Contract_StateShowLock", test_Contract_StateShowLock);
+    TestFramework::instance().addTest("Contract_CachedHardwareMatches", test_Contract_CachedHardwareMatches);
+    TestFramework::instance().addTest("Contract_ServerRoundTripAndBindFailure", test_Contract_ServerRoundTripAndBindFailure);
+    TestFramework::instance().addTest("Contract_ServerLifecycleStress", test_Contract_ServerLifecycleStress);
+    TestFramework::instance().addTest("Contract_OversizedRequestDoesNotKillServer", test_Contract_OversizedRequestDoesNotKillServer);
+    TestFramework::instance().addTest("Contract_PubEventsReachSubscriber", test_Contract_PubEventsReachSubscriber);
+#endif
     TestFramework::instance().addTest("PresentationTiming_CaptureDisabled_NoOp", test_PresentationTiming_CaptureDisabled_NoOp);
     TestFramework::instance().addTest("PresentationTiming_FifoPairing", test_PresentationTiming_FifoPairing);
     TestFramework::instance().addTest("PresentationTiming_FifoPairing_UsesKernelUst", test_PresentationTiming_FifoPairing_UsesKernelUst);
