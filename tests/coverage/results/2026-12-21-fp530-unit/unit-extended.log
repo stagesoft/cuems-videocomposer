@@ -1,0 +1,2619 @@
+Test: canvas_blend_corner_multiplies_both_ramps ... libEGL warning: failed to open /dev/dri/card0: Permission denied
+
+[INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+PASSED
+Test: canvas_blend_gamma_shapes_the_ramp ... [INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+PASSED
+Test: canvas_blend_is_off_by_default ... [INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+PASSED
+Test: canvas_blend_left_ramp_is_smoothstep_over_the_given_width ... [INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+PASSED
+Test: canvas_blend_overlap_of_two_projectors_keeps_full_brightness ... [INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+[INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+light at overlap pixel 4 is 0.767 of full
+EXPECTED FAILURE (the ramp signal is alpha^gamma instead of alpha^(1/gamma): the overlap's middle gets 7 % of the light)
+Test: canvas_blend_right_ramp_mirrors_the_left ... [INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+PASSED
+Test: canvas_blend_top_fades_the_top_of_the_picture ... [INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+level is 255; wanted 1
+Assertion failed: close(rig.at(30, kH - 1), to8(smooth(12, 0.5))) at <src>/src/cuems_videocomposer/cpp/test/unit/canvas/TestCanvasBlitBlend.cpp:142
+EXPECTED FAILURE (blend 'top' fades the bottom rows of the scanned-out picture and 'bottom' the top rows)
+Test: canvas_blend_width_is_in_output_pixels_when_scaled ... [INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+PASSED
+Test: canvas_blit_before_init_and_after_cleanup_draws_nothing ... [ERROR] OutputBlitShader: Not initialized
+[INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+[WARNING] OutputBlitShader: Already initialized
+[ERROR] OutputBlitShader: Not initialized
+[INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+PASSED
+Test: canvas_blit_neutral_warp_changes_nothing ... [INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+PASSED
+Test: canvas_blit_one_to_one_shows_exactly_the_region ... [INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+PASSED
+Test: canvas_blit_scales_the_region_to_the_physical_output ... [INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+PASSED
+Test: canvas_blit_simple_stretches_a_source_rectangle ... [INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+PASSED
+Test: canvas_blit_two_regions_side_by_side_split_the_canvas ... [INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+PASSED
+Test: canvas_blit_warp_displaces_by_a_tenth_of_the_output_and_clamps ... [INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+PASSED
+Test: canvas_blit_warp_stays_inside_the_region ... [INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+PASSED
+Test: canvas_color_blit_leaves_the_gl_state_the_layer_renderer_expects ... [INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+PASSED
+Test: canvas_color_brightness_and_contrast ... [INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+PASSED
+Test: canvas_color_failing_draw_is_detected_and_falls_back ... [INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+[ERROR] OutputColor: o color program draw failed (GL 0x0502) — this output runs without color
+PASSED
+Test: canvas_color_identity_lut_changes_nothing ... [INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+PASSED
+Test: canvas_color_lut_axes_follow_the_cube_order ... [INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+PASSED
+Test: canvas_color_lut_honours_its_input_domain ... [INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+PASSED
+Test: canvas_color_only_outputs_with_colour_use_the_colour_program ... [INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+PASSED
+Test: canvas_color_order_is_trims_then_lut_then_ramp ... [INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+PASSED
+Test: canvas_color_program_keeps_geometry_and_warp ... [INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+PASSED
+Test: canvas_color_saturation_hue_and_gamma ... [INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+PASSED
+Test: canvas_color_stale_gl_errors_are_not_blamed_on_the_colour_program ... [INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+PASSED
+Test: canvas_lut_drain_without_a_context_only_forgets_the_names ... PASSED
+Test: canvas_lut_names_of_an_ended_context_are_never_deleted_later ... PASSED
+Test: canvas_lut_placeholder_is_one_black_texel_per_context ... PASSED
+Test: canvas_lut_texture_holds_the_table_red_fastest ... PASSED
+Test: canvas_lut_texture_is_deleted_by_the_drain_not_the_destructor ... PASSED
+Test: canvas_lut_texture_refuses_malformed_tables ... PASSED
+Test: canvas_lut_texture_reports_domain_and_texel_centre_transform ... PASSED
+Test: canvas_lut_texture_upload_restores_the_callers_state ... PASSED
+Test: canvas_multi_canvas_follows_the_declared_layout ... [INFO] VirtualCanvas: Initialized
+[INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 148)
+[INFO] Shader program created successfully (ID: 151)
+[INFO] Shader program created successfully (ID: 154)
+[INFO] Shader program created successfully (ID: 157)
+[INFO] Shader program created successfully (ID: 160)
+[INFO] Shader program created successfully (ID: 163)
+[INFO] Shader program created successfully (ID: 166)
+[INFO] Shader-based rendering enabled
+[INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+[INFO] MultiOutputRenderer: largest canvas side this GPU allows: 16384 px (texture 16384, renderbuffer 16384, viewport 16384x16384)
+[INFO] MultiOutputRenderer: Initialized with Virtual Canvas mode
+[INFO] MultiOutputRenderer: Configured output 0 (HDMI-A-1) canvas: 0,0 64x32
+[INFO] VirtualCanvas: Configuring 128x48
+[INFO] VirtualCanvas: Created FBO 128x48 (texture=105, fbo=32)
+[INFO] VirtualCanvas: Configured 128x48
+[INFO] MultiOutputRenderer: Canvas configured to 128x48 (declared by display.conf; the driven outputs cover 64x32)
+[INFO] VirtualCanvas: Configuring 64x32
+[INFO] VirtualCanvas: Created FBO 64x32 (texture=106, fbo=33)
+[INFO] VirtualCanvas: Configured 64x32
+[ERROR] MultiOutputRenderer: the canvas display.conf declares, 16448x32, cannot be had: a side is beyond this GPU's limit of 16384 px, not attempted. Using the driven outputs' 64x32 instead: the engine's canvas and this one differ, so cues are misplaced
+[INFO] MultiOutputRenderer: Canvas configured to 64x32
+[INFO] MultiOutputRenderer: Canvas configured to 64x32
+[INFO] VirtualCanvas: Cleaned up
+PASSED
+Test: canvas_multi_canvas_is_the_bounding_box_of_the_regions ... [INFO] VirtualCanvas: Initialized
+[INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 174)
+[INFO] Shader program created successfully (ID: 177)
+[INFO] Shader program created successfully (ID: 180)
+[INFO] Shader program created successfully (ID: 183)
+[INFO] Shader program created successfully (ID: 186)
+[INFO] Shader program created successfully (ID: 189)
+[INFO] Shader program created successfully (ID: 192)
+[INFO] Shader-based rendering enabled
+[INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+[INFO] MultiOutputRenderer: largest canvas side this GPU allows: 16384 px (texture 16384, renderbuffer 16384, viewport 16384x16384)
+[INFO] MultiOutputRenderer: Initialized with Virtual Canvas mode
+[INFO] MultiOutputRenderer: Configured output 0 (A) canvas: 0,0 40x30
+[INFO] MultiOutputRenderer: Configured output 1 (B) canvas: 100,50 20x10
+[INFO] VirtualCanvas: Configuring 120x60
+[INFO] VirtualCanvas: Created FBO 120x60 (texture=110, fbo=36)
+[INFO] VirtualCanvas: Configured 120x60
+[INFO] MultiOutputRenderer: Canvas configured to 120x60
+[INFO] MultiOutputRenderer: Configured output 0 (A) canvas: 0,0 40x30
+[INFO] VirtualCanvas: Configuring 40x30
+[INFO] VirtualCanvas: Created FBO 40x30 (texture=111, fbo=37)
+[INFO] VirtualCanvas: Configured 40x30
+[INFO] MultiOutputRenderer: Canvas configured to 40x30
+[INFO] VirtualCanvas: Cleaned up
+PASSED
+Test: canvas_multi_capture_resolution_is_honoured ... [INFO] VirtualCanvas: Initialized
+[INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 200)
+[INFO] Shader program created successfully (ID: 203)
+[INFO] Shader program created successfully (ID: 206)
+[INFO] Shader program created successfully (ID: 209)
+[INFO] Shader program created successfully (ID: 212)
+[INFO] Shader program created successfully (ID: 215)
+[INFO] Shader program created successfully (ID: 218)
+[INFO] Shader-based rendering enabled
+[INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+[INFO] MultiOutputRenderer: largest canvas side this GPU allows: 16384 px (texture 16384, renderbuffer 16384, viewport 16384x16384)
+[INFO] MultiOutputRenderer: Initialized with Virtual Canvas mode
+[INFO] MultiOutputRenderer: Configured output 0 (HDMI-A-1) canvas: 0,0 32x24
+[INFO] MultiOutputRenderer: Configured output 1 (HDMI-A-2) canvas: 32,0 32x24
+[INFO] VirtualCanvas: Configuring 64x24
+[INFO] VirtualCanvas: Created FBO 64x24 (texture=115, fbo=40)
+[INFO] VirtualCanvas: Configured 64x24
+[INFO] MultiOutputRenderer: Canvas configured to 64x24
+[INFO] OutputSinkManager: Added sink 'canvas-test' (records frames)
+[INFO] VirtualCanvas: Initialized PBOs for async capture (6144 bytes each)
+Assertion failed: frames.back().width == 32 (64 != 32) at <src>/src/cuems_videocomposer/cpp/test/unit/canvas/TestCanvasMultiOutput.cpp:500
+[INFO] OutputSinkManager: Closed all sinks
+[INFO] OutputSinkManager: Cleared all sinks
+[INFO] VirtualCanvas: Cleaned up
+EXPECTED FAILURE (setCaptureResolution() (output/capture enable <w> <h>) is stored and never used)
+Test: canvas_multi_disabled_output_is_black_but_still_swapped ... [INFO] VirtualCanvas: Initialized
+[INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 226)
+[INFO] Shader program created successfully (ID: 229)
+[INFO] Shader program created successfully (ID: 232)
+[INFO] Shader program created successfully (ID: 235)
+[INFO] Shader program created successfully (ID: 238)
+[INFO] Shader program created successfully (ID: 241)
+[INFO] Shader program created successfully (ID: 244)
+[INFO] Shader-based rendering enabled
+[INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+[INFO] MultiOutputRenderer: largest canvas side this GPU allows: 16384 px (texture 16384, renderbuffer 16384, viewport 16384x16384)
+[INFO] MultiOutputRenderer: Initialized with Virtual Canvas mode
+[INFO] MultiOutputRenderer: Configured output 0 (HDMI-A-1) canvas: 0,0 32x24
+[INFO] MultiOutputRenderer: Configured output 1 (HDMI-A-2) canvas: 32,0 32x24
+[INFO] VirtualCanvas: Configuring 64x24
+[INFO] VirtualCanvas: Created FBO 64x24 (texture=119, fbo=43)
+[INFO] VirtualCanvas: Configured 64x24
+[INFO] MultiOutputRenderer: Canvas configured to 64x24
+[INFO] VirtualCanvas: Cleaned up
+PASSED
+Test: canvas_multi_each_output_shows_its_region ... [INFO] VirtualCanvas: Initialized
+[INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 252)
+[INFO] Shader program created successfully (ID: 255)
+[INFO] Shader program created successfully (ID: 258)
+[INFO] Shader program created successfully (ID: 261)
+[INFO] Shader program created successfully (ID: 264)
+[INFO] Shader program created successfully (ID: 267)
+[INFO] Shader program created successfully (ID: 270)
+[INFO] Shader-based rendering enabled
+[INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+[INFO] MultiOutputRenderer: largest canvas side this GPU allows: 16384 px (texture 16384, renderbuffer 16384, viewport 16384x16384)
+[INFO] MultiOutputRenderer: Initialized with Virtual Canvas mode
+[INFO] MultiOutputRenderer: Configured output 0 (HDMI-A-1) canvas: 0,0 32x24
+[INFO] MultiOutputRenderer: Configured output 1 (HDMI-A-2) canvas: 32,0 32x24
+[INFO] VirtualCanvas: Configuring 64x24
+[INFO] VirtualCanvas: Created FBO 64x24 (texture=123, fbo=46)
+[INFO] VirtualCanvas: Configured 64x24
+[INFO] MultiOutputRenderer: Canvas configured to 64x24
+[INFO] VirtualCanvas: Cleaned up
+PASSED
+Test: canvas_multi_init_reads_the_gpu_limit_and_can_be_repeated ... [INFO] VirtualCanvas: Initialized
+[INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 278)
+[INFO] Shader program created successfully (ID: 281)
+[INFO] Shader program created successfully (ID: 284)
+[INFO] Shader program created successfully (ID: 287)
+[INFO] Shader program created successfully (ID: 290)
+[INFO] Shader program created successfully (ID: 293)
+[INFO] Shader program created successfully (ID: 296)
+[INFO] Shader-based rendering enabled
+[INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+[INFO] MultiOutputRenderer: largest canvas side this GPU allows: 16384 px (texture 16384, renderbuffer 16384, viewport 16384x16384)
+[INFO] MultiOutputRenderer: Initialized with Virtual Canvas mode
+[WARNING] MultiOutputRenderer: Already initialized
+[INFO] VirtualCanvas: Cleaned up
+[INFO] VirtualCanvas: Initialized
+[INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 304)
+[INFO] Shader program created successfully (ID: 307)
+[INFO] Shader program created successfully (ID: 310)
+[INFO] Shader program created successfully (ID: 313)
+[INFO] Shader program created successfully (ID: 316)
+[INFO] Shader program created successfully (ID: 319)
+[INFO] Shader program created successfully (ID: 322)
+[INFO] Shader-based rendering enabled
+[INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+[INFO] MultiOutputRenderer: largest canvas side this GPU allows: 16384 px (texture 16384, renderbuffer 16384, viewport 16384x16384)
+[INFO] MultiOutputRenderer: Initialized with Virtual Canvas mode
+[INFO] VirtualCanvas: Cleaned up
+PASSED
+Test: canvas_multi_layer_fitted_to_a_region_appears_on_that_output_only ... [INFO] VirtualCanvas: Initialized
+[INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 330)
+[INFO] Shader program created successfully (ID: 333)
+[INFO] Shader program created successfully (ID: 336)
+[INFO] Shader program created successfully (ID: 339)
+[INFO] Shader program created successfully (ID: 342)
+[INFO] Shader program created successfully (ID: 345)
+[INFO] Shader program created successfully (ID: 348)
+[INFO] Shader-based rendering enabled
+[INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+[INFO] MultiOutputRenderer: largest canvas side this GPU allows: 16384 px (texture 16384, renderbuffer 16384, viewport 16384x16384)
+[INFO] MultiOutputRenderer: Initialized with Virtual Canvas mode
+[INFO] MultiOutputRenderer: Configured output 0 (A) canvas: 0,0 64x36
+[INFO] MultiOutputRenderer: Configured output 1 (B) canvas: 64,0 64x36
+[INFO] VirtualCanvas: Configuring 128x36
+[INFO] VirtualCanvas: Created FBO 128x36 (texture=129, fbo=49)
+[INFO] VirtualCanvas: Configured 128x36
+[INFO] MultiOutputRenderer: Canvas configured to 128x36
+[INFO] VirtualCanvas: Cleaned up
+[INFO] VirtualCanvas: Initialized
+[INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 356)
+[INFO] Shader program created successfully (ID: 359)
+[INFO] Shader program created successfully (ID: 362)
+[INFO] Shader program created successfully (ID: 365)
+[INFO] Shader program created successfully (ID: 368)
+[INFO] Shader program created successfully (ID: 371)
+[INFO] Shader program created successfully (ID: 374)
+[INFO] Shader-based rendering enabled
+[INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+[INFO] MultiOutputRenderer: largest canvas side this GPU allows: 16384 px (texture 16384, renderbuffer 16384, viewport 16384x16384)
+[INFO] MultiOutputRenderer: Initialized with Virtual Canvas mode
+[INFO] MultiOutputRenderer: Configured output 0 (A) canvas: 0,0 64x36
+[INFO] MultiOutputRenderer: Configured output 1 (B) canvas: 64,0 64x36
+[INFO] VirtualCanvas: Configuring 128x36
+[INFO] VirtualCanvas: Created FBO 128x36 (texture=134, fbo=52)
+[INFO] VirtualCanvas: Configured 128x36
+[INFO] MultiOutputRenderer: Canvas configured to 128x36
+[INFO] VirtualCanvas: Cleaned up
+[INFO] VirtualCanvas: Initialized
+[INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 382)
+[INFO] Shader program created successfully (ID: 385)
+[INFO] Shader program created successfully (ID: 388)
+[INFO] Shader program created successfully (ID: 391)
+[INFO] Shader program created successfully (ID: 394)
+[INFO] Shader program created successfully (ID: 397)
+[INFO] Shader program created successfully (ID: 400)
+[INFO] Shader-based rendering enabled
+[INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+[INFO] MultiOutputRenderer: largest canvas side this GPU allows: 16384 px (texture 16384, renderbuffer 16384, viewport 16384x16384)
+[INFO] MultiOutputRenderer: Initialized with Virtual Canvas mode
+[INFO] MultiOutputRenderer: Configured output 0 (A) canvas: 0,0 64x36
+[INFO] MultiOutputRenderer: Configured output 1 (B) canvas: 0,36 64x36
+[INFO] VirtualCanvas: Configuring 64x72
+[INFO] VirtualCanvas: Created FBO 64x72 (texture=139, fbo=55)
+[INFO] VirtualCanvas: Configured 64x72
+[INFO] MultiOutputRenderer: Canvas configured to 64x72
+[INFO] VirtualCanvas: Cleaned up
+[INFO] VirtualCanvas: Initialized
+[INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 408)
+[INFO] Shader program created successfully (ID: 411)
+[INFO] Shader program created successfully (ID: 414)
+[INFO] Shader program created successfully (ID: 417)
+[INFO] Shader program created successfully (ID: 420)
+[INFO] Shader program created successfully (ID: 423)
+[INFO] Shader program created successfully (ID: 426)
+[INFO] Shader-based rendering enabled
+[INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+[INFO] MultiOutputRenderer: largest canvas side this GPU allows: 16384 px (texture 16384, renderbuffer 16384, viewport 16384x16384)
+[INFO] MultiOutputRenderer: Initialized with Virtual Canvas mode
+[INFO] MultiOutputRenderer: Configured output 0 (A) canvas: 0,0 64x36
+[INFO] MultiOutputRenderer: Configured output 1 (B) canvas: 0,36 64x36
+[INFO] VirtualCanvas: Configuring 64x72
+[INFO] VirtualCanvas: Created FBO 64x72 (texture=144, fbo=58)
+[INFO] VirtualCanvas: Configured 64x72
+[INFO] MultiOutputRenderer: Canvas configured to 64x72
+[INFO] VirtualCanvas: Cleaned up
+PASSED
+Test: canvas_multi_output_color_changes_one_output_without_reconfiguring ... [INFO] VirtualCanvas: Initialized
+[INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 434)
+[INFO] Shader program created successfully (ID: 437)
+[INFO] Shader program created successfully (ID: 440)
+[INFO] Shader program created successfully (ID: 443)
+[INFO] Shader program created successfully (ID: 446)
+[INFO] Shader program created successfully (ID: 449)
+[INFO] Shader program created successfully (ID: 452)
+[INFO] Shader-based rendering enabled
+[INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+[INFO] MultiOutputRenderer: largest canvas side this GPU allows: 16384 px (texture 16384, renderbuffer 16384, viewport 16384x16384)
+[INFO] MultiOutputRenderer: Initialized with Virtual Canvas mode
+[INFO] MultiOutputRenderer: Configured output 0 (HDMI-A-1) canvas: 0,0 32x24
+[INFO] MultiOutputRenderer: Configured output 1 (HDMI-A-2) canvas: 32,0 32x24
+[INFO] VirtualCanvas: Configuring 64x24
+[INFO] VirtualCanvas: Created FBO 64x24 (texture=149, fbo=61)
+[INFO] VirtualCanvas: Configured 64x24
+[INFO] MultiOutputRenderer: Canvas configured to 64x24
+[INFO] MultiOutputRenderer: Canvas configured to 64x24
+[INFO] VirtualCanvas: Cleaned up
+PASSED
+Test: canvas_multi_region_beyond_the_gpu_limit_gives_no_canvas ... [INFO] VirtualCanvas: Initialized
+[INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 460)
+[INFO] Shader program created successfully (ID: 463)
+[INFO] Shader program created successfully (ID: 466)
+[INFO] Shader program created successfully (ID: 469)
+[INFO] Shader program created successfully (ID: 472)
+[INFO] Shader program created successfully (ID: 475)
+[INFO] Shader program created successfully (ID: 478)
+[INFO] Shader-based rendering enabled
+[INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+[INFO] MultiOutputRenderer: largest canvas side this GPU allows: 16384 px (texture 16384, renderbuffer 16384, viewport 16384x16384)
+[INFO] MultiOutputRenderer: Initialized with Virtual Canvas mode
+[INFO] MultiOutputRenderer: Configured output 0 (A) canvas: 16384,0 16x16
+[INFO] VirtualCanvas: Configuring 16400x16
+[ERROR] VirtualCanvas: FBO incomplete, status=36054
+[ERROR] VirtualCanvas: Failed to create FBO
+[ERROR] MultiOutputRenderer: no canvas could be allocated (the driven outputs need 16400x16)
+[INFO] MultiOutputRenderer: Configured output 0 (A) canvas: 0,0 16x16
+[INFO] VirtualCanvas: Configuring 16x16
+[INFO] VirtualCanvas: Created FBO 16x16 (texture=153, fbo=64)
+[INFO] VirtualCanvas: Configured 16x16
+[INFO] MultiOutputRenderer: Canvas configured to 16x16
+[INFO] VirtualCanvas: Cleaned up
+PASSED
+Test: canvas_multi_rejects_a_region_and_surface_count_mismatch ... [INFO] VirtualCanvas: Initialized
+[INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 486)
+[INFO] Shader program created successfully (ID: 489)
+[INFO] Shader program created successfully (ID: 492)
+[INFO] Shader program created successfully (ID: 495)
+[INFO] Shader program created successfully (ID: 498)
+[INFO] Shader program created successfully (ID: 501)
+[INFO] Shader program created successfully (ID: 504)
+[INFO] Shader-based rendering enabled
+[INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+[INFO] MultiOutputRenderer: largest canvas side this GPU allows: 16384 px (texture 16384, renderbuffer 16384, viewport 16384x16384)
+[INFO] MultiOutputRenderer: Initialized with Virtual Canvas mode
+[INFO] MultiOutputRenderer: Configured output 0 (HDMI-A-1) canvas: 0,0 32x24
+[INFO] MultiOutputRenderer: Configured output 1 (HDMI-A-2) canvas: 32,0 32x24
+[INFO] VirtualCanvas: Configuring 64x24
+[INFO] VirtualCanvas: Created FBO 64x24 (texture=157, fbo=67)
+[INFO] VirtualCanvas: Configured 64x24
+[INFO] MultiOutputRenderer: Canvas configured to 64x24
+[ERROR] MultiOutputRenderer: Region/surface count mismatch
+[ERROR] MultiOutputRenderer: Region/surface count mismatch
+[INFO] VirtualCanvas: Cleaned up
+PASSED
+Test: canvas_multi_render_composites_a_fresh_canvas_unless_told_not_to ... [INFO] VirtualCanvas: Initialized
+[INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 512)
+[INFO] Shader program created successfully (ID: 515)
+[INFO] Shader program created successfully (ID: 518)
+[INFO] Shader program created successfully (ID: 521)
+[INFO] Shader program created successfully (ID: 524)
+[INFO] Shader program created successfully (ID: 527)
+[INFO] Shader program created successfully (ID: 530)
+[INFO] Shader-based rendering enabled
+[INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+[INFO] MultiOutputRenderer: largest canvas side this GPU allows: 16384 px (texture 16384, renderbuffer 16384, viewport 16384x16384)
+[INFO] MultiOutputRenderer: Initialized with Virtual Canvas mode
+[INFO] MultiOutputRenderer: Configured output 0 (HDMI-A-1) canvas: 0,0 32x24
+[INFO] MultiOutputRenderer: Configured output 1 (HDMI-A-2) canvas: 32,0 32x24
+[INFO] VirtualCanvas: Configuring 64x24
+[INFO] VirtualCanvas: Created FBO 64x24 (texture=161, fbo=70)
+[INFO] VirtualCanvas: Configured 64x24
+[INFO] MultiOutputRenderer: Canvas configured to 64x24
+[INFO] VirtualCanvas: Cleaned up
+PASSED
+Test: canvas_multi_render_touches_only_the_surfaces_asked_for ... [INFO] VirtualCanvas: Initialized
+[INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 538)
+[INFO] Shader program created successfully (ID: 541)
+[INFO] Shader program created successfully (ID: 544)
+[INFO] Shader program created successfully (ID: 547)
+[INFO] Shader program created successfully (ID: 550)
+[INFO] Shader program created successfully (ID: 553)
+[INFO] Shader program created successfully (ID: 556)
+[INFO] Shader-based rendering enabled
+[INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+[INFO] MultiOutputRenderer: largest canvas side this GPU allows: 16384 px (texture 16384, renderbuffer 16384, viewport 16384x16384)
+[INFO] MultiOutputRenderer: Initialized with Virtual Canvas mode
+[INFO] MultiOutputRenderer: Configured output 0 (HDMI-A-1) canvas: 0,0 32x24
+[INFO] MultiOutputRenderer: Configured output 1 (HDMI-A-2) canvas: 32,0 32x24
+[INFO] VirtualCanvas: Configuring 64x24
+[INFO] VirtualCanvas: Created FBO 64x24 (texture=165, fbo=73)
+[INFO] VirtualCanvas: Configured 64x24
+[INFO] MultiOutputRenderer: Canvas configured to 64x24
+[INFO] VirtualCanvas: Cleaned up
+PASSED
+Test: canvas_multi_render_without_init_or_outputs_does_nothing ... [INFO] MultiOutputRenderer: Configured output 0 (A) canvas: 0,0 16x16
+[INFO] VirtualCanvas: Initialized
+[INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 564)
+[INFO] Shader program created successfully (ID: 567)
+[INFO] Shader program created successfully (ID: 570)
+[INFO] Shader program created successfully (ID: 573)
+[INFO] Shader program created successfully (ID: 576)
+[INFO] Shader program created successfully (ID: 579)
+[INFO] Shader program created successfully (ID: 582)
+[INFO] Shader-based rendering enabled
+[INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+[INFO] MultiOutputRenderer: largest canvas side this GPU allows: 16384 px (texture 16384, renderbuffer 16384, viewport 16384x16384)
+[INFO] MultiOutputRenderer: Initialized with Virtual Canvas mode
+[INFO] VirtualCanvas: Cleaned up
+PASSED
+Test: canvas_multi_replaced_lut_is_freed_at_the_next_pass ... [INFO] VirtualCanvas: Initialized
+[INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 590)
+[INFO] Shader program created successfully (ID: 593)
+[INFO] Shader program created successfully (ID: 596)
+[INFO] Shader program created successfully (ID: 599)
+[INFO] Shader program created successfully (ID: 602)
+[INFO] Shader program created successfully (ID: 605)
+[INFO] Shader program created successfully (ID: 608)
+[INFO] Shader-based rendering enabled
+[INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+[INFO] MultiOutputRenderer: largest canvas side this GPU allows: 16384 px (texture 16384, renderbuffer 16384, viewport 16384x16384)
+[INFO] MultiOutputRenderer: Initialized with Virtual Canvas mode
+[INFO] MultiOutputRenderer: Configured output 0 (HDMI-A-1) canvas: 0,0 32x24
+[INFO] MultiOutputRenderer: Configured output 1 (HDMI-A-2) canvas: 32,0 32x24
+[INFO] VirtualCanvas: Configuring 64x24
+[INFO] VirtualCanvas: Created FBO 64x24 (texture=171, fbo=77)
+[INFO] VirtualCanvas: Configured 64x24
+[INFO] MultiOutputRenderer: Canvas configured to 64x24
+[INFO] VirtualCanvas: Cleaned up
+PASSED
+Test: canvas_multi_sinks_receive_the_canvas_when_capture_is_on ... [INFO] VirtualCanvas: Initialized
+[INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 616)
+[INFO] Shader program created successfully (ID: 619)
+[INFO] Shader program created successfully (ID: 622)
+[INFO] Shader program created successfully (ID: 625)
+[INFO] Shader program created successfully (ID: 628)
+[INFO] Shader program created successfully (ID: 631)
+[INFO] Shader program created successfully (ID: 634)
+[INFO] Shader-based rendering enabled
+[INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+[INFO] MultiOutputRenderer: largest canvas side this GPU allows: 16384 px (texture 16384, renderbuffer 16384, viewport 16384x16384)
+[INFO] MultiOutputRenderer: Initialized with Virtual Canvas mode
+[INFO] MultiOutputRenderer: Configured output 0 (HDMI-A-1) canvas: 0,0 32x24
+[INFO] MultiOutputRenderer: Configured output 1 (HDMI-A-2) canvas: 32,0 32x24
+[INFO] VirtualCanvas: Configuring 64x24
+[INFO] VirtualCanvas: Created FBO 64x24 (texture=176, fbo=80)
+[INFO] VirtualCanvas: Configured 64x24
+[INFO] MultiOutputRenderer: Canvas configured to 64x24
+[INFO] OutputSinkManager: Added sink 'canvas-test' (records frames)
+[INFO] VirtualCanvas: Initialized PBOs for async capture (6144 bytes each)
+[INFO] OutputSinkManager: Closed all sinks
+[INFO] OutputSinkManager: Cleared all sinks
+[INFO] VirtualCanvas: Cleaned up
+PASSED
+Test: canvas_multi_snapshot_records_what_each_output_shows ... [INFO] OutputSnapshot: enabled -- kill -USR2 <pid> writes one post-blit PPM per output to /tmp/canvas-snap-bAJ6pT (test aid: each round stalls the render loop, ~50-90 ms at 2x4K)
+[INFO] VirtualCanvas: Initialized
+[INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 642)
+[INFO] Shader program created successfully (ID: 645)
+[INFO] Shader program created successfully (ID: 648)
+[INFO] Shader program created successfully (ID: 651)
+[INFO] Shader program created successfully (ID: 654)
+[INFO] Shader program created successfully (ID: 657)
+[INFO] Shader program created successfully (ID: 660)
+[INFO] Shader-based rendering enabled
+[INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+[INFO] MultiOutputRenderer: largest canvas side this GPU allows: 16384 px (texture 16384, renderbuffer 16384, viewport 16384x16384)
+[INFO] MultiOutputRenderer: Initialized with Virtual Canvas mode
+[INFO] MultiOutputRenderer: Configured output 0 (HDMI-A-1) canvas: 0,0 32x24
+[INFO] MultiOutputRenderer: Configured output 1 (HDMI-A-2) canvas: 32,0 32x24
+[INFO] VirtualCanvas: Configuring 64x24
+[INFO] VirtualCanvas: Created FBO 64x24 (texture=181, fbo=83)
+[INFO] VirtualCanvas: Configured 64x24
+[INFO] MultiOutputRenderer: Canvas configured to 64x24
+[INFO] OutputSnapshot: HDMI-A-1 32x24 -> /tmp/canvas-snap-bAJ6pT/HDMI-A-1-1.ppm
+[INFO] OutputSnapshot: HDMI-A-2 32x24 -> /tmp/canvas-snap-bAJ6pT/HDMI-A-2-1.ppm
+[INFO] VirtualCanvas: Cleaned up
+PASSED
+Test: canvas_multi_surfaces_are_queried_and_presented_by_index ... [INFO] VirtualCanvas: Initialized
+[INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 668)
+[INFO] Shader program created successfully (ID: 671)
+[INFO] Shader program created successfully (ID: 674)
+[INFO] Shader program created successfully (ID: 677)
+[INFO] Shader program created successfully (ID: 680)
+[INFO] Shader program created successfully (ID: 683)
+[INFO] Shader program created successfully (ID: 686)
+[INFO] Shader-based rendering enabled
+[INFO] OutputBlitShader: Shaders compiled and linked
+[INFO] OutputBlitShader: Color program compiled and linked
+[INFO] OutputBlitShader: Initialized
+[INFO] MultiOutputRenderer: largest canvas side this GPU allows: 16384 px (texture 16384, renderbuffer 16384, viewport 16384x16384)
+[INFO] MultiOutputRenderer: Initialized with Virtual Canvas mode
+[INFO] MultiOutputRenderer: Configured output 0 (HDMI-A-1) canvas: 0,0 16x16
+[INFO] MultiOutputRenderer: Configured output 1 (DP-1) canvas: 16,0 16x16
+[INFO] VirtualCanvas: Configuring 32x16
+[INFO] VirtualCanvas: Created FBO 32x16 (texture=184, fbo=85)
+[INFO] VirtualCanvas: Configured 32x16
+[INFO] MultiOutputRenderer: Canvas configured to 32x16
+[INFO] VirtualCanvas: Cleaned up
+PASSED
+Test: canvas_virtual_async_capture_is_one_frame_behind ... [INFO] VirtualCanvas: Initialized
+[INFO] VirtualCanvas: Configuring 16x8
+[INFO] VirtualCanvas: Created FBO 16x8 (texture=185, fbo=86)
+[INFO] VirtualCanvas: Configured 16x8
+[INFO] VirtualCanvas: Initialized PBOs for async capture (512 bytes each)
+[ERROR] VirtualCanvas: Invalid buffer for async capture result
+[ERROR] VirtualCanvas: Invalid buffer for async capture result
+[INFO] VirtualCanvas: Cleaned up
+PASSED
+Test: canvas_virtual_capture_region_reads_that_region ... [INFO] VirtualCanvas: Initialized
+[INFO] VirtualCanvas: Configuring 64x32
+[INFO] VirtualCanvas: Created FBO 64x32 (texture=186, fbo=87)
+[INFO] VirtualCanvas: Configured 64x32
+[INFO] VirtualCanvas: Cleaned up
+PASSED
+Test: canvas_virtual_capture_rejects_bad_arguments ... [ERROR] VirtualCanvas: Cannot capture - not configured
+[INFO] VirtualCanvas: Initialized
+[ERROR] VirtualCanvas: Cannot capture - not configured
+[INFO] VirtualCanvas: Configuring 64x32
+[INFO] VirtualCanvas: Created FBO 64x32 (texture=187, fbo=88)
+[INFO] VirtualCanvas: Configured 64x32
+[ERROR] VirtualCanvas: Invalid buffer for capture
+[ERROR] VirtualCanvas: Invalid buffer for capture
+[ERROR] VirtualCanvas: Capture region out of bounds
+[ERROR] VirtualCanvas: Capture region out of bounds
+[ERROR] VirtualCanvas: Capture region out of bounds
+[ERROR] VirtualCanvas: Capture region out of bounds
+[INFO] VirtualCanvas: Cleaned up
+PASSED
+Test: canvas_virtual_capture_rejects_negative_sizes ... [INFO] VirtualCanvas: Initialized
+[INFO] VirtualCanvas: Configuring 64x32
+[INFO] VirtualCanvas: Created FBO 64x32 (texture=188, fbo=89)
+[INFO] VirtualCanvas: Configured 64x32
+Assertion failed: !captured at <src>/src/cuems_videocomposer/cpp/test/unit/canvas/TestCanvasVirtualCanvas.cpp:272
+[INFO] VirtualCanvas: Cleaned up
+EXPECTED FAILURE (captureRegion() with width and height both negative returns true and copies nothing)
+Test: canvas_virtual_configure_creates_and_resizes_the_framebuffer ... [INFO] VirtualCanvas: Initialized
+[INFO] VirtualCanvas: Configuring 64x32
+[INFO] VirtualCanvas: Created FBO 64x32 (texture=189, fbo=90)
+[INFO] VirtualCanvas: Configured 64x32
+[INFO] VirtualCanvas: Configuring 48x80
+[INFO] VirtualCanvas: Created FBO 48x80 (texture=190, fbo=91)
+[INFO] VirtualCanvas: Configured 48x80
+[INFO] VirtualCanvas: Cleaned up
+PASSED
+Test: canvas_virtual_configure_needs_init ... [ERROR] VirtualCanvas: Not initialized
+[INFO] VirtualCanvas: Initialized
+[WARNING] VirtualCanvas: Already initialized
+[INFO] VirtualCanvas: Cleaned up
+PASSED
+Test: canvas_virtual_configure_rejects_non_positive_sizes ... [INFO] VirtualCanvas: Initialized
+[INFO] VirtualCanvas: Configuring 40x20
+[INFO] VirtualCanvas: Created FBO 40x20 (texture=191, fbo=92)
+[INFO] VirtualCanvas: Configured 40x20
+[ERROR] VirtualCanvas: Invalid dimensions 0x20
+[ERROR] VirtualCanvas: Invalid dimensions 40x0
+[ERROR] VirtualCanvas: Invalid dimensions -40x20
+[ERROR] VirtualCanvas: Invalid dimensions 40x-1
+[INFO] VirtualCanvas: Cleaned up
+PASSED
+Test: canvas_virtual_failed_configure_leaves_no_phantom_size ... [INFO] VirtualCanvas: Initialized
+[INFO] VirtualCanvas: Configuring 40x20
+[INFO] VirtualCanvas: Created FBO 40x20 (texture=192, fbo=93)
+[INFO] VirtualCanvas: Configured 40x20
+[INFO] VirtualCanvas: Configuring 16385x8
+[ERROR] VirtualCanvas: FBO incomplete, status=36054
+[ERROR] VirtualCanvas: Failed to create FBO
+Assertion failed: consistent at <src>/src/cuems_videocomposer/cpp/test/unit/canvas/TestCanvasVirtualCanvas.cpp:148
+[INFO] VirtualCanvas: Cleaned up
+EXPECTED FAILURE (after a refused size the framebuffer is gone but getWidth()/getHeight() still report the old canvas)
+Test: canvas_virtual_first_async_capture_has_no_result ... [INFO] VirtualCanvas: Initialized
+[INFO] VirtualCanvas: Configuring 16x8
+[INFO] VirtualCanvas: Created FBO 16x8 (texture=194, fbo=95)
+[INFO] VirtualCanvas: Configured 16x8
+[INFO] VirtualCanvas: Initialized PBOs for async capture (512 bytes each)
+Assertion failed: isColour(at(pixels, 16, 0, 0), 255, 0, 0) at <src>/src/cuems_videocomposer/cpp/test/unit/canvas/TestCanvasVirtualCanvas.cpp:322
+[INFO] VirtualCanvas: Cleaned up
+EXPECTED FAILURE (the first async capture reports a result although no earlier frame was read into that buffer)
+Test: canvas_virtual_frame_calls_without_a_framebuffer_touch_nothing ... [ERROR] VirtualCanvas: Cannot begin frame - not configured
+[INFO] VirtualCanvas: Initialized
+[ERROR] VirtualCanvas: Cannot begin frame - not configured
+[INFO] VirtualCanvas: Cleaned up
+PASSED
+Test: canvas_virtual_frame_starts_black_and_covers_the_whole_canvas ... [INFO] VirtualCanvas: Initialized
+[INFO] VirtualCanvas: Configuring 64x32
+[INFO] VirtualCanvas: Created FBO 64x32 (texture=196, fbo=97)
+[INFO] VirtualCanvas: Configured 64x32
+[WARNING] VirtualCanvas: beginFrame called while already rendering
+[INFO] VirtualCanvas: Cleaned up
+PASSED
+Test: canvas_virtual_recovers_after_a_size_the_gpu_refuses ... [INFO] VirtualCanvas: Initialized
+[INFO] VirtualCanvas: Configuring 40x20
+[INFO] VirtualCanvas: Created FBO 40x20 (texture=197, fbo=98)
+[INFO] VirtualCanvas: Configured 40x20
+[INFO] VirtualCanvas: Configuring 16385x8
+[ERROR] VirtualCanvas: FBO incomplete, status=36054
+[ERROR] VirtualCanvas: Failed to create FBO
+[INFO] VirtualCanvas: Configuring 40x20
+[INFO] VirtualCanvas: Created FBO 40x20 (texture=199, fbo=100)
+[INFO] VirtualCanvas: Configured 40x20
+[INFO] VirtualCanvas: Cleaned up
+PASSED
+Test: canvas_virtual_resize_and_cleanup_close_an_open_frame ... [INFO] VirtualCanvas: Initialized
+[INFO] VirtualCanvas: Configuring 16x16
+[INFO] VirtualCanvas: Created FBO 16x16 (texture=200, fbo=101)
+[INFO] VirtualCanvas: Configured 16x16
+[INFO] VirtualCanvas: Configuring 32x16
+[INFO] VirtualCanvas: Created FBO 32x16 (texture=201, fbo=102)
+[INFO] VirtualCanvas: Configured 32x16
+[INFO] VirtualCanvas: Cleaned up
+[INFO] VirtualCanvas: Cleaned up
+PASSED
+Test: canvas_virtual_resize_drops_a_pending_async_capture ... [ERROR] VirtualCanvas: Cannot start async capture - not configured
+[INFO] VirtualCanvas: Initialized
+[INFO] VirtualCanvas: Configuring 16x8
+[INFO] VirtualCanvas: Created FBO 16x8 (texture=202, fbo=103)
+[INFO] VirtualCanvas: Configured 16x8
+[INFO] VirtualCanvas: Initialized PBOs for async capture (512 bytes each)
+[INFO] VirtualCanvas: Configuring 32x16
+[INFO] VirtualCanvas: Created FBO 32x16 (texture=203, fbo=104)
+[INFO] VirtualCanvas: Initialized PBOs for async capture (2048 bytes each)
+[INFO] VirtualCanvas: Configured 32x16
+[INFO] VirtualCanvas: Cleaned up
+PASSED
+Test: config_app_defaults ... PASSED
+Test: config_app_file_is_read_with_trimming_and_comments ... PASSED
+Test: config_app_file_with_crlf_lines_is_read ... Assertion failed: c.getString("hardware_decoder") == std::string("software") (software != software) at <src>/src/cuems_videocomposer/cpp/test/unit/config/TestAppConfigFile.cpp:93
+EXPECTED FAILURE (only spaces and tabs are trimmed: a CRLF file keeps '\r' in every value, so booleans read false)
+Test: config_app_missing_file_fails_and_keeps_the_values ... PASSED
+Test: config_app_rc_path_is_in_home ... PASSED
+Test: config_app_save_into_a_missing_directory_fails ... PASSED
+Test: config_app_save_on_a_full_disk_fails ... Assertion failed: !c.saveToFile("/dev/full") at <src>/src/cuems_videocomposer/cpp/test/unit/config/TestAppConfigFile.cpp:142
+EXPECTED FAILURE (saveToFile never checks the stream after writing: a failed write is reported as success)
+Test: config_app_save_then_load_round_trip ... PASSED
+Test: config_app_typed_values ... PASSED
+Test: config_cli_a_second_parse_forgets_the_earlier_words ... PASSED
+Test: config_cli_boolean_flags_long_and_short ... PASSED
+Test: config_cli_first_bare_word_is_the_movie_and_unknown_flags_are_named ... PASSED
+Test: config_cli_guard_flag_lookalike_is_refused ... PASSED
+Test: config_cli_hang_guard_bad_value_stops_the_start ... PASSED
+Test: config_cli_hang_guard_is_neither_without_the_flag ... PASSED
+Test: config_cli_hang_guard_on_and_off_spellings ... PASSED
+Test: config_cli_help_prints_the_options_and_asks_to_exit ... PASSED
+Test: config_cli_ndi_discovery_with_and_without_timeout ... PASSED
+Test: config_cli_options_with_a_value ... PASSED
+Test: config_cli_osc_without_a_port_is_the_default_port ... PASSED
+Test: config_cli_osc_without_a_port_leaves_the_next_option ... Assertion failed: c.getBool("want_verbose", false) at <src>/src/cuems_videocomposer/cpp/test/unit/config/TestCommandLine.cpp:125
+EXPECTED FAILURE (--osc takes the next word even if it is an option: --osc --verbose sets port 0 and loses --verbose)
+Test: config_cli_overrides_the_file ... PASSED
+Test: config_cli_resolution_is_lowercased_and_marked_explicit ... PASSED
+Test: config_cli_saturation_monitor_on_and_off ... PASSED
+Test: config_cli_short_forms_and_aliases ... PASSED
+Test: config_cli_value_option_at_the_end_changes_nothing ... PASSED
+Test: config_cli_vc_profile_needs_a_name ... PASSED
+Test: config_cli_version_prints_and_asks_to_exit ... PASSED
+Test: config_display_a_load_notifies_with_the_loaded_configuration ... [INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-W1I736/display.conf
+PASSED
+Test: config_display_bad_global_values_keep_the_defaults ... [INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-LnopCs/display.conf
+PASSED
+Test: config_display_blend_without_gamma_keeps_default_gamma ... [INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-AcaPPw/display.conf
+PASSED
+Test: config_display_default_path_follows_xdg_then_home ... PASSED
+Test: config_display_default_save_creates_its_directory ... [ERROR] DisplayConfigurationManager: Failed to open file for writing: /tmp/vc-unit-config-34NjcL/cuems-videocomposer/display.conf
+Assertion failed: m.saveToFile(DisplayConfigurationManager::getDefaultConfigPath()) at <src>/src/cuems_videocomposer/cpp/test/unit/config/TestDisplayConfSave.cpp:201
+EXPECTED FAILURE (nothing creates cuems-videocomposer/: a default display/save fails until someone makes it by hand)
+Test: config_display_defaults_of_a_new_manager ... PASSED
+Test: config_display_empty_file_gives_the_defaults ... [INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-GNqFSV/display.conf
+PASSED
+Test: config_display_empty_refresh_is_ignored ... loadFromFile threw on refresh=: stod
+EXPECTED FAILURE (an empty refresh= throws std::invalid_argument out of loadFromFile)
+Test: config_display_empty_xdg_config_home_means_dot_config ... Assertion failed: DisplayConfigurationManager::getDefaultConfigPath() == std::string("/home/somebody/.config/cuems-videocomposer/display.conf") (/cuems-videocomposer/display.conf != /home/somebody/.config/cuems-videocomposer/display.conf) at <src>/src/cuems_videocomposer/cpp/test/unit/config/TestDisplayConfSave.cpp:190
+EXPECTED FAILURE (an empty XDG_CONFIG_HOME gives /cuems-videocomposer/display.conf, at the filesystem root)
+Test: config_display_enabled_follows_the_contract_shared_with_the_engine ... [INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-hJNYWq/display.conf
+PASSED
+Test: config_display_foreign_header_does_not_close_the_section ... [INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-eATbnX/display.conf
+PASSED
+Test: config_display_global_key_after_a_header_is_not_global ... [INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-ZjBKlb/display.conf
+PASSED
+Test: config_display_inline_comment_makes_an_unknown_policy ... [INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-1xVyWz/display.conf
+PASSED
+Test: config_display_keys_start_at_column_0_and_comments_too ... [INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-TZLMMd/display.conf
+PASSED
+Test: config_display_last_line_without_newline_is_read ... [INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-SMwPtA/display.conf
+PASSED
+Test: config_display_listener_removal_is_by_id ... PASSED
+Test: config_display_listeners_hear_changes_only ... [INFO] DisplayConfigurationManager: Resolution policy set to native
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+PASSED
+Test: config_display_load_replaces_the_previous_configuration ... [INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-QhzI2p/display.conf
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-sCXr8L/display.conf
+PASSED
+Test: config_display_loading_a_directory_fails ... [INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-t8tYBg
+Assertion failed: !m.loadFromFile(tmp.dir()) at <src>/src/cuems_videocomposer/cpp/test/unit/config/TestDisplayConfMalformed.cpp:116
+EXPECTED FAILURE (a directory opens as a file: loadFromFile returns true and throws away the current configuration)
+Test: config_display_loads_all_output_keys ... [INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-kHCNw4/display.conf
+PASSED
+Test: config_display_loads_each_canvas_layout ... [INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-GRzLjJ/display.conf
+[INFO] DisplayConfigurationManager: Canvas layout set to vertical
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-wFlkn7/display.conf
+[INFO] DisplayConfigurationManager: Canvas layout set to grid
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-47cLYo/display.conf
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-YevPRp/display.conf
+PASSED
+Test: config_display_loads_global_keys ... [INFO] DisplayConfigurationManager: Resolution policy set to native
+[INFO] DisplayConfigurationManager: Canvas layout set to grid
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-7xeOlC/display.conf
+PASSED
+Test: config_display_missing_file_fails_and_keeps_the_configuration ... [INFO] DisplayConfigurationManager: Resolution policy set to 4k
+[WARNING] DisplayConfigurationManager: Failed to open file: /tmp/vc-unit-config-Wu9Rzb/absent.conf
+PASSED
+Test: config_display_non_numeric_refresh_is_ignored ... loadFromFile threw on refresh=auto: stod
+EXPECTED FAILURE (refresh= goes through std::stod with no catch: the load throws and the videocomposer stops at start)
+Test: config_display_output_setters_create_then_update ... PASSED
+Test: config_display_output_without_keys_keeps_defaults ... [INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-YMhD25/display.conf
+PASSED
+Test: config_display_overflowing_refresh_is_ignored ... loadFromFile threw on refresh=1e999: stod
+EXPECTED FAILURE (refresh=1e999 throws std::out_of_range out of loadFromFile)
+Test: config_display_policy_strings_accept_names_and_aliases ... [INFO] DisplayConfigurationManager: Resolution policy set to maximum
+[INFO] DisplayConfigurationManager: Resolution policy set to native
+[INFO] DisplayConfigurationManager: Resolution policy set to maximum
+[INFO] DisplayConfigurationManager: Resolution policy set to native
+[INFO] DisplayConfigurationManager: Resolution policy set to native
+[INFO] DisplayConfigurationManager: Resolution policy set to maximum
+[INFO] DisplayConfigurationManager: Resolution policy set to native
+[INFO] DisplayConfigurationManager: Resolution policy set to maximum
+[INFO] DisplayConfigurationManager: Resolution policy set to native
+[INFO] DisplayConfigurationManager: Resolution policy set to maximum
+[INFO] DisplayConfigurationManager: Resolution policy set to native
+[INFO] DisplayConfigurationManager: Resolution policy set to 1080p
+[INFO] DisplayConfigurationManager: Resolution policy set to native
+[INFO] DisplayConfigurationManager: Resolution policy set to 1080p
+[INFO] DisplayConfigurationManager: Resolution policy set to native
+[INFO] DisplayConfigurationManager: Resolution policy set to 1080p
+[INFO] DisplayConfigurationManager: Resolution policy set to native
+[INFO] DisplayConfigurationManager: Resolution policy set to 720p
+[INFO] DisplayConfigurationManager: Resolution policy set to native
+[INFO] DisplayConfigurationManager: Resolution policy set to 720p
+[INFO] DisplayConfigurationManager: Resolution policy set to native
+[INFO] DisplayConfigurationManager: Resolution policy set to 720p
+[INFO] DisplayConfigurationManager: Resolution policy set to native
+[INFO] DisplayConfigurationManager: Resolution policy set to 4k
+[INFO] DisplayConfigurationManager: Resolution policy set to native
+[INFO] DisplayConfigurationManager: Resolution policy set to 4k
+[INFO] DisplayConfigurationManager: Resolution policy set to native
+[INFO] DisplayConfigurationManager: Resolution policy set to 4k
+[INFO] DisplayConfigurationManager: Resolution policy set to native
+[INFO] DisplayConfigurationManager: Resolution policy set to custom
+PASSED
+Test: config_display_policy_strings_refuse_the_rest ... [INFO] DisplayConfigurationManager: Resolution policy set to 4k
+PASSED
+Test: config_display_regions_auto_layout_ignores_region_and_blend ... PASSED
+Test: config_display_regions_custom_layout_uses_the_file ... [INFO] DisplayConfigurationManager: Canvas layout set to custom
+PASSED
+Test: config_display_regions_grid_layout ... [INFO] DisplayConfigurationManager: Canvas layout set to grid
+PASSED
+Test: config_display_regions_horizontal_layout ... PASSED
+Test: config_display_regions_of_no_output_are_none ... PASSED
+Test: config_display_regions_skip_disabled_outputs_and_close_the_gap ... [INFO] DisplayConfigurationManager: B disabled in display.conf - excluded from the canvas
+PASSED
+Test: config_display_regions_vertical_layout ... [INFO] DisplayConfigurationManager: Canvas layout set to vertical
+PASSED
+Test: config_display_repeated_section_merges_and_order_is_kept ... [INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-Iq0uK9/display.conf
+PASSED
+Test: config_display_reports_whether_the_file_set_a_policy ... [INFO] DisplayConfigurationManager: Resolution policy set to 720p
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-ppLHUL/display.conf
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-vkwm8q/display.conf
+PASSED
+Test: config_display_reset_clears_everything_loaded ... [INFO] DisplayConfigurationManager: Resolution policy set to 4k
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[ERROR] OutputColor: A color_gamma=abc in /tmp/vc-unit-config-JpJAuu/display.conf: not a finite number — ignored, color_gamma stays 1
+[WARNING] OutputColor: [output:A] in /tmp/vc-unit-config-JpJAuu/display.conf has color_* keys but no canvas_region — a color-only override breaks the engine's canvas and the custom layout. Copy /run/cuems/display.conf to /etc/cuems/display.conf while the videocomposer is running, then add the color_* keys to that copy
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-JpJAuu/display.conf
+PASSED
+Test: config_display_round_trip_keeps_every_saved_field ... [INFO] DisplayConfigurationManager: Saved configuration to /tmp/vc-unit-config-AHLSDJ/display.conf
+[INFO] DisplayConfigurationManager: Resolution policy set to native
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-AHLSDJ/display.conf
+PASSED
+Test: config_display_round_trip_of_every_policy_and_layout ... [INFO] DisplayConfigurationManager: Resolution policy set to native
+[INFO] DisplayConfigurationManager: Saved configuration to /tmp/vc-unit-config-EywnP6/p.conf
+[INFO] DisplayConfigurationManager: Resolution policy set to native
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-EywnP6/p.conf
+[INFO] DisplayConfigurationManager: Resolution policy set to native
+[INFO] DisplayConfigurationManager: Canvas layout set to vertical
+[INFO] DisplayConfigurationManager: Saved configuration to /tmp/vc-unit-config-EywnP6/p.conf
+[INFO] DisplayConfigurationManager: Resolution policy set to native
+[INFO] DisplayConfigurationManager: Canvas layout set to vertical
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-EywnP6/p.conf
+[INFO] DisplayConfigurationManager: Resolution policy set to native
+[INFO] DisplayConfigurationManager: Canvas layout set to grid
+[INFO] DisplayConfigurationManager: Saved configuration to /tmp/vc-unit-config-EywnP6/p.conf
+[INFO] DisplayConfigurationManager: Resolution policy set to native
+[INFO] DisplayConfigurationManager: Canvas layout set to grid
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-EywnP6/p.conf
+[INFO] DisplayConfigurationManager: Resolution policy set to native
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Saved configuration to /tmp/vc-unit-config-EywnP6/p.conf
+[INFO] DisplayConfigurationManager: Resolution policy set to native
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-EywnP6/p.conf
+[INFO] DisplayConfigurationManager: Resolution policy set to maximum
+[INFO] DisplayConfigurationManager: Saved configuration to /tmp/vc-unit-config-EywnP6/p.conf
+[INFO] DisplayConfigurationManager: Resolution policy set to maximum
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-EywnP6/p.conf
+[INFO] DisplayConfigurationManager: Resolution policy set to maximum
+[INFO] DisplayConfigurationManager: Canvas layout set to vertical
+[INFO] DisplayConfigurationManager: Saved configuration to /tmp/vc-unit-config-EywnP6/p.conf
+[INFO] DisplayConfigurationManager: Resolution policy set to maximum
+[INFO] DisplayConfigurationManager: Canvas layout set to vertical
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-EywnP6/p.conf
+[INFO] DisplayConfigurationManager: Resolution policy set to maximum
+[INFO] DisplayConfigurationManager: Canvas layout set to grid
+[INFO] DisplayConfigurationManager: Saved configuration to /tmp/vc-unit-config-EywnP6/p.conf
+[INFO] DisplayConfigurationManager: Resolution policy set to maximum
+[INFO] DisplayConfigurationManager: Canvas layout set to grid
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-EywnP6/p.conf
+[INFO] DisplayConfigurationManager: Resolution policy set to maximum
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Saved configuration to /tmp/vc-unit-config-EywnP6/p.conf
+[INFO] DisplayConfigurationManager: Resolution policy set to maximum
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-EywnP6/p.conf
+[INFO] DisplayConfigurationManager: Saved configuration to /tmp/vc-unit-config-EywnP6/p.conf
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-EywnP6/p.conf
+[INFO] DisplayConfigurationManager: Canvas layout set to vertical
+[INFO] DisplayConfigurationManager: Saved configuration to /tmp/vc-unit-config-EywnP6/p.conf
+[INFO] DisplayConfigurationManager: Canvas layout set to vertical
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-EywnP6/p.conf
+[INFO] DisplayConfigurationManager: Canvas layout set to grid
+[INFO] DisplayConfigurationManager: Saved configuration to /tmp/vc-unit-config-EywnP6/p.conf
+[INFO] DisplayConfigurationManager: Canvas layout set to grid
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-EywnP6/p.conf
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Saved configuration to /tmp/vc-unit-config-EywnP6/p.conf
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-EywnP6/p.conf
+[INFO] DisplayConfigurationManager: Resolution policy set to 720p
+[INFO] DisplayConfigurationManager: Saved configuration to /tmp/vc-unit-config-EywnP6/p.conf
+[INFO] DisplayConfigurationManager: Resolution policy set to 720p
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-EywnP6/p.conf
+[INFO] DisplayConfigurationManager: Resolution policy set to 720p
+[INFO] DisplayConfigurationManager: Canvas layout set to vertical
+[INFO] DisplayConfigurationManager: Saved configuration to /tmp/vc-unit-config-EywnP6/p.conf
+[INFO] DisplayConfigurationManager: Resolution policy set to 720p
+[INFO] DisplayConfigurationManager: Canvas layout set to vertical
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-EywnP6/p.conf
+[INFO] DisplayConfigurationManager: Resolution policy set to 720p
+[INFO] DisplayConfigurationManager: Canvas layout set to grid
+[INFO] DisplayConfigurationManager: Saved configuration to /tmp/vc-unit-config-EywnP6/p.conf
+[INFO] DisplayConfigurationManager: Resolution policy set to 720p
+[INFO] DisplayConfigurationManager: Canvas layout set to grid
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-EywnP6/p.conf
+[INFO] DisplayConfigurationManager: Resolution policy set to 720p
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Saved configuration to /tmp/vc-unit-config-EywnP6/p.conf
+[INFO] DisplayConfigurationManager: Resolution policy set to 720p
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-EywnP6/p.conf
+[INFO] DisplayConfigurationManager: Resolution policy set to 4k
+[INFO] DisplayConfigurationManager: Saved configuration to /tmp/vc-unit-config-EywnP6/p.conf
+[INFO] DisplayConfigurationManager: Resolution policy set to 4k
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-EywnP6/p.conf
+[INFO] DisplayConfigurationManager: Resolution policy set to 4k
+[INFO] DisplayConfigurationManager: Canvas layout set to vertical
+[INFO] DisplayConfigurationManager: Saved configuration to /tmp/vc-unit-config-EywnP6/p.conf
+[INFO] DisplayConfigurationManager: Resolution policy set to 4k
+[INFO] DisplayConfigurationManager: Canvas layout set to vertical
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-EywnP6/p.conf
+[INFO] DisplayConfigurationManager: Resolution policy set to 4k
+[INFO] DisplayConfigurationManager: Canvas layout set to grid
+[INFO] DisplayConfigurationManager: Saved configuration to /tmp/vc-unit-config-EywnP6/p.conf
+[INFO] DisplayConfigurationManager: Resolution policy set to 4k
+[INFO] DisplayConfigurationManager: Canvas layout set to grid
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-EywnP6/p.conf
+[INFO] DisplayConfigurationManager: Resolution policy set to 4k
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Saved configuration to /tmp/vc-unit-config-EywnP6/p.conf
+[INFO] DisplayConfigurationManager: Resolution policy set to 4k
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-EywnP6/p.conf
+[INFO] DisplayConfigurationManager: Resolution policy set to custom
+[INFO] DisplayConfigurationManager: Saved configuration to /tmp/vc-unit-config-EywnP6/p.conf
+[INFO] DisplayConfigurationManager: Resolution policy set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-EywnP6/p.conf
+[INFO] DisplayConfigurationManager: Resolution policy set to custom
+[INFO] DisplayConfigurationManager: Canvas layout set to vertical
+[INFO] DisplayConfigurationManager: Saved configuration to /tmp/vc-unit-config-EywnP6/p.conf
+[INFO] DisplayConfigurationManager: Resolution policy set to custom
+[INFO] DisplayConfigurationManager: Canvas layout set to vertical
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-EywnP6/p.conf
+[INFO] DisplayConfigurationManager: Resolution policy set to custom
+[INFO] DisplayConfigurationManager: Canvas layout set to grid
+[INFO] DisplayConfigurationManager: Saved configuration to /tmp/vc-unit-config-EywnP6/p.conf
+[INFO] DisplayConfigurationManager: Resolution policy set to custom
+[INFO] DisplayConfigurationManager: Canvas layout set to grid
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-EywnP6/p.conf
+[INFO] DisplayConfigurationManager: Resolution policy set to custom
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Saved configuration to /tmp/vc-unit-config-EywnP6/p.conf
+[INFO] DisplayConfigurationManager: Resolution policy set to custom
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-EywnP6/p.conf
+PASSED
+Test: config_display_save_into_a_missing_directory_fails ... [ERROR] DisplayConfigurationManager: Failed to open file for writing: /tmp/vc-unit-config-xGQuyl/no/such/dir/display.conf
+[ERROR] DisplayConfigurationManager: Failed to open file for writing: /tmp/vc-unit-config-xGQuyl
+[ERROR] DisplayConfigurationManager: Failed to open file for writing: 
+PASSED
+Test: config_display_save_on_a_full_disk_fails ... [INFO] DisplayConfigurationManager: Saved configuration to /dev/full
+Assertion failed: !m.saveToFile("/dev/full") at <src>/src/cuems_videocomposer/cpp/test/unit/config/TestDisplayConfSave.cpp:165
+EXPECTED FAILURE (saveToFile never checks the stream after writing: a failed write is reported as success)
+Test: config_display_saved_refresh_marks_interlaced ... [INFO] DisplayConfigurationManager: Saved configuration to /tmp/vc-unit-config-dW2McO/display.conf
+PASSED
+Test: config_display_saved_text_is_plain_and_omits_unset_values ... [INFO] DisplayConfigurationManager: Saved configuration to /tmp/vc-unit-config-ncuck4/display.conf
+PASSED
+Test: config_display_set_configuration_stamps_it ... PASSED
+Test: config_display_target_resolution_of_each_policy ... PASSED
+Test: config_display_unparsable_numbers_keep_the_defaults ... [INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-unit-config-jsf2tn/display.conf
+PASSED
+Test: harness_offscreen_clear_reads_back ... PASSED
+Test: render_a_new_media_size_replaces_the_texture_after_the_swap ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 694)
+[INFO] Shader program created successfully (ID: 697)
+[INFO] Shader program created successfully (ID: 700)
+[INFO] Shader program created successfully (ID: 703)
+[INFO] Shader program created successfully (ID: 706)
+[INFO] Shader program created successfully (ID: 709)
+[INFO] Shader program created successfully (ID: 712)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+PASSED
+Test: render_blend_additive_adds_and_saturates ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 715)
+[INFO] Shader program created successfully (ID: 718)
+[INFO] Shader program created successfully (ID: 721)
+[INFO] Shader program created successfully (ID: 724)
+[INFO] Shader program created successfully (ID: 727)
+[INFO] Shader program created successfully (ID: 730)
+[INFO] Shader program created successfully (ID: 733)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] MTC: Started rolling - playback starting (frame=0)
+PASSED
+Test: render_blend_mode_of_one_layer_does_not_carry_to_the_next ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 736)
+[INFO] Shader program created successfully (ID: 739)
+[INFO] Shader program created successfully (ID: 742)
+[INFO] Shader program created successfully (ID: 745)
+[INFO] Shader program created successfully (ID: 748)
+[INFO] Shader program created successfully (ID: 751)
+[INFO] Shader program created successfully (ID: 754)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] MTC: Started rolling - playback starting (frame=0)
+PASSED
+Test: render_blend_multiply ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 757)
+[INFO] Shader program created successfully (ID: 760)
+[INFO] Shader program created successfully (ID: 763)
+[INFO] Shader program created successfully (ID: 766)
+[INFO] Shader program created successfully (ID: 769)
+[INFO] Shader program created successfully (ID: 772)
+[INFO] Shader program created successfully (ID: 775)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] MTC: Started rolling - playback starting (frame=0)
+PASSED
+Test: render_blend_multiply_obeys_opacity ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 778)
+[INFO] Shader program created successfully (ID: 781)
+[INFO] Shader program created successfully (ID: 784)
+[INFO] Shader program created successfully (ID: 787)
+[INFO] Shader program created successfully (ID: 790)
+[INFO] Shader program created successfully (ID: 793)
+[INFO] Shader program created successfully (ID: 796)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] MTC: Started rolling - playback starting (frame=0)
+pixel is 39,47,39; wanted 50,120,200
+  at screen 16,16
+Assertion failed: rig.shows(16, 16, kUnder) at <src>/src/cuems_videocomposer/cpp/test/unit/render/TestRenderCompositing.cpp:171
+EXPECTED FAILURE (multiply uses GL_DST_COLOR/GL_ZERO: a layer at opacity 0 still darkens what is below)
+Test: render_blend_screen ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 799)
+[INFO] Shader program created successfully (ID: 802)
+[INFO] Shader program created successfully (ID: 805)
+[INFO] Shader program created successfully (ID: 808)
+[INFO] Shader program created successfully (ID: 811)
+[INFO] Shader program created successfully (ID: 814)
+[INFO] Shader program created successfully (ID: 817)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] MTC: Started rolling - playback starting (frame=0)
+PASSED
+Test: render_blend_screen_obeys_opacity ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 820)
+[INFO] Shader program created successfully (ID: 823)
+[INFO] Shader program created successfully (ID: 826)
+[INFO] Shader program created successfully (ID: 829)
+[INFO] Shader program created successfully (ID: 832)
+[INFO] Shader program created successfully (ID: 835)
+[INFO] Shader program created successfully (ID: 838)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] MTC: Started rolling - playback starting (frame=0)
+pixel is 211,173,211; wanted 50,120,200
+  at screen 16,16
+Assertion failed: rig.shows(16, 16, kUnder) at <src>/src/cuems_videocomposer/cpp/test/unit/render/TestRenderCompositing.cpp:182
+EXPECTED FAILURE (screen uses GL_ONE/GL_ONE_MINUS_SRC_COLOR: a layer at opacity 0 still brightens what is below)
+Test: render_brightness_adds_to_every_channel ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 841)
+[INFO] Shader program created successfully (ID: 844)
+[INFO] Shader program created successfully (ID: 847)
+[INFO] Shader program created successfully (ID: 850)
+[INFO] Shader program created successfully (ID: 853)
+[INFO] Shader program created successfully (ID: 856)
+[INFO] Shader program created successfully (ID: 859)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] MTC: Started rolling - playback starting (frame=0)
+PASSED
+Test: render_cleanup_releases_every_gl_object ... [INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 862)
+[INFO] Shader program created successfully (ID: 865)
+[INFO] Shader program created successfully (ID: 868)
+[INFO] Shader program created successfully (ID: 871)
+[INFO] Shader program created successfully (ID: 874)
+[INFO] Shader program created successfully (ID: 877)
+[INFO] Shader program created successfully (ID: 880)
+[INFO] Shader-based rendering enabled
+[INFO] Initializing master FBO: 32x32
+[INFO] Master FBO initialized successfully
+[INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 883)
+[INFO] Shader program created successfully (ID: 886)
+[INFO] Shader program created successfully (ID: 889)
+[INFO] Shader program created successfully (ID: 892)
+[INFO] Shader program created successfully (ID: 895)
+[INFO] Shader program created successfully (ID: 898)
+[INFO] Shader program created successfully (ID: 901)
+[INFO] Shader-based rendering enabled
+PASSED
+Test: render_contrast_scales_around_mid_grey ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 904)
+[INFO] Shader program created successfully (ID: 907)
+[INFO] Shader program created successfully (ID: 910)
+[INFO] Shader program created successfully (ID: 913)
+[INFO] Shader program created successfully (ID: 916)
+[INFO] Shader program created successfully (ID: 919)
+[INFO] Shader program created successfully (ID: 922)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] MTC: Started rolling - playback starting (frame=0)
+PASSED
+Test: render_corner_offset_on_a_pillarboxed_layer_leaves_the_other_corners ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 925)
+[INFO] Shader program created successfully (ID: 928)
+[INFO] Shader program created successfully (ID: 931)
+[INFO] Shader program created successfully (ID: 934)
+[INFO] Shader program created successfully (ID: 937)
+[INFO] Shader program created successfully (ID: 940)
+[INFO] Shader program created successfully (ID: 943)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+pixel is 0,0,0; wanted 255,0,0
+  at screen 93,61
+Assertion failed: rig.shows(93, 61, kRed) at <src>/src/cuems_videocomposer/cpp/test/unit/render/TestRenderCropWarp.cpp:225
+EXPECTED FAILURE (the homography is built on the fitted quad but applied to the unit quad: other corners move too)
+Test: render_corner_offsets_without_enabling_do_nothing ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 946)
+[INFO] Shader program created successfully (ID: 949)
+[INFO] Shader program created successfully (ID: 952)
+[INFO] Shader program created successfully (ID: 955)
+[INFO] Shader program created successfully (ID: 958)
+[INFO] Shader program created successfully (ID: 961)
+[INFO] Shader program created successfully (ID: 964)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+PASSED
+Test: render_corners_all_moved_alike_translate_the_picture ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 967)
+[INFO] Shader program created successfully (ID: 970)
+[INFO] Shader program created successfully (ID: 973)
+[INFO] Shader program created successfully (ID: 976)
+[INFO] Shader program created successfully (ID: 979)
+[INFO] Shader program created successfully (ID: 982)
+[INFO] Shader program created successfully (ID: 985)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+PASSED
+Test: render_corners_pulled_inwards_shrink_the_picture ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 988)
+[INFO] Shader program created successfully (ID: 991)
+[INFO] Shader program created successfully (ID: 994)
+[INFO] Shader program created successfully (ID: 997)
+[INFO] Shader program created successfully (ID: 1000)
+[INFO] Shader program created successfully (ID: 1003)
+[INFO] Shader program created successfully (ID: 1006)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+PASSED
+Test: render_corners_warp_gpu_frames ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 1009)
+[INFO] Shader program created successfully (ID: 1012)
+[INFO] Shader program created successfully (ID: 1015)
+[INFO] Shader program created successfully (ID: 1018)
+[INFO] Shader program created successfully (ID: 1021)
+[INFO] Shader program created successfully (ID: 1024)
+[INFO] Shader program created successfully (ID: 1027)
+[INFO] Shader-based rendering enabled
+PASSED
+Test: render_cpu_and_yuv_draws_raise_no_gl_error ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 1030)
+[INFO] Shader program created successfully (ID: 1033)
+[INFO] Shader program created successfully (ID: 1036)
+[INFO] Shader program created successfully (ID: 1039)
+[INFO] Shader program created successfully (ID: 1042)
+[INFO] Shader program created successfully (ID: 1045)
+[INFO] Shader program created successfully (ID: 1048)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+PASSED
+Test: render_cpu_upload_statistics_are_logged_per_layer ... [INFO] MTC: Started rolling - playback starting (frame=0)
+PASSED
+Test: render_crop_and_panorama_leave_gpu_frames_whole ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 1072)
+[INFO] Shader program created successfully (ID: 1075)
+[INFO] Shader program created successfully (ID: 1078)
+[INFO] Shader program created successfully (ID: 1081)
+[INFO] Shader program created successfully (ID: 1084)
+[INFO] Shader program created successfully (ID: 1087)
+[INFO] Shader program created successfully (ID: 1090)
+[INFO] Shader-based rendering enabled
+PASSED
+Test: render_crop_removed_shows_the_whole_media_again ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 1093)
+[INFO] Shader program created successfully (ID: 1096)
+[INFO] Shader program created successfully (ID: 1099)
+[INFO] Shader program created successfully (ID: 1102)
+[INFO] Shader program created successfully (ID: 1105)
+[INFO] Shader program created successfully (ID: 1108)
+[INFO] Shader program created successfully (ID: 1111)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+PASSED
+Test: render_crop_shows_only_the_chosen_rectangle ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 1114)
+[INFO] Shader program created successfully (ID: 1117)
+[INFO] Shader program created successfully (ID: 1120)
+[INFO] Shader program created successfully (ID: 1123)
+[INFO] Shader program created successfully (ID: 1126)
+[INFO] Shader program created successfully (ID: 1129)
+[INFO] Shader program created successfully (ID: 1132)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+PASSED
+Test: render_desktop_layers_draw_as_on_drm ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Compatibility Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] Shader program created successfully (ID: 3)
+[INFO] Shader program created successfully (ID: 6)
+[INFO] Shader program created successfully (ID: 9)
+[INFO] Shader program created successfully (ID: 12)
+[INFO] Shader program created successfully (ID: 15)
+[INFO] Shader program created successfully (ID: 18)
+[INFO] Shader program created successfully (ID: 21)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+PASSED
+Test: render_desktop_master_colour ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Compatibility Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] Shader program created successfully (ID: 3)
+[INFO] Shader program created successfully (ID: 6)
+[INFO] Shader program created successfully (ID: 9)
+[INFO] Shader program created successfully (ID: 12)
+[INFO] Shader program created successfully (ID: 15)
+[INFO] Shader program created successfully (ID: 18)
+[INFO] Shader program created successfully (ID: 21)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] Initializing master FBO: 32x32
+[INFO] Master FBO initialized successfully
+PASSED
+Test: render_desktop_master_corners_warp_the_composite ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Compatibility Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] Shader program created successfully (ID: 3)
+[INFO] Shader program created successfully (ID: 6)
+[INFO] Shader program created successfully (ID: 9)
+[INFO] Shader program created successfully (ID: 12)
+[INFO] Shader program created successfully (ID: 15)
+[INFO] Shader program created successfully (ID: 18)
+[INFO] Shader program created successfully (ID: 21)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] Initializing master FBO: 64x64
+[INFO] Master FBO initialized successfully
+PASSED
+Test: render_desktop_master_opacity_fades_the_composite ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Compatibility Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] Shader program created successfully (ID: 3)
+[INFO] Shader program created successfully (ID: 6)
+[INFO] Shader program created successfully (ID: 9)
+[INFO] Shader program created successfully (ID: 12)
+[INFO] Shader program created successfully (ID: 15)
+[INFO] Shader program created successfully (ID: 18)
+[INFO] Shader program created successfully (ID: 21)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] Initializing master FBO: 32x32
+[INFO] Master FBO initialized successfully
+pixel is 255,0,0; wanted 128,0,0
+  at screen 16,16
+Assertion failed: rig.shows(16, 16, {128, 0, 0}) at <src>/src/cuems_videocomposer/cpp/test/unit/render/TestRenderDesktop.cpp:181
+EXPECTED FAILURE (the master quad is drawn with GL_REPLACE, which discards the glColor opacity)
+Test: render_desktop_master_position_and_rotation ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Compatibility Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] Shader program created successfully (ID: 3)
+[INFO] Shader program created successfully (ID: 6)
+[INFO] Shader program created successfully (ID: 9)
+[INFO] Shader program created successfully (ID: 12)
+[INFO] Shader program created successfully (ID: 15)
+[INFO] Shader program created successfully (ID: 18)
+[INFO] Shader program created successfully (ID: 21)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] Initializing master FBO: 64x64
+[INFO] Master FBO initialized successfully
+PASSED
+Test: render_desktop_master_scale_shrinks_the_composite ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Compatibility Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] Shader program created successfully (ID: 3)
+[INFO] Shader program created successfully (ID: 6)
+[INFO] Shader program created successfully (ID: 9)
+[INFO] Shader program created successfully (ID: 12)
+[INFO] Shader program created successfully (ID: 15)
+[INFO] Shader program created successfully (ID: 18)
+[INFO] Shader program created successfully (ID: 21)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] Initializing master FBO: 64x64
+[INFO] Master FBO initialized successfully
+PASSED
+Test: render_desktop_master_transforms_survive_a_colour_setting ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Compatibility Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] Shader program created successfully (ID: 3)
+[INFO] Shader program created successfully (ID: 6)
+[INFO] Shader program created successfully (ID: 9)
+[INFO] Shader program created successfully (ID: 12)
+[INFO] Shader program created successfully (ID: 15)
+[INFO] Shader program created successfully (ID: 18)
+[INFO] Shader program created successfully (ID: 21)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] Initializing master FBO: 64x64
+[INFO] Master FBO initialized successfully
+pixel is 255,0,0; wanted 0,0,0
+  at screen 4,4
+Assertion failed: rig.shows(4, 4, kBlack) at <src>/src/cuems_videocomposer/cpp/test/unit/render/TestRenderDesktop.cpp:194
+EXPECTED FAILURE (with master colour on, the shader ignores the fixed-function matrices: scale and position are lost)
+Test: render_desktop_osd_item_is_placed_from_the_top_left ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Compatibility Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] Shader program created successfully (ID: 3)
+[INFO] Shader program created successfully (ID: 6)
+[INFO] Shader program created successfully (ID: 9)
+[INFO] Shader program created successfully (ID: 12)
+[INFO] Shader program created successfully (ID: 15)
+[INFO] Shader program created successfully (ID: 18)
+[INFO] Shader program created successfully (ID: 21)
+[INFO] Shader-based rendering enabled
+PASSED
+Test: render_desktop_osd_transparency_and_state ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Compatibility Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] Shader program created successfully (ID: 3)
+[INFO] Shader program created successfully (ID: 6)
+[INFO] Shader program created successfully (ID: 9)
+[INFO] Shader program created successfully (ID: 12)
+[INFO] Shader program created successfully (ID: 15)
+[INFO] Shader program created successfully (ID: 18)
+[INFO] Shader program created successfully (ID: 21)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[WARNING] OSD: Skipping item with textureId=0
+PASSED
+Test: render_each_corner_offset_moves_its_own_corner_only ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 1135)
+[INFO] Shader program created successfully (ID: 1138)
+[INFO] Shader program created successfully (ID: 1141)
+[INFO] Shader program created successfully (ID: 1144)
+[INFO] Shader program created successfully (ID: 1147)
+[INFO] Shader program created successfully (ID: 1150)
+[INFO] Shader program created successfully (ID: 1153)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] MTC: Started rolling - playback starting (frame=0)
+PASSED
+Test: render_each_new_frame_reaches_the_output_at_once ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 1156)
+[INFO] Shader program created successfully (ID: 1159)
+[INFO] Shader program created successfully (ID: 1162)
+[INFO] Shader program created successfully (ID: 1165)
+[INFO] Shader program created successfully (ID: 1168)
+[INFO] Shader program created successfully (ID: 1171)
+[INFO] Shader program created successfully (ID: 1174)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+PASSED
+Test: render_eviction_keeps_the_live_layers ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 1177)
+[INFO] Shader program created successfully (ID: 1180)
+[INFO] Shader program created successfully (ID: 1183)
+[INFO] Shader program created successfully (ID: 1186)
+[INFO] Shader program created successfully (ID: 1189)
+[INFO] Shader program created successfully (ID: 1192)
+[INFO] Shader program created successfully (ID: 1195)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] MTC: Started rolling - playback starting (frame=0)
+PASSED
+Test: render_fit_follows_the_display_aspect_of_anamorphic_media ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 1198)
+[INFO] Shader program created successfully (ID: 1201)
+[INFO] Shader program created successfully (ID: 1204)
+[INFO] Shader program created successfully (ID: 1207)
+[INFO] Shader program created successfully (ID: 1210)
+[INFO] Shader program created successfully (ID: 1213)
+[INFO] Shader program created successfully (ID: 1216)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+PASSED
+Test: render_fit_uses_the_dimensions_when_the_aspect_is_unknown ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 1219)
+[INFO] Shader program created successfully (ID: 1222)
+[INFO] Shader program created successfully (ID: 1225)
+[INFO] Shader program created successfully (ID: 1228)
+[INFO] Shader program created successfully (ID: 1231)
+[INFO] Shader program created successfully (ID: 1234)
+[INFO] Shader program created successfully (ID: 1237)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+PASSED
+Test: render_framebuffer_allocating_again_frees_the_previous_textures ... PASSED
+Test: render_framebuffer_compressed_upload_reuses_and_replaces_storage ... [ERROR] OpenGL error in glCompressedTexSubImage2D: GL_INVALID_VALUE (0x501)
+PASSED
+Test: render_framebuffer_copying_over_an_owner_frees_its_texture ... PASSED
+Test: render_framebuffer_external_nv12_textures_are_borrowed ... [ERROR] GPUTextureFrameBuffer: Invalid external texture IDs
+[ERROR] GPUTextureFrameBuffer: Invalid external texture IDs
+PASSED
+Test: render_framebuffer_hap_q_alpha_holds_colour_and_alpha ... [ERROR] GPUTextureFrameBuffer: Invalid HAP Q Alpha data
+[ERROR] GPUTextureFrameBuffer: Invalid HAP Q Alpha data
+[ERROR] GPUTextureFrameBuffer: Invalid HAP Q Alpha data
+[ERROR] GPUTextureFrameBuffer: Invalid HAP Q Alpha data
+[ERROR] OpenGL error in glCompressedTexImage2D(HAP Q Alpha color): GL_INVALID_VALUE (0x501)
+[ERROR] OpenGL error in glCompressedTexImage2D(HAP Q Alpha alpha): GL_INVALID_VALUE (0x501)
+PASSED
+Test: render_framebuffer_move_passes_ownership_on ... PASSED
+Test: render_framebuffer_moved_from_one_can_be_used_again ... [ERROR] OpenGL error in glCompressedTexSubImage2D: GL_INVALID_OPERATION (0x502)
+Assertion failed: uploaded at <src>/src/cuems_videocomposer/cpp/test/unit/render/TestRenderFrameBuffer.cpp:408
+EXPECTED FAILURE (a move leaves hasStorage_ set on the source: its next HAP texture is updated in place with no storage)
+Test: render_framebuffer_multi_plane_upload_holds_each_plane ... PASSED
+Test: render_framebuffer_multi_plane_upload_needs_every_plane ... [ERROR] GPUTextureFrameBuffer: Invalid data pointers for YUV420P
+[ERROR] GPUTextureFrameBuffer: Invalid data pointers for YUV420P
+[ERROR] GPUTextureFrameBuffer: Invalid data pointers for YUV420P
+[ERROR] GPUTextureFrameBuffer: Invalid data pointers for NV12
+[ERROR] GPUTextureFrameBuffer: Invalid data pointers for NV12
+[ERROR] GPUTextureFrameBuffer: Invalid plane type for multi-plane upload
+PASSED
+Test: render_framebuffer_multi_plane_upload_skips_the_row_padding ... PASSED
+Test: render_framebuffer_new_one_is_empty ... [ERROR] GPUTextureFrameBuffer: No texture allocated for multi-plane upload
+[ERROR] GPUTextureFrameBuffer: No HAP Q Alpha textures allocated
+PASSED
+Test: render_framebuffer_owner_deletes_and_views_do_not ... PASSED
+Test: render_framebuffer_planes_have_the_yuv420_sizes ... PASSED
+Test: render_framebuffer_refuses_bad_uploads_and_allocations ... [ERROR] OpenGL error in glTexImage2D: GL_INVALID_VALUE (0x501)
+[ERROR] OpenGL error in glTexImage2D: GL_INVALID_VALUE (0x501)
+[ERROR] OpenGL error in glCompressedTexImage2D: GL_INVALID_VALUE (0x501)
+[ERROR] OpenGL error in glTexImage2D: GL_INVALID_VALUE (0x501)
+[ERROR] OpenGL error in glTexImage2D: GL_INVALID_VALUE (0x501)
+[ERROR] OpenGL error in glTexImage2D(multi-plane): GL_INVALID_VALUE (0x501)
+[ERROR] GPUTextureFrameBuffer: Unknown plane type
+PASSED
+Test: render_framebuffer_uncompressed_upload_holds_the_pixels ... PASSED
+Test: render_framebuffer_unpadded_chroma_rows_of_any_width ... Assertion failed: got == std::vector<uint8_t>(chroma.begin(), chroma.begin() + 24) at <src>/src/cuems_videocomposer/cpp/test/unit/render/TestRenderFrameBuffer.cpp:424
+EXPECTED FAILURE (the plane upload leaves GL_UNPACK_ALIGNMENT at 4: tight rows whose width is no multiple of 4 are skewed)
+Test: render_framebuffer_upload_skips_the_row_padding ... PASSED
+Test: render_gamma_above_one_brightens_and_below_one_darkens ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 1240)
+[INFO] Shader program created successfully (ID: 1243)
+[INFO] Shader program created successfully (ID: 1246)
+[INFO] Shader program created successfully (ID: 1249)
+[INFO] Shader program created successfully (ID: 1252)
+[INFO] Shader program created successfully (ID: 1255)
+[INFO] Shader program created successfully (ID: 1258)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] MTC: Started rolling - playback starting (frame=0)
+PASSED
+Test: render_gpu_frame_is_refused_when_hidden_or_empty ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 1261)
+[INFO] Shader program created successfully (ID: 1264)
+[INFO] Shader program created successfully (ID: 1267)
+[INFO] Shader program created successfully (ID: 1270)
+[INFO] Shader program created successfully (ID: 1273)
+[INFO] Shader program created successfully (ID: 1276)
+[INFO] Shader program created successfully (ID: 1279)
+[INFO] Shader-based rendering enabled
+PASSED
+Test: render_gpu_opacity_and_blend ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 1282)
+[INFO] Shader program created successfully (ID: 1285)
+[INFO] Shader program created successfully (ID: 1288)
+[INFO] Shader program created successfully (ID: 1291)
+[INFO] Shader program created successfully (ID: 1294)
+[INFO] Shader program created successfully (ID: 1297)
+[INFO] Shader program created successfully (ID: 1300)
+[INFO] Shader-based rendering enabled
+PASSED
+Test: render_gpu_rgba_frame_lands_like_a_cpu_frame ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 1303)
+[INFO] Shader program created successfully (ID: 1306)
+[INFO] Shader program created successfully (ID: 1309)
+[INFO] Shader program created successfully (ID: 1312)
+[INFO] Shader program created successfully (ID: 1315)
+[INFO] Shader program created successfully (ID: 1318)
+[INFO] Shader program created successfully (ID: 1321)
+[INFO] Shader-based rendering enabled
+PASSED
+Test: render_hap_alpha_dxt5_frame ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 1324)
+[INFO] Shader program created successfully (ID: 1327)
+[INFO] Shader program created successfully (ID: 1330)
+[INFO] Shader program created successfully (ID: 1333)
+[INFO] Shader program created successfully (ID: 1336)
+[INFO] Shader program created successfully (ID: 1339)
+[INFO] Shader program created successfully (ID: 1342)
+[INFO] Shader-based rendering enabled
+PASSED
+Test: render_hap_dxt1_frame ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 1345)
+[INFO] Shader program created successfully (ID: 1348)
+[INFO] Shader program created successfully (ID: 1351)
+[INFO] Shader program created successfully (ID: 1354)
+[INFO] Shader program created successfully (ID: 1357)
+[INFO] Shader program created successfully (ID: 1360)
+[INFO] Shader program created successfully (ID: 1363)
+[INFO] Shader-based rendering enabled
+PASSED
+Test: render_hap_q_alpha_frame_combines_both_textures ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 1366)
+[INFO] Shader program created successfully (ID: 1369)
+[INFO] Shader program created successfully (ID: 1372)
+[INFO] Shader program created successfully (ID: 1375)
+[INFO] Shader program created successfully (ID: 1378)
+[INFO] Shader program created successfully (ID: 1381)
+[INFO] Shader program created successfully (ID: 1384)
+[INFO] Shader-based rendering enabled
+[WARNING] Uniform 'uColorCorrectionEnabled' not found in shader program 1381
+PASSED
+Test: render_hap_q_alpha_opacity_fades_once ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 1387)
+[INFO] Shader program created successfully (ID: 1390)
+[INFO] Shader program created successfully (ID: 1393)
+[INFO] Shader program created successfully (ID: 1396)
+[INFO] Shader program created successfully (ID: 1399)
+[INFO] Shader program created successfully (ID: 1402)
+[INFO] Shader program created successfully (ID: 1405)
+[INFO] Shader-based rendering enabled
+[WARNING] Uniform 'uColorCorrectionEnabled' not found in shader program 1402
+pixel is 49,22,136; wanted 97,43,146
+Assertion failed: nearRgb(overBlue(rig, frame, props), 97, 43, 146, 6) at <src>/src/cuems_videocomposer/cpp/test/unit/render/TestRenderGpuFormats.cpp:217
+EXPECTED FAILURE (the HAP Q Alpha shader multiplies colour by the opacity and the blend does it again)
+Test: render_hap_q_frame_is_converted_from_ycocg ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 1408)
+[INFO] Shader program created successfully (ID: 1411)
+[INFO] Shader program created successfully (ID: 1414)
+[INFO] Shader program created successfully (ID: 1417)
+[INFO] Shader program created successfully (ID: 1420)
+[INFO] Shader program created successfully (ID: 1423)
+[INFO] Shader program created successfully (ID: 1426)
+[INFO] Shader-based rendering enabled
+[WARNING] Uniform 'uColorCorrectionEnabled' not found in shader program 1420
+PASSED
+Test: render_hap_q_obeys_layer_colour_settings ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 1429)
+[INFO] Shader program created successfully (ID: 1432)
+[INFO] Shader program created successfully (ID: 1435)
+[INFO] Shader program created successfully (ID: 1438)
+[INFO] Shader program created successfully (ID: 1441)
+[INFO] Shader program created successfully (ID: 1444)
+[INFO] Shader program created successfully (ID: 1447)
+[INFO] Shader-based rendering enabled
+[WARNING] Uniform 'uColorCorrectionEnabled' not found in shader program 1441
+[WARNING] Uniform 'uColorMatrix' not found in shader program 1441
+[WARNING] Uniform 'uColorOffset' not found in shader program 1441
+[WARNING] Uniform 'uInvGamma' not found in shader program 1441
+pixel is 200,101,50; wanted 0,0,0
+Assertion failed: nearRgb(drawn(rig, frame, props), 0, 0, 0) at <src>/src/cuems_videocomposer/cpp/test/unit/render/TestRenderGpuFormats.cpp:228
+EXPECTED FAILURE (the HAP Q shaders have no colour correction: brightness, saturation and the rest are ignored)
+Test: render_hap_q_opacity_fades_once ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 1450)
+[INFO] Shader program created successfully (ID: 1453)
+[INFO] Shader program created successfully (ID: 1456)
+[INFO] Shader program created successfully (ID: 1459)
+[INFO] Shader program created successfully (ID: 1462)
+[INFO] Shader program created successfully (ID: 1465)
+[INFO] Shader program created successfully (ID: 1468)
+[INFO] Shader-based rendering enabled
+[WARNING] Uniform 'uColorCorrectionEnabled' not found in shader program 1462
+pixel is 50,26,140; wanted 100,50,152
+Assertion failed: nearRgb(overBlue(rig, frame, props), 100, 50, 152, 6) at <src>/src/cuems_videocomposer/cpp/test/unit/render/TestRenderGpuFormats.cpp:204
+EXPECTED FAILURE (the HAP Q shader multiplies colour by the opacity and the blend does it again: 0.5 shows as 0.25)
+Test: render_hidden_waiting_and_blank_layers_are_not_drawn ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 1471)
+[INFO] Shader program created successfully (ID: 1474)
+[INFO] Shader program created successfully (ID: 1477)
+[INFO] Shader program created successfully (ID: 1480)
+[INFO] Shader program created successfully (ID: 1483)
+[INFO] Shader program created successfully (ID: 1486)
+[INFO] Shader program created successfully (ID: 1489)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+PASSED
+Test: render_high_quality_warp_covers_the_same_shape ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 1492)
+[INFO] Shader program created successfully (ID: 1495)
+[INFO] Shader program created successfully (ID: 1498)
+[INFO] Shader program created successfully (ID: 1501)
+[INFO] Shader program created successfully (ID: 1504)
+[INFO] Shader program created successfully (ID: 1507)
+[INFO] Shader program created successfully (ID: 1510)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+PASSED
+Test: render_hue_rotates_red_towards_green_and_blue ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 1513)
+[INFO] Shader program created successfully (ID: 1516)
+[INFO] Shader program created successfully (ID: 1519)
+[INFO] Shader program created successfully (ID: 1522)
+[INFO] Shader program created successfully (ID: 1525)
+[INFO] Shader program created successfully (ID: 1528)
+[INFO] Shader program created successfully (ID: 1531)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] MTC: Started rolling - playback starting (frame=0)
+PASSED
+Test: render_layer_colour_is_per_layer ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 1534)
+[INFO] Shader program created successfully (ID: 1537)
+[INFO] Shader program created successfully (ID: 1540)
+[INFO] Shader program created successfully (ID: 1543)
+[INFO] Shader program created successfully (ID: 1546)
+[INFO] Shader program created successfully (ID: 1549)
+[INFO] Shader program created successfully (ID: 1552)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] MTC: Started rolling - playback starting (frame=0)
+PASSED
+Test: render_layer_holding_a_gpu_frame_is_drawn ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 1555)
+[INFO] Shader program created successfully (ID: 1558)
+[INFO] Shader program created successfully (ID: 1561)
+[INFO] Shader program created successfully (ID: 1564)
+[INFO] Shader program created successfully (ID: 1567)
+[INFO] Shader program created successfully (ID: 1570)
+[INFO] Shader program created successfully (ID: 1573)
+[INFO] Shader-based rendering enabled
+PASSED
+Test: render_layer_opacity_still_works_after_master_colour ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 1576)
+[INFO] Shader program created successfully (ID: 1579)
+[INFO] Shader program created successfully (ID: 1582)
+[INFO] Shader program created successfully (ID: 1585)
+[INFO] Shader program created successfully (ID: 1588)
+[INFO] Shader program created successfully (ID: 1591)
+[INFO] Shader program created successfully (ID: 1594)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] Initializing master FBO: 32x32
+[INFO] Master FBO initialized successfully
+pixel is 255,0,0; wanted 128,0,128
+  at screen 16,16
+Assertion failed: rig.shows(16, 16, {128, 0, 128}) at <src>/src/cuems_videocomposer/cpp/test/unit/render/TestRenderColor.cpp:249
+EXPECTED FAILURE (the master pass ends with glDisable(GL_BLEND) and nothing re-enables it: later frames draw layers opaque)
+Test: render_layers_are_painted_in_list_order ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 1597)
+[INFO] Shader program created successfully (ID: 1600)
+[INFO] Shader program created successfully (ID: 1603)
+[INFO] Shader program created successfully (ID: 1606)
+[INFO] Shader program created successfully (ID: 1609)
+[INFO] Shader program created successfully (ID: 1612)
+[INFO] Shader program created successfully (ID: 1615)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] MTC: Started rolling - playback starting (frame=0)
+PASSED
+Test: render_layers_of_one_size_keep_their_own_picture ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 1618)
+[INFO] Shader program created successfully (ID: 1621)
+[INFO] Shader program created successfully (ID: 1624)
+[INFO] Shader program created successfully (ID: 1627)
+[INFO] Shader program created successfully (ID: 1630)
+[INFO] Shader program created successfully (ID: 1633)
+[INFO] Shader program created successfully (ID: 1636)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] MTC: Started rolling - playback starting (frame=0)
+PASSED
+Test: render_letterbox_off_stretches_to_the_output ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 1639)
+[INFO] Shader program created successfully (ID: 1642)
+[INFO] Shader program created successfully (ID: 1645)
+[INFO] Shader program created successfully (ID: 1648)
+[INFO] Shader program created successfully (ID: 1651)
+[INFO] Shader program created successfully (ID: 1654)
+[INFO] Shader program created successfully (ID: 1657)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+PASSED
+Test: render_lower_zorder_is_drawn_on_top ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 1660)
+[INFO] Shader program created successfully (ID: 1663)
+[INFO] Shader program created successfully (ID: 1666)
+[INFO] Shader program created successfully (ID: 1669)
+[INFO] Shader program created successfully (ID: 1672)
+[INFO] Shader program created successfully (ID: 1675)
+[INFO] Shader program created successfully (ID: 1678)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] MTC: Started rolling - playback starting (frame=0)
+PASSED
+Test: render_master_buffer_failure_draws_the_layers_directly ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 1681)
+[INFO] Shader program created successfully (ID: 1684)
+[INFO] Shader program created successfully (ID: 1687)
+[INFO] Shader program created successfully (ID: 1690)
+[INFO] Shader program created successfully (ID: 1693)
+[INFO] Shader program created successfully (ID: 1696)
+[INFO] Shader program created successfully (ID: 1699)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] Initializing master FBO: 100000x100000
+[ERROR] Master FBO is not complete: 0x8cd6
+[ERROR] Failed to initialize master FBO, falling back to direct rendering
+PASSED
+Test: render_master_colour_applies_to_the_whole_composite ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 1702)
+[INFO] Shader program created successfully (ID: 1705)
+[INFO] Shader program created successfully (ID: 1708)
+[INFO] Shader program created successfully (ID: 1711)
+[INFO] Shader program created successfully (ID: 1714)
+[INFO] Shader program created successfully (ID: 1717)
+[INFO] Shader program created successfully (ID: 1720)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] Initializing master FBO: 64x32
+[INFO] Master FBO initialized successfully
+PASSED
+Test: render_master_colour_comes_after_layer_colour ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 1723)
+[INFO] Shader program created successfully (ID: 1726)
+[INFO] Shader program created successfully (ID: 1729)
+[INFO] Shader program created successfully (ID: 1732)
+[INFO] Shader program created successfully (ID: 1735)
+[INFO] Shader program created successfully (ID: 1738)
+[INFO] Shader program created successfully (ID: 1741)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] Initializing master FBO: 32x32
+[INFO] Master FBO initialized successfully
+PASSED
+Test: render_master_colour_does_not_darken_translucent_layers ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 1744)
+[INFO] Shader program created successfully (ID: 1747)
+[INFO] Shader program created successfully (ID: 1750)
+[INFO] Shader program created successfully (ID: 1753)
+[INFO] Shader program created successfully (ID: 1756)
+[INFO] Shader program created successfully (ID: 1759)
+[INFO] Shader program created successfully (ID: 1762)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] Initializing master FBO: 32x32
+[INFO] Master FBO initialized successfully
+pixel is 96,0,95; wanted 128,0,128
+  at screen 16,16
+Assertion failed: rig.shows(16, 16, {128, 0, 128}) at <src>/src/cuems_videocomposer/cpp/test/unit/render/TestRenderColor.cpp:234
+EXPECTED FAILURE (the master buffer's alpha drops under a translucent layer and is blended again: the picture darkens)
+Test: render_master_colour_each_trim_works ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 1765)
+[INFO] Shader program created successfully (ID: 1768)
+[INFO] Shader program created successfully (ID: 1771)
+[INFO] Shader program created successfully (ID: 1774)
+[INFO] Shader program created successfully (ID: 1777)
+[INFO] Shader program created successfully (ID: 1780)
+[INFO] Shader program created successfully (ID: 1783)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] Initializing master FBO: 32x32
+[INFO] Master FBO initialized successfully
+PASSED
+Test: render_master_colour_follows_a_change_of_output_size ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 1786)
+[INFO] Shader program created successfully (ID: 1789)
+[INFO] Shader program created successfully (ID: 1792)
+[INFO] Shader program created successfully (ID: 1795)
+[INFO] Shader program created successfully (ID: 1798)
+[INFO] Shader program created successfully (ID: 1801)
+[INFO] Shader program created successfully (ID: 1804)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] Initializing master FBO: 32x32
+[INFO] Master FBO initialized successfully
+[INFO] Initializing master FBO: 96x48
+[INFO] Master FBO initialized successfully
+PASSED
+Test: render_master_colour_keeps_the_picture_upright ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 1807)
+[INFO] Shader program created successfully (ID: 1810)
+[INFO] Shader program created successfully (ID: 1813)
+[INFO] Shader program created successfully (ID: 1816)
+[INFO] Shader program created successfully (ID: 1819)
+[INFO] Shader program created successfully (ID: 1822)
+[INFO] Shader program created successfully (ID: 1825)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] Initializing master FBO: 64x64
+[INFO] Master FBO initialized successfully
+PASSED
+Test: render_master_colour_pass_raises_no_gl_error ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 1828)
+[INFO] Shader program created successfully (ID: 1831)
+[INFO] Shader program created successfully (ID: 1834)
+[INFO] Shader program created successfully (ID: 1837)
+[INFO] Shader program created successfully (ID: 1840)
+[INFO] Shader program created successfully (ID: 1843)
+[INFO] Shader program created successfully (ID: 1846)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] Initializing master FBO: 32x32
+[INFO] Master FBO initialized successfully
+Assertion failed: error == GL_NO_ERROR at <src>/src/cuems_videocomposer/cpp/test/unit/render/TestRenderCache.cpp:226
+EXPECTED FAILURE (the master pass calls glPushMatrix/glTranslatef on a core profile: GL errors on every frame)
+Test: render_master_transforms_are_ignored_on_a_core_profile ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 1849)
+[INFO] Shader program created successfully (ID: 1852)
+[INFO] Shader program created successfully (ID: 1855)
+[INFO] Shader program created successfully (ID: 1858)
+[INFO] Shader program created successfully (ID: 1861)
+[INFO] Shader program created successfully (ID: 1864)
+[INFO] Shader program created successfully (ID: 1867)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[WARNING] Master position/scale/rotation/opacity/corners are not supported on this display backend (core profile) and are ignored; master color still applies
+[INFO] Initializing master FBO: 64x64
+[INFO] Master FBO initialized successfully
+PASSED
+Test: render_media_alpha_lets_the_lower_layer_through ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 1870)
+[INFO] Shader program created successfully (ID: 1873)
+[INFO] Shader program created successfully (ID: 1876)
+[INFO] Shader program created successfully (ID: 1879)
+[INFO] Shader program created successfully (ID: 1882)
+[INFO] Shader program created successfully (ID: 1885)
+[INFO] Shader program created successfully (ID: 1888)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] MTC: Started rolling - playback starting (frame=0)
+PASSED
+Test: render_narrow_media_is_pillarboxed ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 1891)
+[INFO] Shader program created successfully (ID: 1894)
+[INFO] Shader program created successfully (ID: 1897)
+[INFO] Shader program created successfully (ID: 1900)
+[INFO] Shader program created successfully (ID: 1903)
+[INFO] Shader program created successfully (ID: 1906)
+[INFO] Shader program created successfully (ID: 1909)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+PASSED
+Test: render_neutral_colour_settings_leave_the_media_as_it_is ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 1912)
+[INFO] Shader program created successfully (ID: 1915)
+[INFO] Shader program created successfully (ID: 1918)
+[INFO] Shader program created successfully (ID: 1921)
+[INFO] Shader program created successfully (ID: 1924)
+[INFO] Shader program created successfully (ID: 1927)
+[INFO] Shader program created successfully (ID: 1930)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+PASSED
+Test: render_nothing_to_draw_gives_black ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 1933)
+[INFO] Shader program created successfully (ID: 1936)
+[INFO] Shader program created successfully (ID: 1939)
+[INFO] Shader program created successfully (ID: 1942)
+[INFO] Shader program created successfully (ID: 1945)
+[INFO] Shader program created successfully (ID: 1948)
+[INFO] Shader program created successfully (ID: 1951)
+[INFO] Shader-based rendering enabled
+PASSED
+Test: render_nv12_chroma_planes_are_read_as_u_then_v ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 1954)
+[INFO] Shader program created successfully (ID: 1957)
+[INFO] Shader program created successfully (ID: 1960)
+[INFO] Shader program created successfully (ID: 1963)
+[INFO] Shader program created successfully (ID: 1966)
+[INFO] Shader program created successfully (ID: 1969)
+[INFO] Shader program created successfully (ID: 1972)
+[INFO] Shader-based rendering enabled
+PASSED
+Test: render_nv12_neutral_chroma_is_grey_and_follows_luma ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 1975)
+[INFO] Shader program created successfully (ID: 1978)
+[INFO] Shader program created successfully (ID: 1981)
+[INFO] Shader program created successfully (ID: 1984)
+[INFO] Shader program created successfully (ID: 1987)
+[INFO] Shader program created successfully (ID: 1990)
+[INFO] Shader program created successfully (ID: 1993)
+[INFO] Shader-based rendering enabled
+PASSED
+Test: render_opacity_mixes_with_what_is_below ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 1996)
+[INFO] Shader program created successfully (ID: 1999)
+[INFO] Shader program created successfully (ID: 2002)
+[INFO] Shader program created successfully (ID: 2005)
+[INFO] Shader program created successfully (ID: 2008)
+[INFO] Shader program created successfully (ID: 2011)
+[INFO] Shader program created successfully (ID: 2014)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] MTC: Started rolling - playback starting (frame=0)
+PASSED
+Test: render_panorama_pan_is_held_inside_the_media ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 2017)
+[INFO] Shader program created successfully (ID: 2020)
+[INFO] Shader program created successfully (ID: 2023)
+[INFO] Shader program created successfully (ID: 2026)
+[INFO] Shader program created successfully (ID: 2029)
+[INFO] Shader program created successfully (ID: 2032)
+[INFO] Shader program created successfully (ID: 2035)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+PASSED
+Test: render_panorama_shows_the_half_width_window_at_the_pan_offset ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 2038)
+[INFO] Shader program created successfully (ID: 2041)
+[INFO] Shader program created successfully (ID: 2044)
+[INFO] Shader program created successfully (ID: 2047)
+[INFO] Shader program created successfully (ID: 2050)
+[INFO] Shader program created successfully (ID: 2053)
+[INFO] Shader program created successfully (ID: 2056)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+PASSED
+Test: render_picture_is_upright_and_unmirrored ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 2059)
+[INFO] Shader program created successfully (ID: 2062)
+[INFO] Shader program created successfully (ID: 2065)
+[INFO] Shader program created successfully (ID: 2068)
+[INFO] Shader program created successfully (ID: 2071)
+[INFO] Shader program created successfully (ID: 2074)
+[INFO] Shader program created successfully (ID: 2077)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+PASSED
+Test: render_position_is_in_canvas_pixels_right_and_down ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 2080)
+[INFO] Shader program created successfully (ID: 2083)
+[INFO] Shader program created successfully (ID: 2086)
+[INFO] Shader program created successfully (ID: 2089)
+[INFO] Shader program created successfully (ID: 2092)
+[INFO] Shader program created successfully (ID: 2095)
+[INFO] Shader program created successfully (ID: 2098)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+PASSED
+Test: render_removed_layers_lose_their_textures ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 2101)
+[INFO] Shader program created successfully (ID: 2104)
+[INFO] Shader program created successfully (ID: 2107)
+[INFO] Shader program created successfully (ID: 2110)
+[INFO] Shader program created successfully (ID: 2113)
+[INFO] Shader program created successfully (ID: 2116)
+[INFO] Shader program created successfully (ID: 2119)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] MTC: Started rolling - playback starting (frame=0)
+PASSED
+Test: render_rgba32_cpu_frames_keep_their_colours ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 2122)
+[INFO] Shader program created successfully (ID: 2125)
+[INFO] Shader program created successfully (ID: 2128)
+[INFO] Shader program created successfully (ID: 2131)
+[INFO] Shader program created successfully (ID: 2134)
+[INFO] Shader program created successfully (ID: 2137)
+[INFO] Shader program created successfully (ID: 2140)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+pixel is 0,0,255; wanted 255,0,0
+  at screen 16,16
+Assertion failed: rig.shows(16, 16, kRed) at <src>/src/cuems_videocomposer/cpp/test/unit/render/TestRenderCache.cpp:236
+EXPECTED FAILURE (CPU frames are uploaded as BGRA whatever their format: red and blue are swapped for RGBA32 sources)
+Test: render_rotation_180_turns_the_picture_upside_down ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 2143)
+[INFO] Shader program created successfully (ID: 2146)
+[INFO] Shader program created successfully (ID: 2149)
+[INFO] Shader program created successfully (ID: 2152)
+[INFO] Shader program created successfully (ID: 2155)
+[INFO] Shader program created successfully (ID: 2158)
+[INFO] Shader program created successfully (ID: 2161)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+PASSED
+Test: render_rotation_45_draws_a_diamond ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 2164)
+[INFO] Shader program created successfully (ID: 2167)
+[INFO] Shader program created successfully (ID: 2170)
+[INFO] Shader program created successfully (ID: 2173)
+[INFO] Shader program created successfully (ID: 2176)
+[INFO] Shader program created successfully (ID: 2179)
+[INFO] Shader program created successfully (ID: 2182)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+PASSED
+Test: render_rotation_90_and_270_are_opposite_quarter_turns ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 2185)
+[INFO] Shader program created successfully (ID: 2188)
+[INFO] Shader program created successfully (ID: 2191)
+[INFO] Shader program created successfully (ID: 2194)
+[INFO] Shader program created successfully (ID: 2197)
+[INFO] Shader program created successfully (ID: 2200)
+[INFO] Shader program created successfully (ID: 2203)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+PASSED
+Test: render_rotation_keeps_the_shape_on_a_wide_output ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 2206)
+[INFO] Shader program created successfully (ID: 2209)
+[INFO] Shader program created successfully (ID: 2212)
+[INFO] Shader program created successfully (ID: 2215)
+[INFO] Shader program created successfully (ID: 2218)
+[INFO] Shader program created successfully (ID: 2221)
+[INFO] Shader program created successfully (ID: 2224)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+pixel is 255,0,0; wanted 0,0,0
+  at screen 8,32
+Assertion failed: rig.shows(8, 32, kBlack) at <src>/src/cuems_videocomposer/cpp/test/unit/render/TestRenderGeometry.cpp:207
+EXPECTED FAILURE (rotation is applied in normalised device coordinates: on a non-square output the picture is stretched)
+Test: render_saturation_zero_is_grey_and_two_is_more_vivid ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 2227)
+[INFO] Shader program created successfully (ID: 2230)
+[INFO] Shader program created successfully (ID: 2233)
+[INFO] Shader program created successfully (ID: 2236)
+[INFO] Shader program created successfully (ID: 2239)
+[INFO] Shader program created successfully (ID: 2242)
+[INFO] Shader program created successfully (ID: 2245)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] MTC: Started rolling - playback starting (frame=0)
+PASSED
+Test: render_scale_half_covers_the_centre ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 2248)
+[INFO] Shader program created successfully (ID: 2251)
+[INFO] Shader program created successfully (ID: 2254)
+[INFO] Shader program created successfully (ID: 2257)
+[INFO] Shader program created successfully (ID: 2260)
+[INFO] Shader program created successfully (ID: 2263)
+[INFO] Shader program created successfully (ID: 2266)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+PASSED
+Test: render_shader_builds_and_can_be_bound ... [INFO] Shader program created successfully (ID: 2269)
+PASSED
+Test: render_shader_compile_and_link_errors_are_refused_and_logged ... PASSED
+Test: render_shader_destruction_deletes_the_program ... [INFO] Shader program created successfully (ID: 2278)
+PASSED
+Test: render_shader_rebuilding_replaces_the_program_and_its_locations ... [INFO] Shader program created successfully (ID: 2281)
+[INFO] Shader program created successfully (ID: 2284)
+PASSED
+Test: render_shader_uniform_setters_store_the_values ... [INFO] Shader program created successfully (ID: 2287)
+PASSED
+Test: render_shader_unknown_uniform_is_reported_once_and_ignored ... [INFO] Shader program created successfully (ID: 2290)
+PASSED
+Test: render_single_plane_gpu_draw_raises_no_gl_error ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 2293)
+[INFO] Shader program created successfully (ID: 2296)
+[INFO] Shader program created successfully (ID: 2299)
+[INFO] Shader program created successfully (ID: 2302)
+[INFO] Shader program created successfully (ID: 2305)
+[INFO] Shader program created successfully (ID: 2308)
+[INFO] Shader program created successfully (ID: 2311)
+[INFO] Shader-based rendering enabled
+Assertion failed: error == GL_NO_ERROR at <src>/src/cuems_videocomposer/cpp/test/unit/render/TestRenderCache.cpp:212
+EXPECTED FAILURE (bindGPUTexture uses fixed-function calls, which raise GL errors on every frame in a core profile)
+Test: render_update_texture_raises_no_error ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 2314)
+[INFO] Shader program created successfully (ID: 2317)
+[INFO] Shader program created successfully (ID: 2320)
+[INFO] Shader program created successfully (ID: 2323)
+[INFO] Shader program created successfully (ID: 2326)
+[INFO] Shader program created successfully (ID: 2329)
+[INFO] Shader program created successfully (ID: 2332)
+[INFO] Shader-based rendering enabled
+PASSED
+Test: render_wide_media_is_letterboxed ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 2335)
+[INFO] Shader program created successfully (ID: 2338)
+[INFO] Shader program created successfully (ID: 2341)
+[INFO] Shader program created successfully (ID: 2344)
+[INFO] Shader program created successfully (ID: 2347)
+[INFO] Shader program created successfully (ID: 2350)
+[INFO] Shader program created successfully (ID: 2353)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+PASSED
+Test: render_xscale_and_yscale_act_on_one_axis_each ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 2356)
+[INFO] Shader program created successfully (ID: 2359)
+[INFO] Shader program created successfully (ID: 2362)
+[INFO] Shader program created successfully (ID: 2365)
+[INFO] Shader program created successfully (ID: 2368)
+[INFO] Shader program created successfully (ID: 2371)
+[INFO] Shader program created successfully (ID: 2374)
+[INFO] Shader-based rendering enabled
+[INFO] MTC: Started rolling - playback starting (frame=0)
+PASSED
+Test: render_yuv420p_planes_give_the_same_picture_as_nv12 ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 2377)
+[INFO] Shader program created successfully (ID: 2380)
+[INFO] Shader program created successfully (ID: 2383)
+[INFO] Shader program created successfully (ID: 2386)
+[INFO] Shader program created successfully (ID: 2389)
+[INFO] Shader program created successfully (ID: 2392)
+[INFO] Shader program created successfully (ID: 2395)
+[INFO] Shader-based rendering enabled
+PASSED
+Test: render_yuv_frames_are_upright_and_take_opacity_colour_and_warp ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 2398)
+[INFO] Shader program created successfully (ID: 2401)
+[INFO] Shader program created successfully (ID: 2404)
+[INFO] Shader program created successfully (ID: 2407)
+[INFO] Shader program created successfully (ID: 2410)
+[INFO] Shader program created successfully (ID: 2413)
+[INFO] Shader program created successfully (ID: 2416)
+[INFO] Shader-based rendering enabled
+PASSED
+Test: render_yuv_video_white_reaches_full_white ... [INFO] GLEW: No GLX display (using EGL) - continuing with available extensions
+[INFO] OpenGL version: 4.5 (Core Profile) Mesa 22.3.6
+[INFO] GLSL version: 4.50
+[INFO] OpenGLRenderer: Running in Core Profile mode (like mpv)
+[INFO] Shader program created successfully (ID: 2419)
+[INFO] Shader program created successfully (ID: 2422)
+[INFO] Shader program created successfully (ID: 2425)
+[INFO] Shader program created successfully (ID: 2428)
+[INFO] Shader program created successfully (ID: 2431)
+[INFO] Shader program created successfully (ID: 2434)
+[INFO] Shader program created successfully (ID: 2437)
+[INFO] Shader-based rendering enabled
+pixel is 220,219,220; wanted 255,255,255
+Assertion failed: nearRgb(drawn(rig, frame), 255, 255, 255) at <src>/src/cuems_videocomposer/cpp/test/unit/render/TestRenderGpuFormats.cpp:307
+EXPECTED FAILURE (the YUV shaders remove the 16 offset but do not expand the video range: white (Y=235) shows as 219)
+Test: router_address_without_separator_is_not_a_command ... Assertion failed: rig.layers->getLayerCount() == 1 at <src>/src/cuems_videocomposer/cpp/test/unit/router/RouterDispatchTest.cpp:151
+EXPECTED FAILURE ("/videocomposerreset" is run as "reset": the prefix is stripped without its slash)
+Test: router_app_seek_moves_the_first_layer ... PASSED
+Test: router_autounload_removes_the_layer_at_end_of_media ... PASSED
+Test: router_blendmode_selects_the_documented_modes ... PASSED
+Test: router_cmd_runs_a_command_given_as_text ... [INFO] Reset: removing all layers, cancelling loads, resetting master
+PASSED
+Test: router_cmd_without_text_or_with_unknown_text_does_nothing ... PASSED
+Test: router_commands_without_a_handler_are_refused ... PASSED
+Test: router_corner_deform_sets_offsets_without_enabling ... PASSED
+Test: router_corners_set_offsets_and_enable_warping ... PASSED
+Test: router_crop_sets_toggles_and_disables ... PASSED
+Test: router_cue_id_addresses_its_layer_only ... PASSED
+Test: router_digit_id_addresses_the_internal_layer_number ... PASSED
+Test: router_display_assign_only_checks_the_layer ... PASSED
+Test: router_display_backend_refusals_are_reported ... PASSED
+Test: router_display_changes_are_refused_while_a_project_is_loaded ... PASSED
+Test: router_display_commands_without_a_backend_are_refused ... PASSED
+Test: router_display_list_and_modes_log_the_outputs ... PASSED
+Test: router_display_mode_sets_an_available_mode_only ... PASSED
+Test: router_display_settings_pass_their_arguments_to_the_backend ... PASSED
+Test: router_duplicate_copies_colour_crop_and_warp ... Assertion failed: close(copy.colorAdjust.brightness, 0.5) at <src>/src/cuems_videocomposer/cpp/test/unit/router/RouterLifecycleTest.cpp:229
+EXPECTED FAILURE (LayerManager::duplicateLayer copies a subset: colour, crop, panorama and corners are dropped)
+Test: router_duplicate_copies_properties_but_no_media ... PASSED
+Test: router_file_is_refused_on_shared_and_unnamed_layers ... PASSED
+Test: router_file_replaces_the_source ... PASSED
+Test: router_fit_output_before_the_load_is_redone_when_the_size_is_known ... PASSED
+Test: router_fit_output_needs_a_canvas_and_an_enabled_output ... PASSED
+Test: router_fit_output_places_on_the_leftmost_output_filling_it ... PASSED
+Test: router_fit_output_takes_an_output_and_native_size ... PASSED
+Test: router_fit_output_unknown_output_changes_nothing ... PASSED
+Test: router_fps_is_stored_and_must_be_positive ... PASSED
+Test: router_integer_offset_is_the_engine_offset ... PASSED
+Test: router_layer_colour_is_clamped_to_its_range ... PASSED
+Test: router_layer_colour_reset_restores_neutral_only ... PASSED
+Test: router_layer_hue_is_folded_and_refuses_non_numbers ... PASSED
+Test: router_legacy_commands_act_on_the_first_layer_only ... PASSED
+Test: router_legacy_commands_without_layers_are_refused ... PASSED
+Test: router_load_creates_the_layer_and_loads_the_media ... PASSED
+Test: router_load_of_a_missing_file_fails_and_needs_two_arguments ... PASSED
+Test: router_load_of_an_existing_id_reloads_it ... PASSED
+Test: router_load_shared_refuses_ndi_and_missing_arguments ... PASSED
+Test: router_load_shared_uses_the_drivers_decoder ... PASSED
+Test: router_load_shared_waits_for_a_driver_that_is_still_loading ... PASSED
+Test: router_loop_enables_and_zero_disables_and_clears_the_period ... PASSED
+Test: router_loop_keeps_the_media_looping_at_its_end ... PASSED
+Test: router_loop_period_is_set_repeated_and_cleared ... PASSED
+Test: router_loop_region_is_stored_and_cleared ... PASSED
+Test: router_loop_with_zero_passes_means_forever ... Assertion failed: a->getWraparound() at <src>/src/cuems_videocomposer/cpp/test/unit/router/RouterPlaybackTest.cpp:194
+EXPECTED FAILURE ("loop 1 0" stores a loop count of 0, so looping is switched off at the first end of file)
+Test: router_loop_without_argument_does_nothing ... Assertion failed: a->getWraparound() at <src>/src/cuems_videocomposer/cpp/test/unit/router/RouterPlaybackTest.cpp:216
+EXPECTED FAILURE ("loop" with no argument is taken as "loop 0" instead of doing nothing (§2))
+Test: router_loop_without_passes_forgets_the_earlier_count ... Assertion failed: a->getWraparound() at <src>/src/cuems_videocomposer/cpp/test/unit/router/RouterPlaybackTest.cpp:206
+EXPECTED FAILURE ("loop 1" keeps the file loop count of an earlier "loop 1 1" and stops at the end of file)
+Test: router_master_colour_is_clamped_to_the_layer_ranges ... PASSED
+Test: router_master_colour_leaves_the_layers_alone ... PASSED
+Test: router_master_corners ... PASSED
+Test: router_master_hue_is_folded_and_refuses_non_numbers ... PASSED
+Test: router_master_opacity_is_clamped ... PASSED
+Test: router_master_position_scale_rotation ... PASSED
+Test: router_master_reset_restores_the_composite ... PASSED
+Test: router_mtcfollow_follows_on_anything_but_zero_or_empty ... PASSED
+Test: router_mtcfollow_refused_by_the_hang_guard_is_recorded ... PASSED
+Test: router_ndi_discover_refuses_a_bad_ip_list ... PASSED
+Test: router_ndi_discover_starts_a_search ... SKIPPED (built with the NDI SDK: a real search would use the network)
+Test: router_negative_timecode_offset_keeps_its_sign ... Assertion failed: a->getTimeOffset() == -250 || a->getTimeOffset() == 0 at <src>/src/cuems_videocomposer/cpp/test/unit/router/RouterPlaybackTest.cpp:121
+EXPECTED FAILURE (the minus of "-00:00:10:00" sits on the zero hours and is lost: +250 is applied)
+Test: router_offset_sets_every_layer ... PASSED
+Test: router_opacity_is_clamped_to_0_1 ... PASSED
+Test: router_osd_box_toggles_or_takes_a_flag ... PASSED
+Test: router_osd_font_and_text_position ... PASSED
+Test: router_osd_frame_toggle_position_and_hide ... PASSED
+Test: router_osd_smpte_toggle_position_and_hide ... PASSED
+Test: router_osd_text_sets_and_toggles ... PASSED
+Test: router_osd_without_an_osd_is_refused ... PASSED
+Test: router_output_capture_enable_disable_status ... PASSED
+Test: router_output_list_logs_the_canvas_regions ... PASSED
+Test: router_pan_moves_the_half_width_window_and_stays_inside ... PASSED
+Test: router_pan_sent_before_the_load_completes_is_kept ... Assertion failed: a->properties().panOffset == 400 at <src>/src/cuems_videocomposer/cpp/test/unit/router/RouterGeometryTest.cpp:171
+EXPECTED FAILURE (with no input yet the offset is clamped against width 0, so the pan is lost)
+Test: router_panorama_toggles_or_takes_a_flag ... PASSED
+Test: router_play_pause_and_seek ... PASSED
+Test: router_position_or_scale_overrides_fit_output ... PASSED
+Test: router_position_truncates_fractions ... PASSED
+Test: router_quit_stops_the_compositor ... PASSED
+Test: router_registered_commands_are_routed ... PASSED
+Test: router_remove_takes_the_cue_id_or_the_number_and_logs_it ... PASSED
+Test: router_reorder_moves_the_stacking_value ... PASSED
+Test: router_reorder_needs_an_existing_layer_and_an_action ... PASSED
+Test: router_reorder_refuses_an_unknown_action ... Assertion failed: a->properties().zOrder == 5 at <src>/src/cuems_videocomposer/cpp/test/unit/router/RouterCompositingTest.cpp:139
+EXPECTED FAILURE (an action outside the documented words or a number sets zorder to 0 and reports success)
+Test: router_reset_removes_layers_and_master_but_keeps_display_settings ... PASSED
+Test: router_scale_and_rotation ... PASSED
+Test: router_single_corner_commands_change_their_own_pair ... PASSED
+Test: router_timecode_offset_before_the_load_assumes_25_fps ... PASSED
+Test: router_timecode_offset_is_converted_at_the_media_rate ... PASSED
+Test: router_timescale_and_reverse ... PASSED
+Test: router_unimplemented_commands_create_nothing ... PASSED
+Test: router_unknown_cue_id_never_reaches_a_numbered_layer ... PASSED
+Test: router_unknown_layer_counters_are_bounded ... PASSED
+Test: router_unknown_layer_is_logged_on_1st_10th_and_100th_miss ... PASSED
+Test: router_unload_takes_the_string_id_only ... PASSED
+Test: router_visible_at_arms_and_cancels_the_reveal ... PASSED
+Test: router_visible_shows_and_hides_the_layer ... PASSED
+Test: router_without_application_refuses_what_needs_it ... PASSED
+Test: router_without_layer_manager_refuses_layer_list_commands ... PASSED
+Test: router_zorder_sets_the_stacking_value ... PASSED
+
+Results: 312 passed, 0 failed, 41 expected failures, 1 skipped

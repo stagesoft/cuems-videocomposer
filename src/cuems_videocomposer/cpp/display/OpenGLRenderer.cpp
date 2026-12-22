@@ -237,12 +237,19 @@ void OpenGLRenderer::cleanupLayerPBOs(LayerTextureCache& cache) {
     }
 }
 
+// Byte order of a CPU frame. RGBA32 sources (live FFmpeg inputs, HAP decoded on the CPU) store red first,
+// the others blue first
+static GLenum cpuFrameOrder(const FrameBuffer& frame) {
+    return frame.info().format == PixelFormat::RGBA32 ? GL_RGBA : GL_BGRA;
+}
+
 void OpenGLRenderer::uploadCpuFrame(int layerId, LayerTextureCache& cache, const FrameBuffer& frame,
                                     const cpuupload::Identity& id) {
     using Clock = std::chrono::steady_clock;
     const int width = cache.width;
     const int height = cache.height;
-    const size_t dataSize = static_cast<size_t>(width) * height * 4;  // BGRA
+    const size_t dataSize = static_cast<size_t>(width) * height * 4;
+    const GLenum order = cpuFrameOrder(frame);
     const Clock::time_point t0 = cpuUploadStatsEnabled_ ? Clock::now() : Clock::time_point();
 
     // Stage THIS draw's frame: orphan the store (the GL keeps the old one alive for any pending read, so
@@ -269,9 +276,9 @@ void OpenGLRenderer::uploadCpuFrame(int layerId, LayerTextureCache& cache, const
     if (d.directFromCpu) {
         // The data pointer is client memory only with no unpack buffer bound.
         glBindBuffer(GL_PIXEL_UNPACK_BUFFER, 0);
-        glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, width, height, GL_BGRA, GL_UNSIGNED_BYTE, frame.data());
+        glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, width, height, order, GL_UNSIGNED_BYTE, frame.data());
     } else {
-        glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, width, height, GL_BGRA, GL_UNSIGNED_BYTE, nullptr);  // offset 0
+        glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, width, height, order, GL_UNSIGNED_BYTE, nullptr);  // offset 0
         glBindBuffer(GL_PIXEL_UNPACK_BUFFER, 0);
     }
 
@@ -379,13 +386,18 @@ bool OpenGLRenderer::bindGPUTexture(const GPUTextureFrameBuffer& gpuFrame) {
     
     // CRITICAL: Disable GL_TEXTURE_RECTANGLE_ARB before enabling GL_TEXTURE_2D
     // Having both enabled simultaneously causes rendering issues
-    glDisable(GL_TEXTURE_RECTANGLE_ARB);
+    // (fixed-function state, as the calls below: GL errors in a core profile)
+    if (!isCoreProfile_) {
+        glDisable(GL_TEXTURE_RECTANGLE_ARB);
+    }
     
     // CRITICAL: Ensure we're using texture unit 0 for shader-based rendering
     // Without this, the texture may be bound to the wrong unit
     glActiveTexture(GL_TEXTURE0);
     
-    glEnable(target);
+    if (!isCoreProfile_) {
+        glEnable(target);
+    }
     glBindTexture(target, textureId);
     
     // Set texture parameters
@@ -397,7 +409,9 @@ bool OpenGLRenderer::bindGPUTexture(const GPUTextureFrameBuffer& gpuFrame) {
     // Set texture environment mode
     // GL_REPLACE: Use texture color directly (ignores vertex color, preserves texture alpha)
     // This is appropriate for video textures where we want the exact texture colors
-    glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
+    if (!isCoreProfile_) {
+        glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
+    }
     
     // Update texture dimensions for rendering
     const FrameInfo& info = gpuFrame.info();
@@ -539,16 +553,17 @@ void OpenGLRenderer::applyLayerTransformFromProps(const LayerProperties& props, 
         src[3].x = -quad_x;
         src[3].y = quad_y;
         
-        // Calculate destination corners (with deformation offsets)
+        // Destination corners. The offsets are relative to the unit quad, as in the shader paths, and this
+        // quad is already fitted: scale them with it
         Point dst[4];
-        dst[0].x = src[0].x + props.cornerDeform.corners[0];
-        dst[0].y = src[0].y + props.cornerDeform.corners[1];
-        dst[1].x = src[1].x + props.cornerDeform.corners[2];
-        dst[1].y = src[1].y + props.cornerDeform.corners[3];
-        dst[2].x = src[2].x + props.cornerDeform.corners[4];
-        dst[2].y = src[2].y + props.cornerDeform.corners[5];
-        dst[3].x = src[3].x + props.cornerDeform.corners[6];
-        dst[3].y = src[3].y + props.cornerDeform.corners[7];
+        dst[0].x = src[0].x + props.cornerDeform.corners[0] * quad_x;
+        dst[0].y = src[0].y + props.cornerDeform.corners[1] * quad_y;
+        dst[1].x = src[1].x + props.cornerDeform.corners[2] * quad_x;
+        dst[1].y = src[1].y + props.cornerDeform.corners[3] * quad_y;
+        dst[2].x = src[2].x + props.cornerDeform.corners[4] * quad_x;
+        dst[2].y = src[2].y + props.cornerDeform.corners[5] * quad_y;
+        dst[3].x = src[3].x + props.cornerDeform.corners[6] * quad_x;
+        dst[3].y = src[3].y + props.cornerDeform.corners[7] * quad_y;
         
         // Calculate homography matrix
         GLfloat homography[16];
@@ -565,21 +580,29 @@ void OpenGLRenderer::applyBlendMode(const VideoLayer* layer) {
 }
 
 void OpenGLRenderer::applyBlendModeFromProps(const LayerProperties& props) {
+    // The alpha factors (ZERO, ONE) leave the target's alpha as cleared: it stays opaque, so the master
+    // pass and the captures do not blend a translucent layer in twice.
     switch (props.blendMode) {
         case LayerProperties::NORMAL:
-            glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+            glBlendFuncSeparate(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, GL_ZERO, GL_ONE);
             break;
         case LayerProperties::MULTIPLY:
-            glBlendFunc(GL_DST_COLOR, GL_ZERO);
+            // The shaders premultiply in this mode (needsPremultiply), so opacity 0 leaves what is below
+            glBlendFuncSeparate(GL_DST_COLOR, useShaders_ ? GL_ONE_MINUS_SRC_ALPHA : GL_ZERO, GL_ZERO, GL_ONE);
             break;
         case LayerProperties::SCREEN:
-            glBlendFunc(GL_ONE, GL_ONE_MINUS_SRC_COLOR);
+            glBlendFuncSeparate(GL_ONE, GL_ONE_MINUS_SRC_COLOR, GL_ZERO, GL_ONE);
             break;
         case LayerProperties::OVERLAY:
             // Simplified overlay blend
-            glBlendFunc(GL_SRC_ALPHA, GL_ONE);
+            glBlendFuncSeparate(GL_SRC_ALPHA, GL_ONE, GL_ZERO, GL_ONE);
             break;
     }
+}
+
+// Multiply and screen take their colour already scaled by alpha: the blend factors cannot do it.
+static bool needsPremultiply(const LayerProperties& props) {
+    return props.blendMode == LayerProperties::MULTIPLY || props.blendMode == LayerProperties::SCREEN;
 }
 
 bool OpenGLRenderer::renderLayer(const VideoLayer* layer) {
@@ -678,8 +701,9 @@ bool OpenGLRenderer::renderLayer(const VideoLayer* layer) {
                 glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
                 glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
                 glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+                // Allocated in the order it is uploaded in: a driver may otherwise convert every frame
                 glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, layerTextureWidth, layerTextureHeight, 
-                             0, GL_BGRA, GL_UNSIGNED_BYTE, nullptr);
+                             0, cpuFrameOrder(*cpuBuffer), GL_UNSIGNED_BYTE, nullptr);
                 
                 LayerTextureCache cache;
                 cache.textureId = shaderTextureId;
@@ -724,17 +748,19 @@ bool OpenGLRenderer::renderLayer(const VideoLayer* layer) {
             shader->use();
             shader->setUniform("uTexture", 0);
             shader->setUniform("uOpacity", props.opacity);
+            shader->setUniform("uPremultiply", needsPremultiply(props));
             
             // Set color correction uniforms (uses uniform branch for zero-cost when disabled)
             setColorCorrectionUniforms(shader, props.colorAdjust);
             
             // Handle corner deformation
             if (props.cornerDeform.enabled) {
+                // In unit-quad space: the vertex shader applies this before uMVP scales to the fitted size
                 Point src[4], dst[4];
-                src[0].x = -quad_x; src[0].y = -quad_y;
-                src[1].x = quad_x;  src[1].y = -quad_y;
-                src[2].x = quad_x;  src[2].y = quad_y;
-                src[3].x = -quad_x; src[3].y = quad_y;
+                src[0].x = -1.0f; src[0].y = -1.0f;
+                src[1].x = 1.0f;  src[1].y = -1.0f;
+                src[2].x = 1.0f;  src[2].y = 1.0f;
+                src[3].x = -1.0f; src[3].y = 1.0f;
                 
                 for (int i = 0; i < 4; ++i) {
                     dst[i].x = src[i].x + props.cornerDeform.corners[i * 2];
@@ -818,7 +844,7 @@ bool OpenGLRenderer::renderLayer(const VideoLayer* layer) {
         glBindTexture(GL_TEXTURE_RECTANGLE_ARB, layerTextureId);
         glTexSubImage2D(GL_TEXTURE_RECTANGLE_ARB, 0, 0, 0,
                         layerTextureWidth, layerTextureHeight,
-                        GL_BGRA, GL_UNSIGNED_BYTE, cpuBuffer->data());
+                        cpuFrameOrder(*cpuBuffer), GL_UNSIGNED_BYTE, cpuBuffer->data());
         
         // Fixed-function fallback (only if shaders unavailable - legacy systems)
         // Save matrix state before applying transforms
@@ -1034,7 +1060,7 @@ bool OpenGLRenderer::renderLayerFromGPU(const GPUTextureFrameBuffer& gpuFrame, c
             shader->use();
             shader->setUniform("uTexY", 0);   // Texture unit 0
             shader->setUniform("uTexUV", 1);  // Texture unit 1
-            
+            shader->setUniform("uFullRange", gpuFrame.info().fullRange ? 1 : 0);
             
         } else if (planeType == TexturePlaneType::YUV_420P && yuv420pShader_) {
             // YUV420P format (software decoded, some hardware decoders)
@@ -1059,6 +1085,7 @@ bool OpenGLRenderer::renderLayerFromGPU(const GPUTextureFrameBuffer& gpuFrame, c
             shader->setUniform("uTexY", 0);   // Texture unit 0
             shader->setUniform("uTexU", 1);   // Texture unit 1
             shader->setUniform("uTexV", 2);   // Texture unit 2
+            shader->setUniform("uFullRange", gpuFrame.info().fullRange ? 1 : 0);
             
         } else if (planeType == TexturePlaneType::HAP_Q_ALPHA && hapQAlphaShader_) {
             // HAP Q Alpha (dual texture: YCoCg color + alpha)
@@ -1106,22 +1133,23 @@ bool OpenGLRenderer::renderLayerFromGPU(const GPUTextureFrameBuffer& gpuFrame, c
         }
         
         shader->setUniform("uOpacity", properties.opacity);
+        shader->setUniform("uPremultiply", needsPremultiply(properties));
         
         // Set color correction uniforms for per-layer color adjustment
         setColorCorrectionUniforms(shader, properties.colorAdjust);
         
         // Handle corner deformation (homography warping) - works with all shader types
         if (properties.cornerDeform.enabled) {
-            // Calculate source corners (base quad before warping)
+            // Source corners in unit-quad space: the vertex shader applies this before uMVP scales to the fit
             Point src[4];
-            src[0].x = -quad_x;
-            src[0].y = -quad_y;
-            src[1].x = quad_x;
-            src[1].y = -quad_y;
-            src[2].x = quad_x;
-            src[2].y = quad_y;
-            src[3].x = -quad_x;
-            src[3].y = quad_y;
+            src[0].x = -1.0f;
+            src[0].y = -1.0f;
+            src[1].x = 1.0f;
+            src[1].y = -1.0f;
+            src[2].x = 1.0f;
+            src[2].y = 1.0f;
+            src[3].x = -1.0f;
+            src[3].y = 1.0f;
             
             // Calculate destination corners (with deformation offsets)
             Point dst[4];
@@ -1241,16 +1269,17 @@ bool OpenGLRenderer::renderLayerFromGPU(const GPUTextureFrameBuffer& gpuFrame, c
         src[3].x = -quad_x;
         src[3].y = quad_y;
         
-        // Calculate destination corners (with deformation offsets)
+        // Destination corners. The offsets are relative to the unit quad, as in the shader paths, and this
+        // quad is already fitted: scale them with it
         Point dst[4];
-        dst[0].x = src[0].x + properties.cornerDeform.corners[0];
-        dst[0].y = src[0].y + properties.cornerDeform.corners[1];
-        dst[1].x = src[1].x + properties.cornerDeform.corners[2];
-        dst[1].y = src[1].y + properties.cornerDeform.corners[3];
-        dst[2].x = src[2].x + properties.cornerDeform.corners[4];
-        dst[2].y = src[2].y + properties.cornerDeform.corners[5];
-        dst[3].x = src[3].x + properties.cornerDeform.corners[6];
-        dst[3].y = src[3].y + properties.cornerDeform.corners[7];
+        dst[0].x = src[0].x + properties.cornerDeform.corners[0] * quad_x;
+        dst[0].y = src[0].y + properties.cornerDeform.corners[1] * quad_y;
+        dst[1].x = src[1].x + properties.cornerDeform.corners[2] * quad_x;
+        dst[1].y = src[1].y + properties.cornerDeform.corners[3] * quad_y;
+        dst[2].x = src[2].x + properties.cornerDeform.corners[4] * quad_x;
+        dst[2].y = src[2].y + properties.cornerDeform.corners[5] * quad_y;
+        dst[3].x = src[3].x + properties.cornerDeform.corners[6] * quad_x;
+        dst[3].y = src[3].y + properties.cornerDeform.corners[7] * quad_y;
         
         // Calculate homography matrix
         GLfloat homography[16];
@@ -1565,22 +1594,19 @@ void OpenGLRenderer::computeMVPMatrix(float* mvp, float x, float y, float width,
     mvp[0] = scaleX;   // Scale X
     mvp[5] = scaleY;   // Scale Y
     
-    // Rotation (around Z axis)
+    // Rotation (around Z axis). It turns the scaled picture in pixel space: normalised device coordinates
+    // are not square on a non-square target, so the cross terms carry the target's aspect.
     if (props.rotation != 0.0f) {
         float rad = props.rotation * M_PI / 180.0f;
         float cosR = std::cos(rad);
         float sinR = std::sin(rad);
+        const float aspect = (viewportWidth_ > 0 && viewportHeight_ > 0)
+            ? static_cast<float>(viewportWidth_) / viewportHeight_ : 1.0f;
         
-        // Combine scale and rotation
-        float m00 = scaleX * cosR;
-        float m01 = scaleX * (-sinR);
-        float m10 = scaleY * sinR;
-        float m11 = scaleY * cosR;
-        
-        mvp[0] = m00;
-        mvp[1] = m10;
-        mvp[4] = m01;
-        mvp[5] = m11;
+        mvp[0] = scaleX * cosR;
+        mvp[1] = scaleX * sinR * aspect;
+        mvp[4] = -scaleY * sinR / aspect;
+        mvp[5] = scaleY * cosR;
     }
     
     // Translation
@@ -1736,7 +1762,9 @@ void OpenGLRenderer::renderMasterQuadWithTransforms() {
         glEnable(GL_BLEND);
         glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
         
-        // Save matrix state for transforms
+        // Transforms are built on the fixed-function matrix stack, which only a compatibility context has
+        // (a core profile ignores them: see masterPassActive)
+        if (!isCoreProfile_) {
         glPushMatrix();
         
         // Apply position offset
@@ -1772,17 +1800,25 @@ void OpenGLRenderer::renderMasterQuadWithTransforms() {
             findHomography(src, dst, homography);
             glMultMatrixf(homography);
         }
+        }
+        
+        GLfloat mvp[16] = {1, 0, 0, 0,  0, 1, 0, 0,  0, 0, 1, 0,  0, 0, 0, 1};
+        if (!isCoreProfile_) {
+            glGetFloatv(GL_MODELVIEW_MATRIX, mvp);
+        }
+        masterShader_->setUniformMatrix4fv("uMVP", mvp);
         
         // Draw fullscreen quad using VAO
         glBindVertexArray(quadVAO_);
         glDrawArrays(GL_TRIANGLE_FAN, 0, 4);
         glBindVertexArray(0);
         
-        glPopMatrix();
+        if (!isCoreProfile_) {
+            glPopMatrix();
+        }
         masterShader_->unbind();
         
         glBindTexture(GL_TEXTURE_2D, 0);
-        glDisable(GL_BLEND);
     } else {
         // Fixed-function fallback (no color correction)
         // Note: This path won't work in Core Profile (DRM mode)
@@ -1791,7 +1827,7 @@ void OpenGLRenderer::renderMasterQuadWithTransforms() {
         }
         glBindTexture(GL_TEXTURE_2D, masterFBOTexture_);
         
-        glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
+        glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);  // glColor carries the opacity
         
         glPushMatrix();
         
@@ -1848,7 +1884,6 @@ void OpenGLRenderer::renderMasterQuadWithTransforms() {
         
         glBindTexture(GL_TEXTURE_2D, 0);
         glDisable(GL_TEXTURE_2D);
-        glDisable(GL_BLEND);
         glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
     }
 }

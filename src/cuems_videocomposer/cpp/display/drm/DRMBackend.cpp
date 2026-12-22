@@ -36,6 +36,9 @@
 #include "../../layer/VideoLayer.h"
 #include "../../osd/OSDManager.h"
 #include "../../utils/Logger.h"
+#ifdef HAVE_CONTRACT
+#include <unistd.h>
+#endif
 #include <cerrno>
 #include <cstring>
 #include <cmath>
@@ -322,6 +325,9 @@ bool DRMBackend::openWindow() {
     initialized_ = true;
     LOG_INFO << "DRMBackend: Initialized with " << surfaces_.size() << " output(s)"
              << (useVirtualCanvas_ ? " (Virtual Canvas mode)" : " (Legacy mode)");
+#ifdef HAVE_CONTRACT
+    startContract();
+#endif
     
     return true;
 }
@@ -332,6 +338,12 @@ void DRMBackend::closeWindow() {
     }
     
     LOG_INFO << "DRMBackend: Closing";
+#ifdef HAVE_CONTRACT
+    if (contractServer_) {
+        contractServer_->stop();
+        contractServer_.reset();
+    }
+#endif
     if (cadenceStats_) {
         cadenceStats_->logFinal();
     }
@@ -386,6 +398,15 @@ void DRMBackend::render(LayerManager* layerManager, OSDManager* osdManager) {
     if (!initialized_ || surfaces_.empty()) {
         return;
     }
+#ifdef HAVE_CONTRACT
+    if (!contractDirty_ && contractServer_ && contractColorDrawFailures_ != countColorDrawFailures()) {
+        contractDirty_ = true;   // a first color draw failed since the last snapshot: applied -> false
+    }
+    if (contractDirty_) {
+        contractDirty_ = false;
+        publishContractSnapshot(true);
+    }
+#endif
 
     if (useVirtualCanvas_ && multiRenderer_) {
         renderVirtualCanvas(layerManager, osdManager);
@@ -976,6 +997,9 @@ void DRMBackend::warnIfMixedRefreshRates(const char* context) {
         return;
     }
     lastMixedRefreshSignature_ = signature.str();
+#ifdef HAVE_CONTRACT
+    publishContractWarning("mixed_refresh", std::string(context) + ": " + signature.str());
+#endif
 
     if (!coupledPacing_ && surfaces_.size() > 1) {
         // Per-surface pacing handles this: each class flips on its own vblank.
@@ -1343,6 +1367,7 @@ bool DRMBackend::hasFatalError() const {
 bool DRMBackend::configureOutputRegion(const std::string& outputName, 
                                         int canvasX, int canvasY,
                                         int canvasWidth, int canvasHeight) {
+    contractDirty_ = true;  // the contract re-reads state on the next frame
     // Find the output region by name
     OutputRegion* region = nullptr;
     for (auto& r : outputRegions_) {
@@ -1407,6 +1432,7 @@ bool DRMBackend::configureOutputRegion(const std::string& outputName,
 bool DRMBackend::configureOutputBlend(const std::string& outputName,
                                        float left, float right,
                                        float top, float bottom, float gamma) {
+    contractDirty_ = true;  // the contract re-reads state on the next frame
     // Find the output region by name
     OutputRegion* region = nullptr;
     for (auto& r : outputRegions_) {
@@ -1466,6 +1492,7 @@ DRMSurface* DRMBackend::getPrimarySurface() {
 }
 
 bool DRMBackend::setOutputMode(const std::string& outputName, int width, int height, double refresh) {
+    contractDirty_ = true;  // the contract re-reads state on the next frame
     LOG_INFO << "DRMBackend::setOutputMode called: " << outputName 
              << " width=" << width << " height=" << height << " refresh=" << refresh;
     
@@ -1570,11 +1597,7 @@ void DRMBackend::setCaptureEnabled(bool enabled, int width, int height) {
         return;
     }
     
-    if (width > 0 && height > 0) {
-        multiRenderer_->setCaptureResolution(width, height);
-    }
-    
-    multiRenderer_->setCaptureEnabled(enabled);
+    multiRenderer_->setCaptureEnabled(enabled, width, height);
     
     LOG_INFO << "DRMBackend: Capture " << (enabled ? "enabled" : "disabled");
     if (enabled && width > 0 && height > 0) {
@@ -1598,6 +1621,7 @@ void DRMBackend::setOutputSinkManager(OutputSinkManager* sinkManager) {
 }
 
 bool DRMBackend::setResolutionMode(const std::string& mode) {
+    contractDirty_ = true;  // the contract re-reads state on the next frame
     if (!configManager_) {
         return false;
     }
@@ -1701,6 +1725,7 @@ bool DRMBackend::saveConfiguration(const std::string& path) {
 }
 
 bool DRMBackend::loadConfiguration(const std::string& path) {
+    contractDirty_ = true;  // the contract re-reads state on the next frame
     if (!configManager_) {
         return false;
     }
@@ -2104,9 +2129,10 @@ OutputColorStatus DRMBackend::findColorRegion(const std::string& outputName, Out
 }
 
 void DRMBackend::pushOutputColor(const OutputRegion& region) {
-    // S5 (feat/output-color-contract): mark the contract snapshot dirty here
-    // (contractDirty_ = true): every hot color change passes through this push.
     multiRenderer_->setOutputColor(region.name, region.color, region.lut, region.colorDraw);
+    // Every hot color change (trims, LUT, lut none, reset) passes through this
+    // push: the contract re-reads state on the next frame.
+    contractDirty_ = true;
 }
 
 OutputColorStatus DRMBackend::configureOutputColor(const std::string& outputName,
@@ -2414,8 +2440,9 @@ void DRMBackend::autoConfigureOutputs(const std::string& arrangement, int overla
             // Blend with previous output
             if (!outputRegions_.empty() && overlap > 0) {
                 region.canvasY -= overlap;
-                region.blend.top = static_cast<float>(overlap);
-                outputRegions_.back().blend.bottom = static_cast<float>(overlap);
+                // canvas y counts from the bottom of the picture: this output is above the previous one
+                region.blend.bottom = static_cast<float>(overlap);
+                outputRegions_.back().blend.top = static_cast<float>(overlap);
             }
             
             canvasY += info.height;
@@ -2475,6 +2502,7 @@ void DRMBackend::autoConfigureOutputs(const std::string& arrangement, int overla
 // (OutputRegion::color/lut/colorDraw). Start from a copy of the current region
 // before wiring this up.
 bool DRMBackend::configureOutputRegion(const std::string& outputName, const OutputRegion& region) {
+    contractDirty_ = true;  // the contract re-reads state on the next frame
     // Find the output
     for (auto& r : outputRegions_) {
         if (r.name == outputName) {
@@ -2784,6 +2812,178 @@ int DRMBackend::measureDisplayLatencyMs(int warmupFrames, int sampleFrames,
     LOG_INFO << "DisplayLatency: applied = " << appliedMs << "ms (auto)";
     return appliedMs;
 }
+
+
+#ifdef HAVE_CONTRACT
+namespace {
+ContractModeTiming toContractTiming(const drmModeModeInfo& m) {
+    ContractModeTiming t;
+    t.clockKhz = m.clock;
+    t.hdisplay = m.hdisplay; t.hsyncStart = m.hsync_start; t.hsyncEnd = m.hsync_end; t.htotal = m.htotal;
+    t.vdisplay = m.vdisplay; t.vsyncStart = m.vsync_start; t.vsyncEnd = m.vsync_end; t.vtotal = m.vtotal;
+    t.flags = m.flags;
+    t.type = m.type;
+    return t;
+}
+// PCI address of the GPU behind a DRM fd, "" when the device is not on PCI
+// (or libdrm cannot tell). The hardware manager keys video ports on it.
+std::string pciAddressOfDrmFd(int fd) {
+    drmDevicePtr dev = nullptr;
+    if (fd < 0 || drmGetDevice2(fd, 0, &dev) != 0 || !dev) {
+        return {};
+    }
+    std::string address;
+    if (dev->bustype == DRM_BUS_PCI && dev->businfo.pci) {
+        const auto* p = dev->businfo.pci;
+        address = formatPciAddress(p->domain, p->bus, p->dev, p->func);
+    }
+    drmFreeDevice(&dev);
+    return address;
+}
+bool sameTiming(const ContractModeTiming& a, const ContractModeTiming& b) {
+    return a.clockKhz == b.clockKhz && a.hdisplay == b.hdisplay && a.hsyncStart == b.hsyncStart &&
+           a.hsyncEnd == b.hsyncEnd && a.htotal == b.htotal && a.vdisplay == b.vdisplay &&
+           a.vsyncStart == b.vsyncStart && a.vsyncEnd == b.vsyncEnd && a.vtotal == b.vtotal &&
+           (a.flags == b.flags);
+}
+}  // namespace
+
+void DRMBackend::startContract() {
+    ContractProtocol::Identity id;
+#ifdef CUEMS_DEB_VERSION
+    id.vcVersion = CUEMS_DEB_VERSION;
+#else
+    id.vcVersion = "unknown";
+#endif
+    char host[256] = {0};
+    if (gethostname(host, sizeof(host) - 1) == 0) {
+        id.hostname = host;
+    }
+    id.pid = static_cast<int64_t>(getpid());
+    // output_color only when the virtual canvas is up and program B linked
+    // (plan 2.7 r9). Both are settled by now (initVirtualCanvas ran inside
+    // openWindow) and do not change until closeWindow stops this server.
+    id.caps = ContractProtocol::caps(useVirtualCanvas_ && multiRenderer_ &&
+                                     multiRenderer_->colorProgramAvailable());
+    contractGpuPci_ = outputManager_ ? pciAddressOfDrmFd(outputManager_->getFd()) : std::string();
+    LOG_INFO << "Contract: GPU PCI address "
+             << (contractGpuPci_.empty() ? std::string("unknown (not a PCI device)") : contractGpuPci_);
+    contractServer_ = std::make_unique<ContractServer>(contractSnapshot_, id);
+    publishContractSnapshot(false);
+    if (!contractServer_->start()) {
+        contractServer_.reset();
+    }
+}
+
+void DRMBackend::publishContractSnapshot(bool announce) {
+    if (!contractServer_ || !outputManager_) {
+        return;
+    }
+    ContractSnapshot snap;
+    std::map<std::string, std::string> currentIdByConnector;
+    for (const auto& r : outputManager_->getConnectorReports()) {
+        ContractOutputHardware hw;
+        hw.connector = r.info.name;
+        hw.connection = r.connection == 1 ? "connected" : (r.connection == 2 ? "disconnected" : "unknown");
+        hw.gpuPci = contractGpuPci_;
+        hw.make = r.info.make;
+        hw.model = r.info.model;
+        hw.serial = r.info.serialNumber;
+        hw.physicalWidthMm = r.info.physicalWidthMM;
+        hw.physicalHeightMm = r.info.physicalHeightMM;
+        for (const auto& m : r.modes) {
+            hw.modes.push_back(ContractMode::fromTiming(toContractTiming(m)));
+        }
+        assignModeIds(hw.modes);
+        const bool driven = surfaces_.count(r.info.name) && surfaces_.at(r.info.name) && r.hasCurrentMode;
+        if (driven) {
+            hw.current = ContractMode::fromTiming(toContractTiming(r.currentMode));
+            hw.current.modeId = baseModeId(hw.current);
+            for (const auto& m : hw.modes) {
+                if (sameTiming(m.timing, hw.current.timing)) {
+                    hw.current.modeId = m.modeId;
+                    break;
+                }
+            }
+            hw.hasCurrent = true;
+            currentIdByConnector[hw.connector] = contractModeId(hw.current);
+        }
+        snap.hardware.push_back(std::move(hw));
+    }
+
+    snap.state.pacing = coupledPacing_ ? "coupled" : "per_surface";
+    int cw = 0, ch = 0;
+    if (getCanvasSize(cw, ch)) {
+        snap.state.canvasWidth = cw;
+        snap.state.canvasHeight = ch;
+    }
+    snap.state.configSource = access(kStartupDisplayConf, R_OK) == 0 ? kStartupDisplayConf : "drm_defaults";
+    // Per-output color: the same report as output/list's output_color lines, so
+    // `applied` has one definition (program linked, this output's draw not
+    // failed). Empty in legacy mode: identity values, applied=false.
+    std::vector<OutputColorReport> colors;
+    getOutputColors(colors);
+    contractColorDrawFailures_ = countColorDrawFailures();
+    for (const auto& region : outputRegions_) {
+        ContractOutputState o;
+        o.connector = region.name;
+        o.enabled = region.enabled && surfaces_.count(region.name) > 0;
+        o.x = region.canvasX;
+        o.y = region.canvasY;
+        o.width = region.canvasWidth;
+        o.height = region.canvasHeight;
+        o.blendLeft = region.blend.left;
+        o.blendRight = region.blend.right;
+        o.blendTop = region.blend.top;
+        o.blendBottom = region.blend.bottom;
+        o.blendGamma = region.blend.gamma;
+        auto it = currentIdByConnector.find(region.name);
+        if (it != currentIdByConnector.end()) {
+            o.modeId = it->second;
+        }
+        for (const auto& report : colors) {
+            if (report.name != region.name) {
+                continue;
+            }
+            o.color.brightness = report.color.brightness;
+            o.color.contrast = report.color.contrast;
+            o.color.saturation = report.color.saturation;
+            o.color.hue = report.color.hue;
+            o.color.gamma = report.color.gamma;
+            o.color.lut = report.color.lutPath;
+            o.color.lutStatus = lutStatusName(report.color.lutStatus);
+            o.color.applied = report.applied;
+            break;
+        }
+        snap.state.outputs.push_back(std::move(o));
+    }
+    contractSnapshot_.set(std::move(snap));
+    if (announce) {
+        contractServer_->publish(ContractProtocol::eventStateChanged(contractServer_->nextSeq(),
+                                                                     contractServer_->pid()));
+    }
+}
+
+std::size_t DRMBackend::countColorDrawFailures() const {
+    // The flag is set on the renderer's copy during a draw and shared with the
+    // owner (ColorDrawState); it only goes false -> true until a color change
+    // replaces it, and that change marks the contract dirty anyway.
+    std::size_t failures = 0;
+    for (const auto& region : outputRegions_) {
+        if (region.colorDraw && region.colorDraw->failed) {
+            ++failures;
+        }
+    }
+    return failures;
+}
+
+void DRMBackend::publishContractWarning(const std::string& kind, const std::string& detail) {
+    if (contractServer_) {
+        contractServer_->publish(ContractProtocol::eventModeWarning(contractServer_->nextSeq(),
+                                                                    contractServer_->pid(), kind, detail));
+    }
+}
+#endif  // HAVE_CONTRACT
 
 } // namespace videocomposer
 

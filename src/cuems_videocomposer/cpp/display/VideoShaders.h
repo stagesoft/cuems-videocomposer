@@ -89,6 +89,7 @@ in vec2 vTexCoord;
 
 uniform sampler2D uTexture;
 uniform float uOpacity;
+uniform bool uPremultiply;  // multiply and screen take colour scaled by alpha
 
 )" + COLOR_MATRIX_UNIFORMS + R"(uniform bool uColorCorrectionEnabled;
 
@@ -104,7 +105,8 @@ void main() {
         rgb = applyColorMatrix(rgb, uColorMatrix, uColorOffset, uInvGamma);
     }
     
-    FragColor = vec4(rgb, color.a * uOpacity);
+    float alpha = color.a * uOpacity;
+    FragColor = vec4(uPremultiply ? rgb * alpha : rgb, alpha);
 }
 )";
 
@@ -116,6 +118,7 @@ in vec2 vTexCoord;
 
 uniform sampler2D uTexture;
 uniform float uOpacity;
+uniform bool uPremultiply;  // multiply and screen take colour scaled by alpha
 uniform float uAnisotropy;  // 1.0 = normal, 2.0-16.0 = enhanced filtering
 
 )" + COLOR_MATRIX_UNIFORMS + R"(uniform bool uColorCorrectionEnabled;
@@ -135,7 +138,8 @@ void main() {
         rgb = applyColorMatrix(rgb, uColorMatrix, uColorOffset, uInvGamma);
     }
     
-    FragColor = vec4(rgb, color.a * uOpacity);
+    float alpha = color.a * uOpacity;
+    FragColor = vec4(uPremultiply ? rgb * alpha : rgb, alpha);
 }
 )";
 
@@ -149,7 +153,9 @@ in vec2 vTexCoord;
 
 uniform sampler2D uTexY;   // Luma plane (R8)
 uniform sampler2D uTexUV;  // Chroma plane (RG8)
+uniform bool uFullRange;   // planes use 0-255 instead of video range
 uniform float uOpacity;
+uniform bool uPremultiply;  // multiply and screen take colour scaled by alpha
 
 )" + COLOR_MATRIX_UNIFORMS + R"(uniform bool uColorCorrectionEnabled;
 
@@ -169,8 +175,11 @@ void main() {
     float y = texture(uTexY, vTexCoord).r;
     vec2 uv = texture(uTexUV, vTexCoord).rg;
     
-    // YUV values are in range [0, 1], adjust to standard range
-    vec3 yuv = vec3(y - 0.0625, uv.r - 0.5, uv.g - 0.5);
+    // Video range planes (Y 16-235, chroma 16-240) are expanded, so that white is 255; full range ones are not
+    vec3 yuv = vec3(y, uv.r, uv.g) - vec3(uFullRange ? 0.0 : 16.0, 128.0, 128.0) / 255.0;
+    if (!uFullRange) {
+        yuv *= vec3(255.0 / 219.0, 255.0 / 224.0, 255.0 / 224.0);
+    }
     
     // Convert to RGB
     vec3 rgb = yuv2rgb * yuv;
@@ -183,7 +192,7 @@ void main() {
         rgb = applyColorMatrix(rgb, uColorMatrix, uColorOffset, uInvGamma);
     }
     
-    FragColor = vec4(rgb, uOpacity);
+    FragColor = vec4(uPremultiply ? rgb * uOpacity : rgb, uOpacity);
 }
 )";
 
@@ -197,7 +206,9 @@ in vec2 vTexCoord;
 uniform sampler2D uTexY;  // Luma plane (R8)
 uniform sampler2D uTexU;  // U chroma plane (R8)
 uniform sampler2D uTexV;  // V chroma plane (R8)
+uniform bool uFullRange;  // planes use 0-255 instead of video range
 uniform float uOpacity;
+uniform bool uPremultiply;  // multiply and screen take colour scaled by alpha
 
 )" + COLOR_MATRIX_UNIFORMS + R"(uniform bool uColorCorrectionEnabled;
 
@@ -217,8 +228,11 @@ void main() {
     float u = texture(uTexU, vTexCoord).r;
     float v = texture(uTexV, vTexCoord).r;
     
-    // YUV values are in range [0, 1], adjust to standard range
-    vec3 yuv = vec3(y - 0.0625, u - 0.5, v - 0.5);
+    // Video range planes (Y 16-235, chroma 16-240) are expanded, so that white is 255; full range ones are not
+    vec3 yuv = vec3(y, u, v) - vec3(uFullRange ? 0.0 : 16.0, 128.0, 128.0) / 255.0;
+    if (!uFullRange) {
+        yuv *= vec3(255.0 / 219.0, 255.0 / 224.0, 255.0 / 224.0);
+    }
     
     // Convert to RGB
     vec3 rgb = yuv2rgb * yuv;
@@ -231,7 +245,7 @@ void main() {
         rgb = applyColorMatrix(rgb, uColorMatrix, uColorOffset, uInvGamma);
     }
     
-    FragColor = vec4(rgb, uOpacity);
+    FragColor = vec4(uPremultiply ? rgb * uOpacity : rgb, uOpacity);
 }
 )";
 
@@ -243,10 +257,12 @@ const std::string MASTER_VERTEX_SHADER = R"(
 layout(location = 0) in vec2 aPos;
 layout(location = 1) in vec2 aTexCoord;
 
+uniform mat4 uMVP;  // master transforms (identity in a core profile)
+
 out vec2 vTexCoord;
 
 void main() {
-    gl_Position = vec4(aPos, 0.0, 1.0);
+    gl_Position = uMVP * vec4(aPos, 0.0, 1.0);
     // The shared quad flips v for video frames (stored top-down); the master
     // FBO texture is stored bottom-up, so flip it back or the master comes out
     // upside down (1amfwm7fp88).

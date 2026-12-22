@@ -1,3 +1,7 @@
+<!-- SPDX-FileCopyrightText: 2026 Stagelab Coop SCCL -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- SPDX-FileContributor: Ion Reguera <ion@stagelab.coop> -->
+
 # CUEMS Video Composer
 
 Multi-layer video compositor for live production, playback, and timecode sync.
@@ -28,6 +32,7 @@ Or build from source — see [Building and installation](building.md).
 | Document | Description |
 |----------|-------------|
 | [User guide](user-guide.md) | Starting the app, layers, sync, OSC, display, NDI, HAP |
+| [OSC reference](osc-reference.md) | Every OSC address: arguments, effect and status |
 | [Building and installation](building.md) | CMake build and Debian package build/install |
 | [Architecture](architecture.md) | Input-to-render flow, components, design principles |
 | [API Reference](api.md) | Auto-generated C++ class and method documentation |

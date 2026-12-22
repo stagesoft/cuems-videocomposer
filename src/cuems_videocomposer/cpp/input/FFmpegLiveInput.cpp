@@ -20,6 +20,7 @@
  */
 
 #include "FFmpegLiveInput.h"
+#include "SwsColor.h"
 #include "../utils/Logger.h"
 #include <cuems_mediadecoder/FFmpegUtils.h>
 #include <cstring>
@@ -198,6 +199,7 @@ bool FFmpegLiveInput::captureFrame(FrameBuffer& buffer) {
         SWS_BILINEAR, nullptr, nullptr, nullptr);
 
     if (swsCtx) {
+        setSwsSourceColor(swsCtx, *frame, nullptr);
         uint8_t* dstData[1] = { buffer.data() };
         // RGBA = 4 bytes per pixel
         int dstLinesize[1] = { frame->width * 4 };

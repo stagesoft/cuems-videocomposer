@@ -176,8 +176,9 @@ public:
     /**
      * Start async capture (non-blocking)
      * Call getAsyncCaptureResult() to retrieve data.
+     * width and height give the captured size; 0 means the canvas size.
      */
-    void startAsyncCapture();
+    void startAsyncCapture(int width = 0, int height = 0);
     
     /**
      * Check if async capture is ready
@@ -211,6 +212,11 @@ private:
     bool asyncCaptureInProgress_ = false;
     int asyncCaptureWidth_ = 0;
     int asyncCaptureHeight_ = 0;
+    bool pboFilled_[2] = {false, false};  // a buffer holds a frame only once one has been read into it
+    
+    // Target of the scaled capture (only when the capture size differs from the canvas)
+    GLuint scaleFbo_ = 0;
+    GLuint scaleRbo_ = 0;
     
 #ifdef HAVE_EGL
     EGLDisplay eglDisplay_ = EGL_NO_DISPLAY;

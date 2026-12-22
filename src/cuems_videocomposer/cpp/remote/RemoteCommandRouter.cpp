@@ -387,12 +387,12 @@ bool RemoteCommandRouter::routeCommand(const std::string& path, const std::vecto
         return routeCommand(cmdPath, cmdArgs);
     }
     
-    // Remove leading /videocomposer/ if present
+    // Remove leading /videocomposer/ if present. Only with its separator: "/videocomposerreset" is not "reset"
     std::string cleanPath = path;
     if (cleanPath.find("/videocomposer/") == 0) {
         cleanPath = cleanPath.substr(15); // Remove "/videocomposer/"
-    } else if (cleanPath.find("/videocomposer") == 0) {
-        cleanPath = cleanPath.substr(14); // Remove "/videocomposer"
+    } else if (cleanPath == "/videocomposer") {
+        cleanPath.clear();
     }
     
     // Log only in verbose mode to avoid blocking on high message rates
@@ -621,9 +621,13 @@ bool RemoteCommandRouter::handleLayerReorder(const std::vector<std::string>& arg
     } else if (action == "down") {
         return layerManager_->moveLayerDown(layerId);
     } else {
-        // Try to set specific z-order
-        int zOrder = std::atoi(action.c_str());
-        return layerManager_->setLayerZOrder(layerId, zOrder);
+        // Try to set specific z-order; any other word is refused, not read as 0
+        char* end = nullptr;
+        const long zOrder = std::strtol(action.c_str(), &end, 10);
+        if (end == action.c_str() || (*end != '\0' && *end != '.')) {
+            return false;
+        }
+        return layerManager_->setLayerZOrder(layerId, static_cast<int>(zOrder));
     }
 }
 
@@ -987,28 +991,22 @@ bool RemoteCommandRouter::handleLayerTimeScale2(VideoLayer* layer, const std::ve
 }
 
 bool RemoteCommandRouter::handleLayerLoop(VideoLayer* layer, const std::vector<std::string>& args) {
-    if (!layer) {
-        return false;
+    if (!layer || args.empty()) {
+        return false;  // without the enable argument there is nothing to do (not the same as "loop 0")
     }
     
     auto& props = layer->properties();
+    const bool enabled = (std::atoi(args[0].c_str()) != 0);
     
-    // Handle loop count if provided (second argument)
-    if (args.size() >= 2) {
-        int loopCount = std::atoi(args[1].c_str());
-        props.fullFileLoopCount = loopCount;
-        props.currentFullFileLoopCount = (loopCount > 0) ? loopCount : -1;
+    // The second argument is the number of passes; none, or <= 0, means forever
+    int passes = args.size() >= 2 ? std::atoi(args[1].c_str()) : -1;
+    if (passes <= 0) {
+        passes = -1;
     }
-    // The pass count a loop period wraps against (869ejxng3): the second
-    // argument, forever without one.
-    layer->setLoopPasses(args.size() >= 2 ? std::atoi(args[1].c_str()) : -1);
-    
-    // Handle enable/disable (first argument)
-    bool enabled = false;
-    if (!args.empty()) {
-        int val = std::atoi(args[0].c_str());
-        enabled = (val != 0);
-    }
+    props.fullFileLoopCount = passes;
+    props.currentFullFileLoopCount = passes;
+    // The pass count a loop period wraps against (869ejxng3)
+    layer->setLoopPasses(passes);
     layer->setWraparound(enabled);
     
     // If disabling, also reset loop counts (and the engine's loop period)
@@ -1065,7 +1063,7 @@ bool RemoteCommandRouter::handlePan(const std::vector<std::string>& args) {
             FrameInfo info = layers[0]->getFrameInfo();
             int maxOffset = info.width / 2; // 50% of width in panorama mode
             if (panOffset < 0) panOffset = 0;
-            if (panOffset > info.width - maxOffset) panOffset = info.width - maxOffset;
+            if (info.width > 0 && panOffset > info.width - maxOffset) panOffset = info.width - maxOffset;
             
             props.panOffset = panOffset;
             return true;
@@ -1091,7 +1089,7 @@ bool RemoteCommandRouter::handleLayerPan(VideoLayer* layer, const std::vector<st
     FrameInfo info = layer->getFrameInfo();
     int maxOffset = info.width / 2; // 50% of width in panorama mode
     if (panOffset < 0) panOffset = 0;
-    if (panOffset > info.width - maxOffset) panOffset = info.width - maxOffset;
+    if (info.width > 0 && panOffset > info.width - maxOffset) panOffset = info.width - maxOffset;
     
     props.panOffset = panOffset;
     return true;
@@ -1268,7 +1266,11 @@ bool RemoteCommandRouter::handleLayerOffset(VideoLayer* layer, const std::vector
         // Detect drop-frame from separator
         bool haveDropframes = (offsetStr.find(';') != std::string::npos);
         
-        offset = SMPTEUtils::smpteStringToFrame(offsetStr, framerate, haveDropframes, false, true);
+        // The sign applies to the whole timecode: read per field it is lost on "-00"
+        const bool negative = offsetStr[0] == '-';
+        offset = SMPTEUtils::smpteStringToFrame(negative ? offsetStr.substr(1) : offsetStr,
+                                                framerate, haveDropframes, false, true);
+        if (negative) offset = -offset;
     } else {
         // Integer frame offset: the engine path (25 fps MTC frames in the
         // engine's MTC day). Day-aligned by the layer before it is used.

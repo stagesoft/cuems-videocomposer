@@ -45,6 +45,9 @@
 #include "DRMSurface.h"
 #include "../CadenceStats.h"
 #include "../CanvasSize.h"
+#ifdef HAVE_CONTRACT
+#include "../../remote/ContractServer.h"
+#endif
 #include <vector>
 #include <map>
 #include <array>
@@ -376,6 +379,24 @@ private:
     std::map<std::string, int64_t> cadenceStampedMsc_;
     std::vector<CadenceStats::Sample> collectCadenceSamples(LayerManager* layerManager) const;
     void stampCadenceFlips();
+    // Hardware-configuration contract, phase 2a: report only (docs/contract-v1.md).
+    // The snapshot is rebuilt on the render thread when contractDirty_ is set by
+    // a configuration change, copied into the holder, served by the server's
+    // own threads.
+    bool contractDirty_ = false;
+#ifdef HAVE_CONTRACT
+    ContractSnapshotHolder contractSnapshot_;
+    std::unique_ptr<ContractServer> contractServer_;
+    std::string contractGpuPci_;   // read once at start: the device does not change under a running VC
+    void startContract();
+    void publishContractSnapshot(bool announce);
+    void publishContractWarning(const std::string& kind, const std::string& detail);
+    // Outputs whose first color draw failed, as of the last snapshot: a failure
+    // happens during a draw, not in a config call, so render() compares this
+    // count to republish `applied=false` (programme phase 3, plan 2.7 r9).
+    std::size_t contractColorDrawFailures_ = 0;
+    std::size_t countColorDrawFailures() const;
+#endif
 
     /**
      * Surfaces that may present this iteration, in physical layout order.
