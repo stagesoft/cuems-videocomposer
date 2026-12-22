@@ -1597,11 +1597,7 @@ void DRMBackend::setCaptureEnabled(bool enabled, int width, int height) {
         return;
     }
     
-    if (width > 0 && height > 0) {
-        multiRenderer_->setCaptureResolution(width, height);
-    }
-    
-    multiRenderer_->setCaptureEnabled(enabled);
+    multiRenderer_->setCaptureEnabled(enabled, width, height);
     
     LOG_INFO << "DRMBackend: Capture " << (enabled ? "enabled" : "disabled");
     if (enabled && width > 0 && height > 0) {
@@ -2444,8 +2440,9 @@ void DRMBackend::autoConfigureOutputs(const std::string& arrangement, int overla
             // Blend with previous output
             if (!outputRegions_.empty() && overlap > 0) {
                 region.canvasY -= overlap;
-                region.blend.top = static_cast<float>(overlap);
-                outputRegions_.back().blend.bottom = static_cast<float>(overlap);
+                // canvas y counts from the bottom of the picture: this output is above the previous one
+                region.blend.bottom = static_cast<float>(overlap);
+                outputRegions_.back().blend.top = static_cast<float>(overlap);
             }
             
             canvasY += info.height;

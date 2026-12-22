@@ -1,0 +1,2395 @@
+Running 387 test(s)...
+
+Test: CadenceAdvice_ExactHolds ... PASSED
+Test: CadenceAdvice_NearIntegerInterval ... PASSED
+Test: CadenceAdvice_NonIntegerPulldown ... PASSED
+Test: CadenceAdvice_DropRegime ... PASSED
+Test: CadenceAdvice_Unknown ... PASSED
+Test: CadenceAdvice_FormatFps ... PASSED
+Test: LayerManager_AddLayer ... PASSED
+Test: LayerManager_RemoveLayer ... PASSED
+Test: LayerManager_ZOrder ... PASSED
+Test: LayerManager_DuplicateLayer ... PASSED
+Test: LayerManager_Reorder ... PASSED
+Test: LayerManager_ResolveLiveCueId ... PASSED
+Test: LayerManager_ResolveAbsentDigitUuidIsNotAnIntegerId ... PASSED
+Test: LayerManager_ResolveIntegerId ... PASSED
+Test: LayerManager_ResolveMalformedOrMissing ... PASSED
+Test: LayerManager_ResolveCueIdWinsOverIntegerId ... PASSED
+Test: LayerManager_ResolveAfterRemovalIsGone ... PASSED
+Test: VideoLayer_PlayPause ... PASSED
+Test: VideoLayer_Seek ... PASSED
+Test: VideoLayer_TimeOffset ... PASSED
+Test: VideoLayer_TimeScale ... PASSED
+Test: VideoLayer_Wraparound ... PASSED
+Test: VideoLayer_Reverse ... PASSED
+Test: VideoLayer_SyncUpdate ... [INFO] MTC: Started rolling - playback starting (frame=50)
+PASSED
+Test: ConfigurationManager_Defaults ... PASSED
+Test: ConfigurationManager_SetGet ... PASSED
+Test: ConfigurationManager_Override ... PASSED
+Test: ConfigurationManager_NonExistent ... PASSED
+Test: DisplayBackend_SelectionIgnoresEnvironment ... PASSED
+Test: DisplayBackend_SelectionRejectsUnknownValues ... PASSED
+Test: DisplayBackend_ParserAcceptsValidForms ... PASSED
+Test: DisplayBackend_ParserRejectsBadValues ... PASSED
+Test: DisplayBackend_ExplicitDesktopFailureTriesNothingElse ... PASSED
+Test: CanvasSize_AC1_EngineFixturesClassified ... PASSED
+Test: CanvasSize_AC1_DeclaredEqualsEngineCanvas ... PASSED
+Test: CanvasSize_AC1b_SpacesAroundEquals ... [INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-eu5koi
+PASSED
+Test: CanvasSize_AC1b_ColonForEquals ... [INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-pAu5Jg
+PASSED
+Test: CanvasSize_AC1b_IndentedLineAfterRegion ... [INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-1BBRcg
+PASSED
+Test: CanvasSize_AC1b_TextAfterTheNumbers ... [INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-XFcu8T
+PASSED
+Test: CanvasSize_AC1b_CommaAfterTheNumbers ... [INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-68JauA
+PASSED
+Test: CanvasSize_AC1b_RepeatedKey ... [INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-Na2i7p
+PASSED
+Test: CanvasSize_AC1b_RepeatedSection ... [INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-ftN629
+PASSED
+Test: CanvasSize_AC1b_CarriageReturn ... [INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-60jDNJ
+PASSED
+Test: CanvasSize_AC1b_RegionUnderAnotherHeader ... [INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-kV67m7
+PASSED
+Test: CanvasSize_AC1b_ThirdReviewFile ... [INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-5tOqEW
+PASSED
+Test: CanvasSize_AC2_NoneMissing ... [INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-U1JwRE
+PASSED
+Test: CanvasSize_AC2_RightMostMissing ... [INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-xzJ1Y2
+PASSED
+Test: CanvasSize_AC2_TwoRightMostMissing ... [INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-SaX8OB
+PASSED
+Test: CanvasSize_AC2_AllButTheFirstMissing ... [INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-bInyIx
+PASSED
+Test: CanvasSize_AC2_LeftOneMissing ... [INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-FulQ70
+PASSED
+Test: CanvasSize_AC2_MiddleOneMissing ... [INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-fDYYTR
+PASSED
+Test: CanvasSize_AC2_Test3OriginalFile ... [INFO] DisplayConfigurationManager: Resolution policy set to native
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-pSTWgX
+PASSED
+Test: CanvasSize_AC2_MissingOutputReportedW1 ... [INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-HGxuxQ
+PASSED
+Test: CanvasSize_AC3_AllDrivenIsTodaysCanvas ... [INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-4RLe1U
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-eNgJQf
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-68UlFS
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-KzNtwW
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-R6w24z
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-KhlPtb
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-u7Io6U
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-6miQeU
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-smb1zj
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-wRHev8
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-JTSJi7
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-psnaTh
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-g0eoIZ
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-N2Dkas
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-fm0u51
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-76B5Mv
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-KQtjEv
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-cCze4k
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-mI4U5l
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-lzIVQJ
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-HFlOaU
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-QIRF6H
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-LzwFfu
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-zHHscb
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-lQ6opl
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-IGyjPE
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-NklGc1
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-vVgJ2G
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-3n2DzM
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-2SYuII
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-Zmc6EH
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-Bp6rsu
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-ipoxGN
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-3RmPqY
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-iRQYdL
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-w6QthE
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-iPXBPw
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-hnAtTB
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-xlPqRT
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-HoABFn
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-V9h0lA
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-LjD7jQ
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-aRlUxf
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-KXEcau
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-XCHD1N
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-eOLUXS
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-0yh4w6
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-5sTAlD
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-SO2lXY
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-5yJnQK
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-GLrLue
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-a5HZNY
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-6DlRam
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-ZsiHnI
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-MzRaJI
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-yvnwuC
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-XIAFWw
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-nB4Zi2
+PASSED
+Test: CanvasSize_AC3_GeneratedFileSaysNothing ... [INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-KoeXRB
+PASSED
+Test: CanvasSize_AC3_DisabledWithoutRegionSaysNothing ... [INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-ZQGBwW
+PASSED
+Test: CanvasSize_AC3c_LayoutGateKeepsTodaysCanvas ... [INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-gYfzXg
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-BXusOb
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-ieifke
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-SMT2q2
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-f0REbm
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-79zdEG
+PASSED
+Test: CanvasSize_AC3c_LayoutGateReportedW5 ... [INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-JVVhKi
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-T8L9EF
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-sCPqeB
+PASSED
+Test: CanvasSize_AC3d_ZeroWidthKeepsTodaysCanvas ... [INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-kweAP2
+PASSED
+Test: CanvasSize_AC3d_ZeroWidthReportedW3 ... [INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-ezAqpC
+PASSED
+Test: CanvasSize_AC3d_CanvasSizeKeepsTodaysCanvas ... [INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-TuM1qN
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-8d3no4
+PASSED
+Test: CanvasSize_AC3d_CanvasSizeReportedW4 ... [INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-vGnE9A
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-vSpslN
+PASSED
+Test: CanvasSize_AC1b_NotPlainReportedW2 ... [INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-D5M3lg
+PASSED
+Test: CanvasSize_AC11a_BeyondTheLimitNotAttempted ... [INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-h6NOs4
+PASSED
+Test: CanvasSize_AC11b_FailedAttemptFallsBack ... [INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-hsEqtV
+PASSED
+Test: CanvasSize_AC11_NothingAllocatableIsNone ... [INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-FJFWBb
+PASSED
+Test: CanvasSize_AC16_UnlistedConnectedGetsNoSurface ... PASSED
+Test: CanvasSize_AC16_UnlistedLargerOutputDoesNotGrowTheCanvas ... [INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-wxY0bB
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-SIcev7
+PASSED
+Test: CanvasSize_AC16_ExceptionDrivesUnlistedAsToday ... PASSED
+Test: CanvasSize_AC16_ExceptionReportedError ... [INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-K3ZnMy
+PASSED
+Test: CanvasSize_AC16_NotCustomKeepsUnlisted ... PASSED
+Test: CanvasSize_AC16_DisabledStillNoSurface ... PASSED
+Test: CanvasSize_D6_UnusedCrtcSwitchedOff ... PASSED
+Test: CanvasSize_D6_CrtcOfADrivenOutputLeftAlone ... PASSED
+Test: CanvasSize_D6_NoCrtcNothingToDo ... PASSED
+Test: CanvasSize_D6_EachCrtcOnce ... PASSED
+Test: CanvasSize_Review_SpaceAfterEqualsNotPlain ... [INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-QMGTjl
+PASSED
+Test: CanvasSize_Review_W3ForDrivenNonPlainSection ... [INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-LZYy0x
+PASSED
+Test: CanvasSize_Review_UnreadableRegionW3SaysEngineUnknown ... [INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-J0J3PZ
+PASSED
+Test: CanvasSize_Review_SpacedKeyNoW3 ... [INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-Xaall0
+PASSED
+Test: CanvasSize_Review_W3FromTheVcsOwnReading ... [INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-FelhAr
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-RrPciO
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-OUm8ea
+PASSED
+Test: CanvasSize_Review_W3FromARegionUnderAnotherHeader ... [INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-2YekVq
+PASSED
+Test: CanvasSize_Review_TabAfterEqualsNotPlain ... [INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-canvassize-LRZrRt
+PASSED
+Test: CpuUpload_a_NewIdentityUploadsThisDraw ... PASSED
+Test: CpuUpload_b_SameIdentitySkips ... PASSED
+Test: CpuUpload_c_TextureRecreationForcesUpload ... PASSED
+Test: CpuUpload_d_NewSourceForcesUpload ... PASSED
+Test: CpuUpload_d_PreparedPixelsForceUpload ... PASSED
+Test: CpuUpload_e_MapFailedDirectNotRecorded ... PASSED
+Test: CpuUpload_e_UnmapFailedDirectNotRecorded ... PASSED
+Test: CpuUpload_e_NoPboDirectIsRecorded ... PASSED
+Test: CpuUpload_f_WarningOncePerLayerPer10s ... PASSED
+Test: CpuUpload_StatsLineEvery60s ...   CpuUploadStats: layer=4 size=1920x1080 n=100 mean=0.505ms p95=0.950ms max=1.000ms direct=1
+PASSED
+Test: CpuUpload_PlaybackSourceGenerationBumpsOnSetInputSource ... PASSED
+Test: CpuUpload_PlaybackFrameGenerationBumpsOnEachLoad ... [INFO] MTC: Started rolling - playback starting (frame=5)
+PASSED
+Test: CpuUpload_PlaybackSharedSecondaryFollowsDriverCache ... PASSED
+Test: CpuUpload_DisplayPreparedGenerationBumpsOnEachWrite ... PASSED
+Test: CpuUpload_PlaybackFrameGenerationMonotonicAcrossPromotion ... [INFO] MTC: Started rolling - playback starting (frame=10)
+PASSED
+Test: SharedPromotion_SecondaryIsAViewOfTheDriversPixels ... [INFO] MTC: Started rolling - playback starting (frame=5)
+PASSED
+Test: SharedPromotion_PromotedLayerOwnsTheFrameMemory ... [INFO] MTC: Started rolling - playback starting (frame=5)
+[INFO] Promoted layer 2 to decode driver
+[INFO] MTC: Started rolling - playback starting (frame=6)
+PASSED
+Test: SharedPromotion_OtherSecondariesKeepALivePicture ... [INFO] MTC: Started rolling - playback starting (frame=5)
+[INFO] Promoted layer 2 to decode driver
+[INFO] MTC: Started rolling - playback starting (frame=6)
+PASSED
+Test: SharedPromotion_ChainOfPromotions ... [INFO] MTC: Started rolling - playback starting (frame=5)
+[INFO] Promoted layer 2 to decode driver
+[INFO] MTC: Started rolling - playback starting (frame=6)
+[INFO] Promoted layer 3 to decode driver
+[INFO] MTC: Started rolling - playback starting (frame=7)
+PASSED
+Test: SharedPromotion_BackToBackRemovalsWithoutATick ... [INFO] MTC: Started rolling - playback starting (frame=5)
+[INFO] Promoted layer 2 to decode driver
+[INFO] Promoted layer 3 to decode driver
+[INFO] MTC: Started rolling - playback starting (frame=6)
+PASSED
+Test: SharedPromotion_BeforeTheFirstFrame ... [INFO] Promoted layer 2 to decode driver
+[INFO] MTC: Started rolling - playback starting (frame=5)
+PASSED
+Test: SharedPromotion_RemovingASecondaryChangesNothing ... [INFO] MTC: Started rolling - playback starting (frame=5)
+PASSED
+Test: CpuUpload_LayerIncarnationDistinguishesLayers ... PASSED
+Test: Integration_LayerManagerWithMultipleLayers ... PASSED
+Test: Integration_VideoLayerTimeScaling ... PASSED
+Test: Integration_LayerProperties ... PASSED
+Test: Integration_MIDISyncSource_DisplayLatencyAtomicity ... [INFO] MIDISyncSource: display latency compensation = 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+[INFO] MIDISyncSource: display latency compensation updated to 120 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 71 ms
+[INFO] MIDISyncSource: display latency compensation updated to 90 ms
+PASSED
+Test: Integration_MIDISyncSource_GetDisplayLatencyMs ... [INFO] MIDISyncSource: display latency compensation = 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 40 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+[INFO] MIDISyncSource: display latency compensation updated to 200 ms
+PASSED
+Test: Integration_FramerateConverter_DelegatesDisplayLatency ... [INFO] MIDISyncSource: display latency compensation = 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 50 ms
+[INFO] MIDISyncSource: display latency compensation updated to 33 ms
+PASSED
+Test: Integration_FramerateConverter_SameRateFollowsTimeNotRawFrame ... PASSED
+Test: Cadence_a_Exact_30at60_NoShortHolds ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c4 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+PASSED
+Test: Cadence_b_Exact_25at50_NoShortHolds ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c5 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+PASSED
+Test: Cadence_c_Bresenham_25at60_TwoThreeTwoThreeTwo ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c6 cue=- fps 25, vsync 16.6667 ms, r 2.4 -> bresenham (2.400000) H=0.6 filter=16
+PASSED
+Test: Cadence_d_Bresenham_24at60_TwoThree ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c7 cue=- fps 24, vsync 16.6667 ms, r 2.5 -> bresenham (2.500000) H=0.6 filter=16
+PASSED
+Test: Cadence_e_Bresenham_30at50_OneTwo ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c8 cue=- fps 30, vsync 20 ms, r 1.66667 -> bresenham (1.666667) H=0.6 filter=16
+PASSED
+Test: Cadence_f_NearExact_2997at60_OneLongHoldPer500 ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c9 cue=- fps 29.97, vsync 16.6667 ms, r 2.002 -> hold 2 (exact) H=0.6 filter=16
+PASSED
+Test: Cadence_g_StallCPU_30at60_OneEventNoLag ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c10 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+PASSED
+Test: Cadence_g2_StallGPU_30at60_WithinTwoHolds ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c11 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+PASSED
+Test: Cadence_g3_PrePollDelay_30at60_Clean ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c12 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+PASSED
+Test: Cadence_h_DriftFast100ppm_OneShortPerBeat ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c13 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+PASSED
+Test: Cadence_h2_DriftSlow100ppm_OneLongPerBeat ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c14 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+PASSED
+Test: Cadence_i_BackwardSnap11ms_NoReset ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c15 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+PASSED
+Test: Cadence_j_RelocationTwoFrames_Reanchors ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c16 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+PASSED
+Test: Cadence_k_Warmup_30at30_FirstHoldsCorrect ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c17 cue=- fps 30, vsync 33.3333 ms, r 1 -> hold 1 (exact) H=0.6 filter=16
+PASSED
+Test: Cadence_m_FastContent_60at5979_SkipsAtTheSnapBeat ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c18 cue=- fps 60, vsync 16.7252 ms, r 0.9965 -> hold 1 (exact) H=0.6 filter=16
+PASSED
+Test: Cadence_n_StoppedClock_HoldsThenResumesInPhase ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c19 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+PASSED
+Test: Cadence_p_DropRegime_60at50_and_60at30 ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c20 cue=- fps 60, vsync 20 ms, r 0.833333 -> drop regime (0.833333) H=0.6 filter=16
+PASSED
+Test: Cadence_r_TickJumpAndInvalidTicks ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c21 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+PASSED
+Test: Cadence_v_DeferredShorten_30at50_NoSkip ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c22 cue=- fps 30, vsync 20 ms, r 1.66667 -> bresenham (1.666667) H=0.6 filter=16
+PASSED
+Test: Cadence_x_LongHold_1at60_NoPairs ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c23 cue=- fps 1, vsync 16.6667 ms, r 60 -> hold 60 (exact) H=0.6 filter=16
+PASSED
+Test: Cadence_y_CorrInsideA_25at60_ThreeBecomesTwo ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c24 cue=- fps 25, vsync 16.6667 ms, r 2.4 -> bresenham (2.400000) H=0.6 filter=16
+PASSED
+Test: Cadence_z_CorrInsideA_30at50_OneBecomesTwo ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c25 cue=- fps 30, vsync 20 ms, r 1.66667 -> bresenham (1.666667) H=0.6 filter=16
+PASSED
+Test: Cadence_l_NoTick_FallsBackToLegacyPath ... PASSED
+Test: Cadence_q_FrozenTick_WarnsAndFallsBack ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c27 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[WARNING] cadence: the vblank tick is frozen at msc 1156 while the CRTC advances (hung CRTC?): legacy smoother until it moves
+[INFO] cadence: the vblank tick moves again at msc 1167
+[INFO] cadence: path=tick now=ioctl
+PASSED
+Test: Cadence_t_BandStability_NoSpuriousCorrections ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c28 cue=- fps 25, vsync 16.6667 ms, r 2.4 -> bresenham (2.400000) H=0.6 filter=16
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c29 cue=- fps 24, vsync 16.6667 ms, r 2.5 -> bresenham (2.500000) H=0.6 filter=16
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c30 cue=- fps 30, vsync 20 ms, r 1.66667 -> bresenham (1.666667) H=0.6 filter=16
+PASSED
+Test: Cadence_u_FourLayers_OneClockAdvance_IdenticalChoices ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c31 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c32 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c33 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c34 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+PASSED
+Test: EngineOffset_Split_ExactForEveryRate_OldFloorWasLate ... PASSED
+Test: Cadence_Phase_EqualsShiftedClock_30at60 ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c35 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c36 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+PASSED
+Test: Cadence_PhaseChange_ReanchorsUncounted ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c37 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c38 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c39 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+PASSED
+Test: Cadence_Phase_LegacyPath ... PASSED
+Test: Integration_MIDISyncSource_NoJumpSnapBias ... [INFO] MIDISyncSource: display latency compensation = 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+PASSED
+Test: Integration_MIDISyncSource_RateWindowImmuneToPollCadence ... [INFO] MIDISyncSource: display latency compensation = 33 ms
+[INFO] MIDISyncSource: display latency compensation updated to 0 ms
+PASSED
+Test: MTCDecoder ... 
+=== Testing MTCDecoder ===
+Decoded timecode: 0:0:49:9 (type=1)
+Decoded frame: 1234
+Expected frame: 1234
+MTCDecoder test PASSED
+PASSED
+Test: DayAlign_FrameMsConversionAndSign ... PASSED
+Test: DayAlign_KZeroIsByteIdentical ... PASSED
+Test: DayAlign_TwelveHourTies ... PASSED
+Test: DayAlign_LatchPendingLatestWinsAndClear ... PASSED
+Test: DayAlign_UnresolvedWarningOncePerValue ... PASSED
+Test: DayAlign_ImplausiblePosition ... PASSED
+Test: DayAlign_LogLines ... PASSED
+Test: DayAlign_Int64ExtremesNoOverflow ... PASSED
+Test: DayAlign_RealResolverWaitsForAuthoritativeHead ... PASSED
+Test: DayAlign_LayerAfterRestartShowsTheRightFrame ... [INFO] MTC day realign k=1 (engine 87000000 ms, local head 600000 ms, phase=ext); 1 conversions
+[INFO] MTC: Started rolling - playback starting (frame=15100)
+PASSED
+Test: DayAlign_LayerAheadOfEngineShowsTheRightFrame ... [INFO] MTC day realign k=-1 (engine 600000 ms, local head 87000000 ms, phase=ext); 2 conversions
+[INFO] MTC: Started rolling - playback starting (frame=2175100)
+PASSED
+Test: DayAlign_LayerAlignedIsUnchanged ... [INFO] MTC: Started rolling - playback starting (frame=15100)
+PASSED
+Test: DayAlign_LaterWriterReplacesPending ... [INFO] MTC: Started rolling - playback starting (frame=15100)
+PASSED
+Test: DayAlign_NoReceiverDriverAppliesAsReceived ... [WARNING] MTC day-align: off (no mtcreceiver driver): engine offset -15000 applied as received, no 24h day alignment in this process
+[INFO] MTC: Started rolling - playback starting (frame=15100)
+PASSED
+Test: DayAlign_ResolvedOnReceiptWhenAuthoritative ... PASSED
+Test: DayAlign_PendingLayerStillPollsOncePerUpdate ... [INFO] MTC: Started rolling - playback starting (frame=15100)
+PASSED
+Test: DayAlign_LoopLayerAtNonZeroK ... [INFO] MTC: Started rolling - playback starting (frame=17037)
+PASSED
+Test: DayAlign_LayerInt64Extremes ... [INFO] MTC: Started rolling - playback starting (frame=0)
+[WARNING] MTC day-align: implausible position 9223372036854775807 (media 1000 frames) for layer dayalign-test-cue_0 right after an engine offset (engine 0 ms, k=0) -- wrong MTC day, or an engine time far from now
+[WARNING] MTC day-align: implausible position -9223372036854775808 (media 1000 frames) for layer dayalign-test-cue_0 right after an engine offset (engine 0 ms, k=0) -- wrong MTC day, or an engine time far from now
+PASSED
+Test: SMPTEUtils_Overflow24h ... PASSED
+Test: LayerPathId_IntegerIds ... PASSED
+Test: LayerPathId_UuidsAreNotIntegerIds ... PASSED
+Test: LayerPathId_Malformed ... PASSED
+Test: ExitReporter_SilentBeforeRunning ... PASSED
+Test: ExitReporter_CleanShutdownIsInfo ... PASSED
+Test: ExitReporter_DirtyExitIsErrorWithCensus ... PASSED
+Test: ExitReporter_PeaksSurviveClose ... PASSED
+Test: ExitReporter_FatalSignalRecordAndReraise ... PASSED
+Test: ExitReporter_ReportsOnlyOnce ... PASSED
+Test: ExitReporter_CensusLine ... PASSED
+Test: RecoveryPolicy_LimpingYieldsAccumulateToCap ... PASSED
+Test: RecoveryPolicy_GoodRunResetsTheLadder ... PASSED
+Test: RecoveryPolicy_JustBelowThresholdDoesNotDecay ... PASSED
+Test: RecoveryPolicy_DeclarationConsumesNothing ... PASSED
+Test: RecoveryPolicy_DecayRescuesAtTheCap ... PASSED
+Test: RecoveryPolicy_OneWakeIsOneEpisode ... PASSED
+Test: RecoveryPolicy_ZeroYieldFirstWakeAttempts ... PASSED
+Test: HangGuard_HdIsExemptAtTheBoundary ... PASSED
+Test: HangGuard_UhdAndDciAreFourKClass ... PASSED
+Test: HangGuard_MissingMetadataFailsClosed ... PASSED
+Test: HangGuard_AboveEnvelopeIsFlaggedNotRefused ... PASSED
+Test: HangGuard_AdmitsUpToCapThenRefuses ... [ERROR] HangGuard: REFUSED reveal of cue cue5 (layer 5): would be 4K-class session 5 decoding at once, cap is 4 on profile fp530-picasso (measured hang region begins at 5) - the layer stays loaded and held, the project keeps running
+PASSED
+Test: HangGuard_ExemptSessionsAreNeverRefused ... [WARNING] SaturationMonitor: WARN outside-measured-envelope 13 concurrent exempt sessions (measured clean to 12) - admitted, never refused
+[WARNING] SaturationMonitor: WARN outside-measured-envelope 14 concurrent exempt sessions (measured clean to 12) - admitted, never refused
+[WARNING] SaturationMonitor: WARN outside-measured-envelope 15 concurrent exempt sessions (measured clean to 12) - admitted, never refused
+[WARNING] SaturationMonitor: WARN outside-measured-envelope 16 concurrent exempt sessions (measured clean to 12) - admitted, never refused
+[WARNING] SaturationMonitor: WARN outside-measured-envelope 17 concurrent exempt sessions (measured clean to 12) - admitted, never refused
+[WARNING] SaturationMonitor: WARN outside-measured-envelope 18 concurrent exempt sessions (measured clean to 12) - admitted, never refused
+[WARNING] SaturationMonitor: WARN outside-measured-envelope 19 concurrent exempt sessions (measured clean to 12) - admitted, never refused
+[WARNING] SaturationMonitor: WARN outside-measured-envelope 20 concurrent exempt sessions (measured clean to 12) - admitted, never refused
+PASSED
+Test: HangGuard_MonitorOnlyProfileNeverRefuses ... PASSED
+Test: HangGuard_DisarmStopsRefusalButKeepsCounting ... [WARNING] HangGuard: DISARMED (test) - the cap will not be enforced; counts and warnings keep running
+[WARNING] HangGuard: 5 4K-class sessions decoding, over the cap of 4 - guard is off, nothing refused; expect dropped frames (this box hung here only with the GPU's ATS off)
+[WARNING] HangGuard: 6 4K-class sessions decoding, over the cap of 4 - guard is off, nothing refused; expect dropped frames (this box hung here only with the GPU's ATS off)
+[WARNING] HangGuard: 7 4K-class sessions decoding, over the cap of 4 - guard is off, nothing refused; expect dropped frames (this box hung here only with the GPU's ATS off)
+PASSED
+Test: HangGuard_DefaultOffKeepsCapAndRefusesNothing ... [INFO] HangGuard: refusal off by default - profile fp530-picasso has a measured cap=4, enforced only with --hang-guard=on; counts, advisories and saturation warnings keep running
+[WARNING] HangGuard: 5 4K-class sessions decoding, over the cap of 4 - guard is off, nothing refused; expect dropped frames (this box hung here only with the GPU's ATS off)
+[WARNING] HangGuard: 6 4K-class sessions decoding, over the cap of 4 - guard is off, nothing refused; expect dropped frames (this box hung here only with the GPU's ATS off)
+PASSED
+Test: HangGuard_RepeatedRevealDoesNotDoubleCount ... PASSED
+Test: HangGuard_ReleaseIsIdempotentAndSafeWhenUnreserved ... [ERROR] HangGuard: REFUSED reveal of cue cue (layer 5): would be 4K-class session 5 decoding at once, cap is 4 on profile fp530-picasso (measured hang region begins at 5) - the layer stays loaded and held, the project keeps running
+PASSED
+Test: HangGuard_RefusedRevealReservesNothing ... [ERROR] HangGuard: REFUSED reveal of cue cue (layer 5): would be 4K-class session 5 decoding at once, cap is 4 on profile fp530-picasso (measured hang region begins at 5) - the layer stays loaded and held, the project keeps running
+PASSED
+Test: HangGuard_ArmedCountCountsOnceAndReleasesOnce ... PASSED
+Test: HangGuard_ArmedCountIgnoresExemptLoads ... PASSED
+Test: HangGuard_ArmedCountOverCapDoesNotRefuse ... [WARNING] HangGuard: ADVISORY armed4k=5 cap=4 - a 5th simultaneous reveal will be refused
+[ERROR] HangGuard: REFUSED reveal of cue cue (layer 5): would be 4K-class session 5 decoding at once, cap is 4 on profile fp530-picasso (measured hang region begins at 5) - the layer stays loaded and held, the project keeps running
+PASSED
+Test: HangGuard_AdvisoryLatchTracksTheCrossing ... [WARNING] HangGuard: ADVISORY armed4k=5 cap=4 - a 5th simultaneous reveal will be refused
+PASSED
+Test: HangGuard_NoAdvisoryWithoutACap ... PASSED
+Test: HangGuard_MonitorStateCarriesBothCountsSeparately ... [WARNING] HangGuard: ADVISORY armed4k=5 cap=4 - a 5th simultaneous reveal will be refused
+PASSED
+Test: HangGuard_OnlyMeasuredProfilesAreArmed ... PASSED
+Test: HangGuard_LegacyRamKeyedNamesAreAliases ... PASSED
+Test: HangGuard_PicassoArmsIndependentlyOfRam ... PASSED
+Test: HangGuard_DetectAlwaysYieldsAUsableProfile ... PASSED
+Test: HangGuard_DeferredAdvisoryClearIsNotLost ... [WARNING] HangGuard: ADVISORY armed4k=5 cap=4 - a 5th simultaneous reveal will be refused
+[INFO] HangGuard: advisory-clear armed4k=4 cap=4 (1 further crossing(s) suppressed since the last line)
+PASSED
+Test: HangGuard_PollIsANoOpWhenTheLogIsCurrent ... PASSED
+Test: HangGuard_TransferMovesTheSlotWithoutChangingCounts ... PASSED
+Test: HangGuard_TransferFromUnreservedIsANoOp ... PASSED
+Test: ModeSelect_Refresh30On1080PicksNativeProgressiveNotInterlaced ... PASSED
+Test: ModeSelect_ExplicitInterlacedMatchesFieldRate ... PASSED
+Test: ModeSelect_ProgressiveWithinToleranceWinsClosest ... PASSED
+Test: ModeSelect_NoProgressiveSizeFallsBackToInterlacedWithKind ... PASSED
+Test: ModeSelect_NoRefreshPrefersPreferredProgressive ... PASSED
+Test: ModeSelect_OutputInfoFindModePrefersProgressive ... PASSED
+Test: ModeSelect_OfferedRatesAreProgressiveOnly ... PASSED
+Test: ModeSelect_OfferedRatesSortedOnePerRate ... PASSED
+Test: ModeSelect_PinNotHonouredWhenProgressiveRateDiffers ... PASSED
+Test: ModeSelect_PinNotHonouredFollowsTheInterlacedRules ... PASSED
+Test: ModeSelect_OutputInfoFindModeRefusesInterlacedWhenProgressiveExists ... PASSED
+Test: ModeSelect_EqualDistanceKeepsTheFirstMode ... PASSED
+Test: ModeSelect_OnlyInterlacedSizeUsesFieldRateWhenAskedInterlaced ... PASSED
+Test: ModeSelect_ExplicitInterlacedWithoutSuchModeFallsToNativeProgressive ... PASSED
+Test: ModeSelect_DisplayConfRefreshInterlacedSuffix ... [INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-modeselect-6oIe2u
+[INFO] DisplayConfigurationManager: Saved configuration to /tmp/vc-modeselect-6oIe2u.out
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-modeselect-6oIe2u.out
+PASSED
+Test: OutputSnapshot_EncodePpmFlipsRowsAndDropsAlpha ... PASSED
+Test: OutputSnapshot_RoundCoversEveryOutputOnce ... PASSED
+Test: CadenceStats_AllowedHolds ... PASSED
+Test: CadenceStats_Pulldown25at60_Clean ... PASSED
+Test: CadenceStats_2997at30_InherentDoublesAreMinority ... PASSED
+Test: CadenceStats_IrregularPairCountedOutsideA ... PASSED
+Test: CadenceStats_MissedVsyncFromMscGap ... PASSED
+Test: CadenceStats_WrapSkipBackDiscontinuity ... PASSED
+Test: CadenceStats_PerOutputAndLayerRemoval ... [INFO] CadenceStats: final output=A layer=2 fps=25.000 hz=60.000 presents=1 changes=0 holds{} outsideA=0 minority=0 expected=0.0 skipped=0 back=0 wraps=0 disc=0
+[INFO] CadenceStats: final output=A layer=1 fps=30.000 hz=60.000 presents=2 changes=0 holds{} outsideA=0 minority=0 expected=0.0 skipped=0 back=0 wraps=0 disc=0
+[INFO] CadenceStats: final output=B layer=1 fps=30.000 hz=50.000 presents=1 changes=0 holds{} outsideA=0 minority=0 expected=0.0 skipped=0 back=0 wraps=0 disc=0
+PASSED
+Test: PresentationTiming_CaptureDisabled_NoOp ... [INFO] PresentationTiming: Initialized for 60Hz (vsync=16.6667ms)
+PASSED
+Test: PresentationTiming_FifoPairing ... [INFO] PresentationTiming: Initialized for 60Hz (vsync=16.6667ms)
+PASSED
+Test: PresentationTiming_FifoPairing_UsesKernelUst ... [INFO] PresentationTiming: Initialized for 60Hz (vsync=16.6667ms)
+PASSED
+Test: PresentationTiming_DiscardPendingSubmit ... [INFO] PresentationTiming: Initialized for 60Hz (vsync=16.6667ms)
+PASSED
+Test: PresentationTiming_StatisticsMedianAndP95 ... [INFO] PresentationTiming: Initialized for 60Hz (vsync=16.6667ms)
+PASSED
+Test: PresentationTiming_ResetClearsState ... [INFO] PresentationTiming: Initialized for 60Hz (vsync=16.6667ms)
+PASSED
+Test: PresentationTiming_ConcurrentSubmitFlip ... [INFO] PresentationTiming: Initialized for 60Hz (vsync=16.6667ms)
+PASSED
+Test: PresentationTiming_SkippedVsyncsFromMscDelta ... [INFO] PresentationTiming: Initialized for 60Hz (vsync=16.6667ms)
+[WARNING] PresentationTiming: Dropped 2 frame(s) beyond expected (total unexpected: 2)
+PASSED
+Test: PresentationTiming_SustainedUnderrateDetected ... [INFO] PresentationTiming: Initialized for 60Hz (vsync=16.6667ms)
+[WARNING] PresentationTiming: configured 60Hz but presenting at ~30Hz, sustained for 10s
+PASSED
+Test: PresentationTiming_NoUnderrateAtFullRate ... [INFO] PresentationTiming: Initialized for 60Hz (vsync=16.6667ms)
+PASSED
+Test: NdiPreview_LiveLayerPullsWithoutMtc ... [INFO] FakeLive: Capture thread started (buffer: 3 frames)
+[INFO] FakeLive: Capture thread stopped. Stats: 2 captured, 2 delivered, 0 dropped, 1 errors
+PASSED
+Test: NdiPreview_LivePullNeverBlocks ... [INFO] FakeLive: Capture thread started (buffer: 3 frames)
+[INFO] FakeLive: Capture thread stopped. Stats: 0 captured, 0 delivered, 0 dropped, 1 errors
+PASSED
+Test: NdiPreview_ReadLatestFrameZeroWaitIsNonBlocking ... [INFO] FakeLive: Capture thread started (buffer: 3 frames)
+[INFO] FakeLive: Capture thread stopped. Stats: 1 captured, 1 delivered, 0 dropped, 1 errors
+PASSED
+Test: NdiPreview_FileLayerUnchangedWithoutSync ... PASSED
+Test: NdiPreview_AutoUnloadSkipsUnknownLength ... [INFO] FakeLive: Capture thread started (buffer: 3 frames)
+[INFO] FakeLive: Capture thread stopped. Stats: 3 captured, 3 delivered, 0 dropped, 1 errors
+PASSED
+Test: NdiPreview_FitOutputTest3Regions ... PASSED
+Test: NdiPreview_FitOutputNativeMatchesEngine ... PASSED
+Test: NdiPreview_FitOutputNarrowCanvasAndFallback ... PASSED
+Test: NdiPreview_FitOutputRefitsOnFormatChange ... [INFO] fit_output: ndi-preview -> HDMI-A-1 native pos -2880,0 scale 1,1 (fallback)
+[INFO] FakeLive: Capture thread started (buffer: 3 frames)
+[INFO] fit_output: ndi-preview -> HDMI-A-1 native pos -2880,0 scale 0.5,0.5 (invented)
+[INFO] fit_output: ndi-preview -> HDMI-A-1 native pos -2880,0 scale 0.333333,0.333333 (dims 1280x720)
+[INFO] FakeLive: Capture thread stopped. Stats: 0 captured, 0 delivered, 0 dropped, 1 errors
+PASSED
+Test: NdiPreview_JournalContract ... PASSED
+Test: NdiPreview_AddressForm ... PASSED
+Test: NdiPreview_TransportDecision ... PASSED
+Test: NdiPreview_JournalContractRelay ... PASSED
+Test: CubeLut_ParsesHeaderAndData ... PASSED
+Test: CubeLut_RedVariesFastest ... PASSED
+Test: CubeLut_DomainMinMax ... PASSED
+Test: CubeLut_InputRangeMapsToDomain ... PASSED
+Test: CubeLut_RejectsDomainAndInputRangeDisagree ... PASSED
+Test: CubeLut_RejectsDomainMaxNotAboveMin ... PASSED
+Test: CubeLut_RejectsSizeOutOfRange ... PASSED
+Test: CubeLut_RejectsShortOrLongData ... PASSED
+Test: CubeLut_RejectsFourTokenLine ... PASSED
+Test: CubeLut_Rejects1D ... PASSED
+Test: CubeLut_RejectsUnknownKeyword ... PASSED
+Test: CubeLut_RejectsNonFinite ... PASSED
+Test: CubeLut_AcceptsBomTabsScientificCrlf ... PASSED
+Test: CubeLut_ClampsOutOfRangeAndCounts ... PASSED
+Test: CubeLut_RefusesNonRegularFile ... PASSED
+Test: CubeLut_RejectsDotDotRelativePath ... PASSED
+Test: CubeLut_SizeCap16MiB ... PASSED
+Test: CubeLut_ParseTime65 ... [65^3: 6362 KiB, load+parse 2576.65 ms] PASSED
+Test: OutputColor_DefaultsAreIdentity ... PASSED
+Test: OutputColor_ClampsMatchLayerHandlers ... PASSED
+Test: OutputColor_HueFoldNeverLoops ... PASSED
+Test: OutputColor_HueArgRefusesNonFinite ... PASSED
+Test: OutputColor_HueArgRefusesUnparseable ... PASSED
+Test: OutputColor_HueArgFoldsFinite ... PASSED
+Test: OutputColor_HueArgMatchesTheOldLoop ... PASSED
+Test: OutputColor_HueArgKeepsTheLoopsZeroSign ... PASSED
+Test: OutputColor_FromCharsWholeToken ... PASSED
+Test: OutputColor_ReferenceMatchesLayerSemantics ... PASSED
+Test: OutputColor_LutCoordHalfTexel ... PASSED
+Test: OutputBlitShader_ProgramATextUnchanged ... PASSED
+Test: OutputBlitShader_ProgramBEmbedsSharedGlsl ... PASSED
+Test: VideoShaders_ColorFunctionsPinned ... PASSED
+Test: ColorMatrix_MatchesReference ...   identity: linear max 5.96046e-08, 8-bit max 0 level(s)
+  K1: linear max 4.76837e-07, 8-bit max 1 level(s)
+  R2: linear max 4.76837e-07, 8-bit max 1 level(s)
+  brightness -1: linear max 5.96046e-08, 8-bit max 0 level(s)
+  brightness +1: linear max 0, 8-bit max 0 level(s)
+  contrast 0: linear max 0, 8-bit max 0 level(s)
+  contrast 2: linear max 1.19209e-07, 8-bit max 0 level(s)
+  saturation 0: linear max 1.19209e-07, 8-bit max 0 level(s)
+  saturation 2: linear max 2.38419e-07, 8-bit max 1 level(s)
+  hue -180: linear max 2.38419e-07, 8-bit max 0 level(s)
+  hue 180: linear max 2.38419e-07, 8-bit max 0 level(s)
+  hue 90: linear max 2.38419e-07, 8-bit max 0 level(s)
+  gamma 0.1: linear max 5.96046e-08, 8-bit max 0 level(s)
+  gamma 3: linear max 5.96046e-08, 8-bit max 1 level(s)
+  strong gamma A: linear max 3.57628e-07, 8-bit max 1 level(s)
+  strong gamma B: linear max 4.76837e-07, 8-bit max 1 level(s)
+PASSED
+Test: ColorMatrix_KnownValues ... PASSED
+Test: ColorMatrix_IdentityIsIdentity ... PASSED
+Test: ColorMatrix_HueZeroSkipsRotation ... PASSED
+Test: ColorMatrix_ColumnMajor ... PASSED
+Test: ColorGlsl_MultiplyOrder ... PASSED
+Test: ColorGlsl_UniformNamesDeclared ... PASSED
+Test: VideoShaders_ColorFragmentsUseMatrix ... PASSED
+Test: OutputRegion_CopyCarriesLut ... PASSED
+Test: DisplayConfig_ColorKeysRoundTrip ... [INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-displayconf-wD1yfp/in.conf
+[INFO] DisplayConfigurationManager: Saved configuration to /tmp/vc-displayconf-wD1yfp/out.conf
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-displayconf-wD1yfp/out.conf
+PASSED
+Test: DisplayConfig_PartialColorKeys ... [INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-displayconf-hDeNlt/in.conf
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-displayconf-hDeNlt/lut.conf
+[INFO] DisplayConfigurationManager: Saved configuration to /tmp/vc-displayconf-hDeNlt/out.conf
+PASSED
+Test: DisplayConfig_ValueCrlfAndTrailingSpaceStripped ... [INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-displayconf-YjVb9g/crlf.conf
+PASSED
+Test: DisplayConfig_BadColorValueIsLoudAndIgnored ... [INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-displayconf-nKL3fO/bad.conf
+PASSED
+Test: DisplayConfig_OutOfRangeClampedWithWarning ... [INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-displayconf-sgVUCx/range.conf
+PASSED
+Test: DisplayConfig_NonFiniteRefused ... [INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-displayconf-rypCef/nonfinite.conf
+PASSED
+Test: DisplayConfig_UnknownKeysStillIgnored ... [INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-displayconf-Pjt8bQ/unknown.conf
+PASSED
+Test: DisplayConfig_SpacedKeyIsUnknown ... [INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-displayconf-5bUlia/spaced.conf
+PASSED
+Test: DisplayConfig_ColorWithAutoLayout ... [INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-displayconf-YYgAHJ/auto.conf
+[INFO] DisplayConfigurationManager: Canvas layout set to custom
+[INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-displayconf-YYgAHJ/custom.conf
+PASSED
+Test: DisplayConfig_ColorWithoutCanvasRegionWarns ... [INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-displayconf-dEJtXg/coloronly.conf
+PASSED
+Test: DisplayConfig_LutPathRules ... [INFO] DisplayConfigurationManager: Loaded configuration from /tmp/vc-displayconf-zPEMcL/luts.conf
+PASSED
+Test: ShowLock_GateOnTempPath ... PASSED
+Test: ShowLock_RefusalLineNamesBothCauses ... PASSED
+Test: OutputColorCommands_ParsesAndClamps ... PASSED
+Test: OutputColorCommands_RejectsPathsAndDotDot ... PASSED
+Test: OutputColorCommands_PasteReadyLine ... PASSED
+Test: OutputColorCommands_DumpAllowedUnderLock ... PASSED
+Test: OutputColorCommands_LutNoneClearsOnlyLut ... PASSED
+Test: OutputColorCommands_StatusToLogLine ... PASSED
+Test: OutputList_ColorLineNeverMatchesRegionRegex ... PASSED
+Test: NdiPreview_ExtraIps ... PASSED
+Test: NdiPreview_JournalContractExtraIps ... PASSED
+Test: LoopPeriod_SlackHoldAndCut ... PASSED
+Test: LoopPeriod_TailHeldWithinBound ... PASSED
+Test: LoopPeriod_TailNotDrawnBeyondBound ... PASSED
+Test: LoopPeriod_FinitePassesEnd ... PASSED
+Test: LoopPeriod_FractionalPassStart ... PASSED
+Test: LoopPeriod_NegativeRegionHoldsFrameZero ... PASSED
+Test: LoopPeriod_ShortPeriodCuts ... PASSED
+Test: LoopPeriod_Int128NoOverflow ... PASSED
+Test: LoopPeriod_HoldTailMaxIs500 ... PASSED
+Test: LoopPeriod_LayerTailBlankLifecycle ... [INFO] MTC: Started rolling - playback starting (frame=700)
+[INFO] loop period for layer loop-period-test-cue_0: 1536000/48000 s = 800 frames at 25/1 fps; frames engine 750, own 750 (stream); tail 2000 ms, not drawn; passes -1
+[INFO] loop pass 2 of layer loop-period-test-cue_0 at MTC frame 0 (position 801, shows 1), tail 2000 ms, not drawn
+[WARNING] Failed to load frame 1, trying seek first
+[WARNING] Failed to load frame 1 even after seek
+[INFO] loop period cleared for layer loop-period-test-cue_0
+[INFO] loop period for layer loop-period-test-cue_0: 1536000/48000 s = 800 frames at 25/1 fps; frames engine 750, own 750 (stream); tail 2000 ms, not drawn; passes -1
+[INFO] loop period for layer loop-period-test-cue_0: 1536000/48000 s = 800 frames at 25/1 fps; frames engine 750, own 750 (stream); tail 2000 ms, not drawn; passes 2
+[INFO] loop of layer loop-period-test-cue_0 ended after 2 passes, after a tail not drawn: nothing drawn (R2)
+[INFO] loop period for layer loop-period-test-cue_0: 1454400/48000 s = 757.5 frames at 25/1 fps; frames engine 750, own 750 (stream); tail 300 ms, held; passes -1
+PASSED
+Test: LoopPeriod_LayerUsesEngineFrames ... [INFO] MTC: Started rolling - playback starting (frame=10)
+[INFO] loop period for layer loop-period-test-cue_0: 96480/48000 s = 50.25 frames at 25/1 fps; frames engine 50, own 53 (stream); tail 10 ms, within the slack threshold; passes -1
+[ERROR] loop frame count for layer loop-period-test-cue_0: engine 50, own 53 (stream), more than 2 frames apart; the engine's rules
+[INFO] loop pass 2 of layer loop-period-test-cue_0 at MTC frame 0 (position 51, shows 0)
+PASSED
+Test: LoopPeriod_LayerTwoIntsUsesOwnCount ... [INFO] MTC: Started rolling - playback starting (frame=50)
+[INFO] loop period for layer loop-period-test-cue_0: 96480/48000 s = 50.25 frames at 25/1 fps; frames engine -, own 50 (stream); tail 10 ms, within the slack threshold; passes 2
+[INFO] loop pass 2 of layer loop-period-test-cue_0 at MTC frame 0 (position 60, shows 9)
+[INFO] loop of layer loop-period-test-cue_0 ended after 2 passes; holding frame 49
+PASSED
+Test: LoopPeriod_LayerNoPeriodWrapsOnTotalFrames ... [INFO] MTC: Started rolling - playback starting (frame=61)
+[INFO] loop period for layer loop-period-test-cue_0: 96480/48000 s = 50.25 frames at 25/1 fps; frames engine 50, own 50 (stream); tail 10 ms, within the slack threshold; passes -1
+[INFO] loop period cleared for layer loop-period-test-cue_0
+PASSED
+Test: LoopPeriod_FileInputRealFrames ... [INFO] Opening software decoder for codec: h264
+[INFO] Successfully opened software decoder: h264
+[INFO] Using SOFTWARE decoding for h264
+[INFO] Opening software decoder for codec: mjpeg
+[INFO] Successfully opened software decoder: mjpeg
+[INFO] Using SOFTWARE decoding for mjpeg
+[INFO] Opening software decoder for codec: h264
+[INFO] Successfully opened software decoder: h264
+[INFO] Using SOFTWARE decoding for h264
+[INFO] Opening software decoder for codec: mjpeg
+[INFO] Successfully opened software decoder: mjpeg
+[INFO] Using SOFTWARE decoding for mjpeg
+[INFO] Codec mjpeg is intra-frame only (all keyframes), skipping indexing
+[INFO] Saved index cache: /tmp/vc-loopperiod-yklqA0/indexes/nodur.mkv.idx (100 frames)
+[INFO] HAP: Ready for playback (100 frames, no indexing needed - all keyframes)
+[INFO] AsyncHapDecoder: [HAP-DECODE] opened /tmp/vc-loopperiod-yklqA0/hap.mov 320x240@25fps
+[INFO] HAPVideoInput: [HAP-DECODE] async worker enabled
+[INFO] AsyncHapDecoder: [HAP-DECODE] worker thread started
+[INFO] AsyncHapDecoder: [HAP-DECODE] worker thread stopped
+PASSED
+Test: Prime_LoaderPrimesFrameZeroPixels ... [INFO] Hardware decoder detected: VAAPI (Intel/AMD)
+[INFO] AsyncVideoLoader: Worker thread running
+[INFO] AsyncVideoLoader: Worker thread running
+[INFO] AsyncVideoLoader: Worker thread running
+[INFO] AsyncVideoLoader: Worker thread running
+[INFO] AsyncVideoLoader: 4 worker thread(s) started
+[INFO] AsyncVideoLoader: Queued load request for '/tmp/vc-prime-gjjvEo/white0.mov' (cue: prime-test-cue_0)
+[INFO] AsyncVideoLoader: Loading '/tmp/vc-prime-gjjvEo/white0.mov' (cue: prime-test-cue_0)
+[INFO] Attempting to initialize hardware device for codec: prores
+[INFO] Hardware acceleration not available for codec: prores via VAAPI (will use software decoding)
+[INFO] Opening software decoder for codec: prores
+[INFO] Successfully opened software decoder: prores
+[INFO] Using SOFTWARE decoding for prores
+[INFO] Codec prores is intra-frame only (all keyframes), skipping indexing
+[INFO] Saved index cache: /tmp/vc-prime-gjjvEo/indexes/white0.mov.idx (50 frames)
+[INFO] AsyncVideoLoader: primed frame 0 of '/tmp/vc-prime-gjjvEo/white0.mov' in 1 ms
+[INFO] AsyncVideoLoader: Loaded '/tmp/vc-prime-gjjvEo/white0.mov' in 7ms
+[INFO] AsyncVideoLoader: Worker thread exiting
+[INFO] AsyncVideoLoader: Worker thread exiting
+[INFO] AsyncVideoLoader: Worker thread exiting
+[INFO] AsyncVideoLoader: Worker thread exiting
+[INFO] AsyncVideoLoader: Shut down
+PASSED
+Test: Prime_FirstFollowUpdateDoesNotSeek ... [INFO] AsyncVideoLoader: Worker thread running
+[INFO] AsyncVideoLoader: Worker thread running
+[INFO] AsyncVideoLoader: 4 worker thread(s) started
+[INFO] AsyncVideoLoader: Worker thread running
+[INFO] AsyncVideoLoader: Queued load request for '/tmp/vc-prime-OqpFpl/white0.mov' (cue: prime-test-cue_0)
+[INFO] AsyncVideoLoader: Loading '/tmp/vc-prime-OqpFpl/white0.mov' (cue: prime-test-cue_0)
+[INFO] AsyncVideoLoader: Worker thread running
+[INFO] Attempting to initialize hardware device for codec: prores
+[INFO] Hardware acceleration not available for codec: prores via VAAPI (will use software decoding)
+[INFO] Opening software decoder for codec: prores
+[INFO] Successfully opened software decoder: prores
+[INFO] Using SOFTWARE decoding for prores
+[INFO] Codec prores is intra-frame only (all keyframes), skipping indexing
+[INFO] Saved index cache: /tmp/vc-prime-OqpFpl/indexes/white0.mov.idx (50 frames)
+[INFO] AsyncVideoLoader: primed frame 0 of '/tmp/vc-prime-OqpFpl/white0.mov' in 1 ms
+[INFO] AsyncVideoLoader: Loaded '/tmp/vc-prime-OqpFpl/white0.mov' in 7ms
+[INFO] AsyncVideoLoader: Worker thread exiting
+[INFO] AsyncVideoLoader: Worker thread exiting[INFO] 
+AsyncVideoLoader: Worker thread exiting
+[INFO] AsyncVideoLoader: Worker thread exiting
+[INFO] AsyncVideoLoader: Shut down
+[INFO] MTC: Started rolling - playback starting (frame=0)
+[INFO] Decode path: CPU_SOFTWARE
+PASSED
+Test: Prime_FailedPrimeResetsAndNextReadIsFrameZero ... [INFO] AsyncVideoLoader: Worker thread running
+[INFO] AsyncVideoLoader: Worker thread running
+[INFO] AsyncVideoLoader: Worker thread running
+[INFO] AsyncVideoLoader: 4 worker thread(s) started
+[INFO] AsyncVideoLoader: Worker thread running
+[INFO] AsyncVideoLoader: Queued load request for '/tmp/vc-prime-T3iDns/white0.mov' (cue: prime-test-cue_0)
+[INFO] AsyncVideoLoader: Loading '/tmp/vc-prime-T3iDns/white0.mov' (cue: prime-test-cue_0)
+[INFO] Attempting to initialize hardware device for codec: prores
+[INFO] Hardware acceleration not available for codec: prores via VAAPI (will use software decoding)
+[INFO] Opening software decoder for codec: prores
+[INFO] Successfully opened software decoder: prores
+[INFO] Using SOFTWARE decoding for prores
+[INFO] Codec prores is intra-frame only (all keyframes), skipping indexing
+[INFO] Saved index cache: /tmp/vc-prime-T3iDns/indexes/white0.mov.idx (50 frames)
+[INFO] AsyncVideoLoader: Loaded '/tmp/vc-prime-T3iDns/white0.mov' in 6ms
+[INFO] AsyncVideoLoader: Worker thread exiting
+[INFO] AsyncVideoLoader: Worker thread exiting
+[INFO] AsyncVideoLoader: Worker thread exiting
+[INFO] AsyncVideoLoader: Worker thread exiting
+[INFO] AsyncVideoLoader: Shut down
+PASSED
+Test: Prime_IndexOnlyIsNotPrimed ... [INFO] Attempting to initialize hardware device for codec: prores
+[INFO] Hardware acceleration not available for codec: prores via VAAPI (will use software decoding)
+[INFO] Opening software decoder for codec: prores
+[INFO] Successfully opened software decoder: prores
+[INFO] Using SOFTWARE decoding for prores
+[INFO] Codec prores is intra-frame only (all keyframes), skipping indexing
+[INFO] Saved index cache: /tmp/vc-prime-YMcBwh/indexes/white0.mov.idx (50 frames)
+PASSED
+Test: SoftwareDecode_ReadFrameDoesNotLeakPackets ... [INFO] Opening software decoder for codec: prores
+[INFO] Successfully opened software decoder: prores
+[INFO] Using SOFTWARE decoding for prores
+[INFO] Codec prores is intra-frame only (all keyframes), skipping indexing
+[INFO] Saved index cache: /tmp/vc-leak-6OeT7U/indexes/noise.mov.idx (150 frames)
+
+  mean packet 180418 B, in-use growth over 100 reads 864 B (a packet leak would be ~18041806 B)  PASSED
+Test: DecodeQueue_GetFrameReportsReturnedFrame ... [INFO] AsyncDecodeQueue: Opened /tmp/vc-prime-7XPnFW/white0.mov (320x240 @ 25fps, software decode)
+[INFO] AsyncDecodeQueue: Decode thread started
+[INFO] AsyncDecodeQueue: Decode thread stopped
+PASSED
+Test: ExportedSurface_ClosesOwnedFds ... PASSED
+Test: ExportedSurface_LastCopyCloses ... PASSED
+Test: ExportedSurface_SkipsInvalidAndClamps ... PASSED
+Test: ExportedSurface_IsForChecksSurface ... PASSED
+Test: ExportQueue_BorrowSitesCarryTheExport ... PASSED
+Test: ExportQueue_ShiftsAndDedupKeepPairs ... PASSED
+Test: ExportQueue_MoveCarriesExport ... PASSED
+Test: ExportQueue_DecodePathsPairAndRelease ... [INFO] AsyncDecodeQueue: Opened /tmp/vc-export-uGrIKQ/gop25.mp4 (320x240 @ 25fps, software decode)
+[INFO] AsyncDecodeQueue: Decode thread started
+[INFO] AsyncDecodeQueue: Queued 4 drained frames from reorder buffer
+[INFO] AsyncDecodeQueue: EOF reached, stopping decode (non-loop)
+[INFO] AsyncDecodeQueue: Backward jump detected (oldest=73, target=5) - clearing stale frames and seeking
+[INFO] AsyncDecodeQueue: Forward jump detected (target=40, lastDecoded=7) - clearing and seeking
+[INFO] AsyncDecodeQueue: Queued 4 drained frames from reorder buffer
+[INFO] AsyncDecodeQueue: EOF in loop mode, pre-buffering start frames (virtualOffset=100)
+[INFO] AsyncDecodeQueue: Loop boundary - converted virtual frames to real, newest=0
+[INFO] AsyncDecodeQueue: Decode thread stopped
+[INFO] AsyncDecodeQueue: Opened /tmp/vc-export-uGrIKQ/gop25.mp4 (320x240 @ 25fps, software decode)
+[INFO] AsyncDecodeQueue: Decode thread started
+[INFO] AsyncDecodeQueue: Decode thread stopped
+PASSED
+Test: ExportQueue_UnexportedFramesStillPlay ... [INFO] AsyncDecodeQueue: Opened /tmp/vc-export-q7ceDf/gop25.mp4 (320x240 @ 25fps, software decode)
+[INFO] AsyncDecodeQueue: Decode thread started
+[INFO] AsyncDecodeQueue: Decode thread stopped
+PASSED
+Test: ExportQueue_VaapiWarmUpAndDecodeThreadExport ... [INFO] AsyncDecodeQueue: Using VAAPI hwaccel for h264
+[INFO] AsyncDecodeQueue: Opened /tmp/vc-export-4Fvmml/h264gop25.mp4 (640x360 @ 25fps, hardware decode, pool +11, fill depth 8)
+[INFO] AsyncDecodeQueue: Decode thread started
+[INFO] AsyncDecodeQueue: Decode thread stopped
+[INFO] AsyncDecodeQueue: Using VAAPI hwaccel for h264
+[INFO] AsyncDecodeQueue: Opened /tmp/vc-export-4Fvmml/h264gop25.mp4 (640x360 @ 25fps, hardware decode, pool +11, fill depth 8)
+[INFO] AsyncDecodeQueue: Decode thread started
+[INFO] AsyncDecodeQueue: VAAPI pool of 31 surfaces for /tmp/vc-export-4Fvmml/h264gop25.mp4, warm-up export: 31 ok, 0 failed, 23 ms
+[INFO] AsyncDecodeQueue: Queued 2 drained frames from reorder buffer
+(pool 31, failed 0) [INFO] AsyncDecodeQueue: EOF reached, stopping decode (non-loop)
+[INFO] AsyncDecodeQueue: Decode thread stopped
+[INFO] AsyncDecodeQueue: Using VAAPI hwaccel for h264
+[INFO] AsyncDecodeQueue: Opened /tmp/vc-export-4Fvmml/h264gop25.mp4 (640x360 @ 25fps, hardware decode, pool +11, fill depth 8)
+[INFO] AsyncDecodeQueue: Decode thread started
+[INFO] AsyncDecodeQueue: VAAPI pool of 31 surfaces for /tmp/vc-export-4Fvmml/h264gop25.mp4, warm-up export: 31 ok, 0 failed, 17 ms
+[INFO] AsyncDecodeQueue: Decode thread stopped
+PASSED
+Test: CapsFile_WrittenAndUnlinked ... PASSED
+Test: VisibleAt_Onset_30at60 ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c41 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=300)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c42 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=300)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c43 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=300)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c44 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=300)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c45 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=300)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c46 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=300)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c47 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=300)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c48 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=300)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c49 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=300)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c50 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=300)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c51 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=300)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c52 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=300)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+PASSED
+Test: VisibleAt_Onset_25at50 ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c53 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c54 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c55 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c56 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c57 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c58 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c59 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c60 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c61 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c62 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c63 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c64 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c65 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c66 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c67 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c68 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c69 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c70 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c71 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c72 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c73 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c74 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c75 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c76 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c77 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c78 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+PASSED
+Test: VisibleAt_Onset_25at60 ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c79 cue=- fps 25, vsync 16.6667 ms, r 2.4 -> bresenham (2.400000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=271)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c80 cue=- fps 25, vsync 16.6667 ms, r 2.4 -> bresenham (2.400000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=271)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c81 cue=- fps 25, vsync 16.6667 ms, r 2.4 -> bresenham (2.400000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=271)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c82 cue=- fps 25, vsync 16.6667 ms, r 2.4 -> bresenham (2.400000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=271)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c83 cue=- fps 25, vsync 16.6667 ms, r 2.4 -> bresenham (2.400000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=271)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c84 cue=- fps 25, vsync 16.6667 ms, r 2.4 -> bresenham (2.400000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=271)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c85 cue=- fps 25, vsync 16.6667 ms, r 2.4 -> bresenham (2.400000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=271)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c86 cue=- fps 25, vsync 16.6667 ms, r 2.4 -> bresenham (2.400000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=271)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c87 cue=- fps 25, vsync 16.6667 ms, r 2.4 -> bresenham (2.400000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=271)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c88 cue=- fps 25, vsync 16.6667 ms, r 2.4 -> bresenham (2.400000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=271)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c89 cue=- fps 25, vsync 16.6667 ms, r 2.4 -> bresenham (2.400000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=271)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c90 cue=- fps 25, vsync 16.6667 ms, r 2.4 -> bresenham (2.400000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=271)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c91 cue=- fps 25, vsync 16.6667 ms, r 2.4 -> bresenham (2.400000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=271)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c92 cue=- fps 25, vsync 16.6667 ms, r 2.4 -> bresenham (2.400000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=271)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c93 cue=- fps 25, vsync 16.6667 ms, r 2.4 -> bresenham (2.400000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=271)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c94 cue=- fps 25, vsync 16.6667 ms, r 2.4 -> bresenham (2.400000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=271)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c95 cue=- fps 25, vsync 16.6667 ms, r 2.4 -> bresenham (2.400000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=271)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c96 cue=- fps 25, vsync 16.6667 ms, r 2.4 -> bresenham (2.400000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=271)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c97 cue=- fps 25, vsync 16.6667 ms, r 2.4 -> bresenham (2.400000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=271)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c98 cue=- fps 25, vsync 16.6667 ms, r 2.4 -> bresenham (2.400000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=271)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c99 cue=- fps 25, vsync 16.6667 ms, r 2.4 -> bresenham (2.400000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=271)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c100 cue=- fps 25, vsync 16.6667 ms, r 2.4 -> bresenham (2.400000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=271)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c101 cue=- fps 25, vsync 16.6667 ms, r 2.4 -> bresenham (2.400000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=271)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c102 cue=- fps 25, vsync 16.6667 ms, r 2.4 -> bresenham (2.400000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=271)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c103 cue=- fps 25, vsync 16.6667 ms, r 2.4 -> bresenham (2.400000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=271)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c104 cue=- fps 25, vsync 16.6667 ms, r 2.4 -> bresenham (2.400000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=271)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+PASSED
+Test: VisibleAt_Onset_30at50 ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c105 cue=- fps 30, vsync 20 ms, r 1.66667 -> bresenham (1.666667) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=325)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c106 cue=- fps 30, vsync 20 ms, r 1.66667 -> bresenham (1.666667) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=325)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c107 cue=- fps 30, vsync 20 ms, r 1.66667 -> bresenham (1.666667) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=325)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c108 cue=- fps 30, vsync 20 ms, r 1.66667 -> bresenham (1.666667) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=325)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c109 cue=- fps 30, vsync 20 ms, r 1.66667 -> bresenham (1.666667) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=325)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c110 cue=- fps 30, vsync 20 ms, r 1.66667 -> bresenham (1.666667) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=325)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c111 cue=- fps 30, vsync 20 ms, r 1.66667 -> bresenham (1.666667) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=325)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c112 cue=- fps 30, vsync 20 ms, r 1.66667 -> bresenham (1.666667) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=325)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c113 cue=- fps 30, vsync 20 ms, r 1.66667 -> bresenham (1.666667) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=325)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c114 cue=- fps 30, vsync 20 ms, r 1.66667 -> bresenham (1.666667) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=325)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c115 cue=- fps 30, vsync 20 ms, r 1.66667 -> bresenham (1.666667) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=325)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c116 cue=- fps 30, vsync 20 ms, r 1.66667 -> bresenham (1.666667) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=325)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+PASSED
+Test: VisibleAt_Onset_30at30 ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c117 cue=- fps 30, vsync 33.3333 ms, r 1 -> hold 1 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=325)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c118 cue=- fps 30, vsync 33.3333 ms, r 1 -> hold 1 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=325)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c119 cue=- fps 30, vsync 33.3333 ms, r 1 -> hold 1 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=325)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c120 cue=- fps 30, vsync 33.3333 ms, r 1 -> hold 1 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=325)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c121 cue=- fps 30, vsync 33.3333 ms, r 1 -> hold 1 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=325)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c122 cue=- fps 30, vsync 33.3333 ms, r 1 -> hold 1 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=325)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c123 cue=- fps 30, vsync 33.3333 ms, r 1 -> hold 1 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=325)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c124 cue=- fps 30, vsync 33.3333 ms, r 1 -> hold 1 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=325)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c125 cue=- fps 30, vsync 33.3333 ms, r 1 -> hold 1 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=325)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c126 cue=- fps 30, vsync 33.3333 ms, r 1 -> hold 1 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=325)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c127 cue=- fps 30, vsync 33.3333 ms, r 1 -> hold 1 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=325)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c128 cue=- fps 30, vsync 33.3333 ms, r 1 -> hold 1 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=325)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+PASSED
+Test: VisibleAt_Onset_25at25 ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c129 cue=- fps 25, vsync 40 ms, r 1 -> hold 1 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c130 cue=- fps 25, vsync 40 ms, r 1 -> hold 1 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c131 cue=- fps 25, vsync 40 ms, r 1 -> hold 1 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c132 cue=- fps 25, vsync 40 ms, r 1 -> hold 1 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c133 cue=- fps 25, vsync 40 ms, r 1 -> hold 1 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c134 cue=- fps 25, vsync 40 ms, r 1 -> hold 1 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c135 cue=- fps 25, vsync 40 ms, r 1 -> hold 1 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c136 cue=- fps 25, vsync 40 ms, r 1 -> hold 1 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c137 cue=- fps 25, vsync 40 ms, r 1 -> hold 1 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c138 cue=- fps 25, vsync 40 ms, r 1 -> hold 1 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c139 cue=- fps 25, vsync 40 ms, r 1 -> hold 1 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c140 cue=- fps 25, vsync 40 ms, r 1 -> hold 1 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c141 cue=- fps 25, vsync 40 ms, r 1 -> hold 1 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c142 cue=- fps 25, vsync 40 ms, r 1 -> hold 1 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c143 cue=- fps 25, vsync 40 ms, r 1 -> hold 1 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c144 cue=- fps 25, vsync 40 ms, r 1 -> hold 1 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c145 cue=- fps 25, vsync 40 ms, r 1 -> hold 1 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c146 cue=- fps 25, vsync 40 ms, r 1 -> hold 1 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c147 cue=- fps 25, vsync 40 ms, r 1 -> hold 1 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c148 cue=- fps 25, vsync 40 ms, r 1 -> hold 1 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c149 cue=- fps 25, vsync 40 ms, r 1 -> hold 1 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c150 cue=- fps 25, vsync 40 ms, r 1 -> hold 1 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c151 cue=- fps 25, vsync 40 ms, r 1 -> hold 1 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c152 cue=- fps 25, vsync 40 ms, r 1 -> hold 1 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c153 cue=- fps 25, vsync 40 ms, r 1 -> hold 1 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c154 cue=- fps 25, vsync 40 ms, r 1 -> hold 1 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+PASSED
+Test: VisibleAt_Onset_25at30 ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c155 cue=- fps 25, vsync 33.3333 ms, r 1.2 -> bresenham (1.200000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c156 cue=- fps 25, vsync 33.3333 ms, r 1.2 -> bresenham (1.200000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c157 cue=- fps 25, vsync 33.3333 ms, r 1.2 -> bresenham (1.200000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c158 cue=- fps 25, vsync 33.3333 ms, r 1.2 -> bresenham (1.200000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c159 cue=- fps 25, vsync 33.3333 ms, r 1.2 -> bresenham (1.200000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c160 cue=- fps 25, vsync 33.3333 ms, r 1.2 -> bresenham (1.200000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c161 cue=- fps 25, vsync 33.3333 ms, r 1.2 -> bresenham (1.200000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c162 cue=- fps 25, vsync 33.3333 ms, r 1.2 -> bresenham (1.200000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c163 cue=- fps 25, vsync 33.3333 ms, r 1.2 -> bresenham (1.200000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c164 cue=- fps 25, vsync 33.3333 ms, r 1.2 -> bresenham (1.200000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c165 cue=- fps 25, vsync 33.3333 ms, r 1.2 -> bresenham (1.200000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c166 cue=- fps 25, vsync 33.3333 ms, r 1.2 -> bresenham (1.200000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c167 cue=- fps 25, vsync 33.3333 ms, r 1.2 -> bresenham (1.200000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c168 cue=- fps 25, vsync 33.3333 ms, r 1.2 -> bresenham (1.200000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c169 cue=- fps 25, vsync 33.3333 ms, r 1.2 -> bresenham (1.200000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c170 cue=- fps 25, vsync 33.3333 ms, r 1.2 -> bresenham (1.200000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c171 cue=- fps 25, vsync 33.3333 ms, r 1.2 -> bresenham (1.200000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c172 cue=- fps 25, vsync 33.3333 ms, r 1.2 -> bresenham (1.200000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c173 cue=- fps 25, vsync 33.3333 ms, r 1.2 -> bresenham (1.200000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c174 cue=- fps 25, vsync 33.3333 ms, r 1.2 -> bresenham (1.200000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c175 cue=- fps 25, vsync 33.3333 ms, r 1.2 -> bresenham (1.200000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c176 cue=- fps 25, vsync 33.3333 ms, r 1.2 -> bresenham (1.200000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c177 cue=- fps 25, vsync 33.3333 ms, r 1.2 -> bresenham (1.200000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c178 cue=- fps 25, vsync 33.3333 ms, r 1.2 -> bresenham (1.200000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c179 cue=- fps 25, vsync 33.3333 ms, r 1.2 -> bresenham (1.200000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c180 cue=- fps 25, vsync 33.3333 ms, r 1.2 -> bresenham (1.200000) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=259)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+PASSED
+Test: VisibleAt_Onset_30at25 ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c181 cue=- fps 30, vsync 40 ms, r 0.833333 -> drop regime (0.833333) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=311)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c182 cue=- fps 30, vsync 40 ms, r 0.833333 -> drop regime (0.833333) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=311)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c183 cue=- fps 30, vsync 40 ms, r 0.833333 -> drop regime (0.833333) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=311)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c184 cue=- fps 30, vsync 40 ms, r 0.833333 -> drop regime (0.833333) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=311)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c185 cue=- fps 30, vsync 40 ms, r 0.833333 -> drop regime (0.833333) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=311)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c186 cue=- fps 30, vsync 40 ms, r 0.833333 -> drop regime (0.833333) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=311)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c187 cue=- fps 30, vsync 40 ms, r 0.833333 -> drop regime (0.833333) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=311)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c188 cue=- fps 30, vsync 40 ms, r 0.833333 -> drop regime (0.833333) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=311)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c189 cue=- fps 30, vsync 40 ms, r 0.833333 -> drop regime (0.833333) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=311)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c190 cue=- fps 30, vsync 40 ms, r 0.833333 -> drop regime (0.833333) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=311)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c191 cue=- fps 30, vsync 40 ms, r 0.833333 -> drop regime (0.833333) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=311)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+PASSED
+Test: VisibleAt_Onset_DelayedPollAfterLandedFlip ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c192 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=1)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c193 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=6)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+PASSED
+Test: VisibleAt_ClampParkedLayer_FirstFrameIsZero ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c194 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=300)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c195 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=300)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c196 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=300)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c197 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=300)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c198 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=300)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c199 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=300)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c200 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=300)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+PASSED
+Test: VisibleAt_WrapModeLayer_NoTailFlash ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c201 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c202 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c203 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c204 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c205 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c206 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c207 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c208 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c209 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c210 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c211 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+PASSED
+Test: VisibleAt_LoopPeriodLayer_RevealAtRawZero ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c212 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] loop period for layer visible-at-test-cue: 192000/48000 s = 100 frames at 25025/1001 fps; frames engine 100, own -1 (none); tail 0 ms, none; passes -1
+[INFO] layer visible-at-test-cue visible at content 0 ms
+PASSED
+Test: VisibleAt_DecodeMissAtOnset_WaitsForTheFrame ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c213 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[WARNING] Failed to load frame 0, trying seek first
+[WARNING] Failed to load frame 0 even after seek
+[INFO] layer visible-at-test-cue visible at content 0 ms
+PASSED
+Test: VisibleAt_CancelBeforeOnset_NeverVisible ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c214 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] layer visible-at-test-cue visible_at cancelled before the reveal
+PASSED
+Test: VisibleAt_CancelAfterOnset_HiddenNextVsync ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c215 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[WARNING] layer visible-at-test-cue visible_at cancelled after 0 ms visible
+[INFO] layer visible-at-test-cue visible_at 0 ignored: no reveal pending or done
+PASSED
+Test: VisibleAt_CancelNothingPending_Ignored ... [INFO] layer visible-at-test-cue visible_at 0 ignored: no reveal pending or done
+[INFO] layer visible-at-test-cue visible_at 0 ignored: no reveal pending or done
+PASSED
+Test: VisibleAt_Visible1WhilePending_NoEarlyFlipNoAwaitingFrame ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c217 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+PASSED
+Test: VisibleAt_Visible1AfterReveal_NoChange ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c218 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+PASSED
+Test: VisibleAt_Visible0WhilePending_DropsTheGate ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c219 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] layer visible-at-test-cue visible_at dropped by visible 0
+PASSED
+Test: VisibleAt_WithoutCommand_TodaysBehaviour ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c220 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+PASSED
+Test: VisibleAt_JournalContract ... PASSED
+Test: VisibleAt_CapsToken ... PASSED
+Test: VisibleAt_Onset_30p_OffsetResidues ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c221 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=300)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c222 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=301)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c223 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=300)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c224 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=300)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c225 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=300)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c226 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=300)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c227 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=301)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c228 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=300)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c229 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=300)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c230 cue=- fps 30, vsync 16.6667 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=300)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c231 cue=- fps 30, vsync 20 ms, r 1.66667 -> bresenham (1.666667) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=325)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c232 cue=- fps 30, vsync 20 ms, r 1.66667 -> bresenham (1.666667) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=326)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c233 cue=- fps 30, vsync 20 ms, r 1.66667 -> bresenham (1.666667) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=326)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c234 cue=- fps 30, vsync 20 ms, r 1.66667 -> bresenham (1.666667) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=326)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c235 cue=- fps 30, vsync 20 ms, r 1.66667 -> bresenham (1.666667) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=325)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c236 cue=- fps 30, vsync 20 ms, r 1.66667 -> bresenham (1.666667) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=325)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c237 cue=- fps 30, vsync 20 ms, r 1.66667 -> bresenham (1.666667) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=326)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c238 cue=- fps 30, vsync 20 ms, r 1.66667 -> bresenham (1.666667) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=326)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c239 cue=- fps 30, vsync 20 ms, r 1.66667 -> bresenham (1.666667) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=326)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c240 cue=- fps 30, vsync 20 ms, r 1.66667 -> bresenham (1.666667) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=325)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+PASSED
+Test: VisibleAt_HeldFrameOnMiss_DoesNotReveal ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c241 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+PASSED
+Test: VisibleAt_WarmRestart_HeldMissBeforeStart_ShowsFrameZero ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c242 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+PASSED
+Test: VisibleAt_HeldMiss_VisibleLayer_NextPollShowsChosenFrame ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c243 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+PASSED
+Test: VisibleAt_NoMiss_OneLoadPerFrameChange ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c244 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+PASSED
+Test: AsyncWait_RetryNeverWaits ... PASSED
+Test: VisibleAt_SharedSecondary_DriverHold_DoesNotReveal ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c245 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] layer drv visible at content 0 ms
+[INFO] layer sec visible at content 0 ms
+PASSED
+Test: VisibleAt_PendingNoMtcFollow_HealerFlips ... [INFO] layer visible-at-test-cue visible_at pending without an MTC position: visible 1 shows it now
+PASSED
+Test: VisibleAt_PendingNoSyncFrame_HealerFlips ... [INFO] Loaded frame 0 as fallback (waiting for MTC)
+[INFO] layer visible-at-test-cue visible_at pending without an MTC position: visible 1 shows it now
+PASSED
+Test: VisibleAt_PendingTooLong_WarnsOnce ... [WARNING] layer visible-at-test-cue visible_at pending for 0 ms without a frame at content time >= 0 (following 0, MTC position 0)
+[INFO] layer visible-at-test-cue visible_at cancelled before the reveal
+[WARNING] layer visible-at-test-cue visible_at pending for 0 ms without a frame at content time >= 0 (following 0, MTC position 0)
+PASSED
+Test: VisibleAt_ContentFrameReadBeforeClamp ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c249 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+PASSED
+Test: VisibleAt_RevealedFlagClearedByLaterShow ... [INFO] cadence: path=tick now=ioctl
+[INFO] cadence: layer=c250 cue=- fps 25, vsync 20 ms, r 2 -> hold 2 (exact) H=0.6 filter=16
+[INFO] MTC: Started rolling - playback starting (frame=250)
+[INFO] layer visible-at-test-cue visible at content 0 ms
+[INFO] layer visible-at-test-cue visible_at 0 ignored: no reveal pending or done
+[INFO] layer visible-at-test-cue visible_at cancelled before the reveal
+[INFO] layer visible-at-test-cue visible_at 0 ignored: no reveal pending or done
+PASSED
+Test: MtcHold_FrozenHeadNeverHolds ... PASSED
+Test: MtcHold_RuleEdges ... PASSED
+Test: MtcHold_HealthyStreamNeverHolds ... PASSED
+Test: MtcHold_DoubledQuarterFramesHoldThenRecover ... PASSED
+
+Results: 387 passed, 0 failed

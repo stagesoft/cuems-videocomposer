@@ -1,0 +1,8 @@
+tag v0.1.2-16 c8d39332cb1a188ab00eca4faadfdd0000ef869f
+measured commit 4a997d045aecf47f5b9c1b483092dc5458d09c60 (same build as part A; its counters belong to it)
+binary sha256 ef9545c0056ddf30f3d117fc6bf76ea63f76c54b83e977203f349984396547c3 (box and report container identical)
+host controller   kernel 6.1.0-44-amd64
+installed package cuems-videocomposer 0.1.2-16
+end-to-end part B finished 2026-12-22T11:21+01:00; two monitors (HDMI-A-1, HDMI-A-2); no project loaded
+reported in a Debian 12 container: gcovr 8.9
+e2e and combined here are parts A and B added together; e2e-b is part B alone

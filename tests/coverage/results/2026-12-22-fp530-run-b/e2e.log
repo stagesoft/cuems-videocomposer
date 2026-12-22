@@ -1,0 +1,7 @@
+Running timer as unit: cuems-coverage-restore.timer
+Will run service as unit: cuems-coverage-restore.service
+{"case": "c15", "result": "pass", "s": 22.3, "detail": {"o1": [[242, 19, 0], [242, 19, 0], [242, 19, 0]], "o2": [[220, 219, 220], [220, 219, 220], [220, 219, 220]]}}
+{"case": "c16", "result": "pass", "s": 95.3, "detail": {"1.0": {"sum_min": 218, "sum_max": 219, "light_min": 0.311, "light_max": 0.715, "mid": [109, 110]}, "0.4545": {"sum_min": 225, "sum_max": 320, "light_min": 0.711, "light_max": 0.719, "mid": [159, 160]}, "2.2": {"sum_min": 95, "sum_max": 219, "light_min": 0.05, "light_max": 0.715, "mid": [47, 48]}}}
+{"case": "c17", "result": "pass", "s": 53.3, "detail": {"plain": [111, 110, 111], "adjusted": [171, 170, 171], "expected": [170.7, 170.1, 170.7]}}
+restored: cuems-videocomposer active, ExecStart=/usr/bin/cuems-videocomposer $OPERATOR_FLAGS $OUTPUT_LATENCY_FLAG
+cases run: 3; not passing (information only, instrumented build): []

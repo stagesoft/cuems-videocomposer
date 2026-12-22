@@ -1,0 +1,9 @@
+tag v0.1.2-16 c8d39332cb1a188ab00eca4faadfdd0000ef869f
+measured commit 4a997d045aecf47f5b9c1b483092dc5458d09c60 (test/coverage-0.1.2-16; program source identical to the tag)
+host controller   kernel 6.1.0-44-amd64
+cpu 4 threads, GPU 0x1002:0x15d8
+installed package cuems-videocomposer 0.1.2-16
+unit stage run 2026-12-21T19:15:31+01:00, user in: cuems-admin sudo audio users render
+end-to-end part A finished 2026-12-21T19:48+01:00; one monitor (HDMI-A-2, 1920x1080); no project loaded
+built in a Debian 12 container: g++ 12.2.0, gcovr 8.9; NDI: on (SDK 6.1.1 r143744, copied from the FP530); -O0
+PART A of the counted run of CRITERION.md: end-to-end and combined are WITHOUT C15-C17

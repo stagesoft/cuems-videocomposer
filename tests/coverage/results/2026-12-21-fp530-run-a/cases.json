@@ -1,0 +1,379 @@
+[
+ {
+  "case": "c01",
+  "result": "pass",
+  "s": 75.6,
+  "detail": {
+   "up_s": 15.335520267486572,
+   "err": [],
+   "nrestarts": "0"
+  }
+ },
+ {
+  "case": "c02",
+  "result": "pass",
+  "s": 69.5,
+  "detail": [
+   [
+    250.05,
+    249
+   ],
+   [
+    750.05,
+    750
+   ],
+   [
+    1250.04,
+    1249
+   ]
+  ]
+ },
+ {
+  "case": "c04",
+  "result": "pass",
+  "s": 47.3,
+  "detail": {
+   "stopped_at": 500.25723576545715,
+   "held": 500,
+   "forward": [
+    1050.04,
+    1049
+   ],
+   "back": [
+    300.05,
+    299
+   ]
+  }
+ },
+ {
+  "case": "c05",
+  "result": "pass",
+  "s": 320.6,
+  "detail": {
+   "HDMI-A-2/1": {
+    "fps": 60.0,
+    "hz": 60.0,
+    "presents": 18117.0,
+    "changes": 18116.0,
+    "outsideA": 0.0,
+    "skipped": 1.0,
+    "back": 0.0,
+    "wraps": 15.0,
+    "disc": 0.0,
+    "holds": {
+     "1": 18116
+    }
+   }
+  }
+ },
+ {
+  "case": "c06",
+  "result": "pass",
+  "s": 101.2,
+  "detail": {
+   "rss2": 197632,
+   "rss20": 211220,
+   "bad": []
+  }
+ },
+ {
+  "case": "c07",
+  "result": "fail",
+  "s": 22.4,
+  "detail": {
+   "scale_pos": {
+    "left": [
+     480,
+     370
+    ],
+    "right": [
+     1439,
+     909
+    ],
+    "top": [
+     480,
+     370
+    ],
+    "bottom": [
+     1439,
+     909
+    ]
+   },
+   "expected": {
+    "l": 480,
+    "r": 1439,
+    "t": 370,
+    "b": 909
+   },
+   "rot": {
+    "left": [
+     305,
+     441
+    ],
+    "right": [
+     1614,
+     638
+    ],
+    "top": [
+     1135,
+     171
+    ],
+    "bottom": [
+     784,
+     908
+    ]
+   },
+   "rot_expected": [
+    [
+     679,
+     66
+    ],
+    [
+     1511,
+     546
+    ],
+    [
+     1241,
+     1014
+    ],
+    [
+     409,
+     534
+    ]
+   ],
+   "rot_err_px": 148.9
+  }
+ },
+ {
+  "case": "c08",
+  "result": "pass",
+  "s": 24.9,
+  "detail": {
+   "fg": [
+    220,
+    219,
+    220
+   ],
+   "bg": [
+    242,
+    19,
+    0
+   ],
+   "mix": [
+    231,
+    119,
+    110
+   ],
+   "expected": [
+    231.0,
+    119.0,
+    110.0
+   ]
+  }
+ },
+ {
+  "case": "c09",
+  "result": "pass",
+  "s": 24.4,
+  "detail": {
+   "red=1 white=2": [
+    242,
+    19,
+    0
+   ],
+   "red=2 white=1": [
+    220,
+    219,
+    220
+   ]
+  }
+ },
+ {
+  "case": "c10",
+  "result": "pass",
+  "s": 81.2,
+  "detail": {
+   "HDMI-A-2/1": {
+    "fps": 60.0,
+    "hz": 60.0,
+    "presents": 3720.0,
+    "changes": 3719.0,
+    "outsideA": 0.0,
+    "skipped": 0.0,
+    "back": 0.0,
+    "wraps": 3.0,
+    "disc": 0.0,
+    "holds": {
+     "1": 3719
+    }
+   }
+  }
+ },
+ {
+  "case": "c11",
+  "result": "pass",
+  "s": 51.3,
+  "detail": {
+   "mtc_vs_frame": [
+    [
+     50.04,
+     49
+    ],
+    [
+     197.98,
+     197
+    ],
+    [
+     795.91,
+     795
+    ]
+   ],
+   "err": [],
+   "other": [
+    "MIDISync: anti-drift SNAP errorMs=-23 (base=33779 smooth=33802)"
+   ]
+  }
+ },
+ {
+  "case": "c12",
+  "result": "pass",
+  "s": 51.0,
+  "detail": {
+   "mtc_vs_frame": [
+    [
+     50.04,
+     49
+    ],
+    [
+     195.49,
+     195
+    ],
+    [
+     790.9,
+     790
+    ]
+   ],
+   "err": [],
+   "other": [
+    "MIDISync: anti-drift SNAP errorMs=-16 (base=0 smooth=16)",
+    "MIDISync: anti-drift SNAP errorMs=-20 (base=33380 smooth=33400)"
+   ]
+  }
+ },
+ {
+  "case": "c13",
+  "result": "pass",
+  "s": 49.4,
+  "detail": {
+   "mtc_vs_frame": [
+    [
+     50.04,
+     49
+    ],
+    [
+     195.52,
+     195
+    ],
+    [
+     740.95,
+     740
+    ]
+   ],
+   "err": [],
+   "other": [
+    "MIDISync: anti-drift SNAP errorMs=-16 (base=0 smooth=16)",
+    "MIDISync: anti-drift SNAP errorMs=-12 (base=20 smooth=32)",
+    "MIDISync: anti-drift SNAP errorMs=-16 (base=31380 smooth=31396)",
+    "MIDISync: anti-drift SNAP errorMs=-16 (base=31380 smooth=31396)"
+   ]
+  }
+ },
+ {
+  "case": "c14",
+  "result": "pass",
+  "s": 19.9,
+  "detail": {
+   "max": 0,
+   "over2": 0.0
+  }
+ },
+ {
+  "case": "c18",
+  "result": "pass",
+  "s": 22.2,
+  "detail": {
+   "variant": "lockfile",
+   "log": [
+    "display/blend REFUSED: /tmp/cuems.show.lock exists \u2014 a project is loaded, or the lock was left by an engine older than cuems-engine 0.1.0rc6",
+    "display/region REFUSED: /tmp/cuems.show.lock exists \u2014 a project is loaded, or the lock was left by an engine older than cuems-engine 0.1.0rc"
+   ]
+  }
+ },
+ {
+  "case": "c19",
+  "result": "pass",
+  "s": 34.0,
+  "detail": {
+   "logged_after_s": 0.2,
+   "cad": {
+    "HDMI-A-2/1": {
+     "fps": 60.0,
+     "hz": 60.0,
+     "presents": 926.0,
+     "changes": 925.0,
+     "outsideA": 0.0,
+     "skipped": 0.0,
+     "back": 0.0,
+     "wraps": 0.0,
+     "disc": 0.0,
+     "holds": {
+      "1": 925
+     }
+    }
+   }
+  }
+ },
+ {
+  "case": "c20",
+  "result": "pass",
+  "s": 39.1,
+  "detail": {
+   "same_pid": true,
+   "cad": {
+    "HDMI-A-2/1": {
+     "fps": 60.0,
+     "hz": 60.0,
+     "presents": 1210.0,
+     "changes": 1209.0,
+     "outsideA": 0.0,
+     "skipped": 0.0,
+     "back": 0.0,
+     "wraps": 1.0,
+     "disc": 0.0,
+     "holds": {
+      "1": 1209
+     }
+    }
+   }
+  }
+ },
+ {
+  "case": "c21",
+  "result": "pass",
+  "s": 47.3,
+  "detail": {
+   "active_s": 5.4,
+   "loop_s": 20.2,
+   "frames": [
+    [
+     50.04,
+     49
+    ],
+    [
+     123.0,
+     122
+    ]
+   ]
+  }
+ }
+]
