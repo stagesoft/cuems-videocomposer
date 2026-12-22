@@ -61,10 +61,12 @@ jobs:
           libasound2-dev \
           librtmidi-dev \
           libsnappy-dev \
+          libnng-dev \
+          nlohmann-json3-dev \
           glslang-tools
 
     - name: Configure CMake
-      run: cmake -B ${{github.workspace}}/build -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}} -DVC_REQUIRE_GLSLANG=ON
+      run: cmake -B ${{github.workspace}}/build -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}} -DVC_REQUIRE_GLSLANG=ON -DCUEMS_CONTRACT_REQUIRED=ON
 
     - name: Build
       run: cmake --build ${{github.workspace}}/build --config ${{env.BUILD_TYPE}} -j"$(nproc)"
