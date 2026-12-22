@@ -737,12 +737,15 @@ if(ENABLE_DRM_BACKEND AND DRM_FOUND AND EGL_FOUND)
                 add_definitions(-DHAVE_CONTRACT)
                 set(CUEMS_CONTRACT_ACTIVE ON)
                 # Static nng by default: the nodes are provisioned offline and do not
-                # carry libnng1; the static archive only needs mbedtls, already present.
+                # carry libnng1. The archive needs mbedtls: libmbedtls14 and libmbedx509-1
+                # are not on the nodes either, so those two are static too. libmbedcrypto7
+                # is (ffmpeg depends on it through librist4) and stays shared: a second,
+                # static copy next to librist's would be two versions of one library.
                 option(CUEMS_NNG_STATIC "Link nng statically" ON)
                 find_library(CUEMS_NNG_ARCHIVE NAMES libnng.a)
                 if(CUEMS_NNG_STATIC AND CUEMS_NNG_ARCHIVE)
-                    find_library(MBEDTLS_LIB mbedtls)
-                    find_library(MBEDX509_LIB mbedx509)
+                    find_library(MBEDTLS_LIB NAMES libmbedtls.a mbedtls)
+                    find_library(MBEDX509_LIB NAMES libmbedx509.a mbedx509)
                     find_library(MBEDCRYPTO_LIB mbedcrypto)
                     set(CUEMS_NNG_LINK ${CUEMS_NNG_ARCHIVE} ${MBEDTLS_LIB} ${MBEDX509_LIB} ${MBEDCRYPTO_LIB} Threads::Threads)
                     find_package(Threads REQUIRED)
