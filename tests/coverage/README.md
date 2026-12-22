@@ -52,12 +52,13 @@ The compositor does not handle SIGTERM, so `systemctl stop` would lose the count
 `$t build && $t unit && $t e2e-local && $t report` runs the sweep on the X11 backend under `xvfb-run`
 (`ALLOW_NO_NDI=1` if there is no NDI SDK). Its report is marked as not counted.
 
-## Not tested yet
+## Runs recorded
 
-The end-to-end stage on the bench (service override, the cases, restore) has **not been run**. The unit stage has been
-run on an FP530, by hand: `results/2026-12-21-fp530-unit/`. Tried so far: `check`,
-`build`, `unit`, `media`, `e2e-local` and `report` in a Debian 12 container without NDI, and `stop.py` under a user
-systemd unit with a stand-in process.
+The counted run of `CRITERION.md` has been done on an FP530, split in two because C15–C17 need a second monitor:
+part A on 2026-12-21 (`results/2026-12-21-fp530-run-a/`) and part B on 2026-12-22
+(`results/2026-12-22-fp530-run-b/`, which also holds the complete figures: combined line coverage 67.2 %, threshold
+45 %, met). Both parts measured the same instrumented build of commit `4a997d0`. An earlier unit-only run, before the
+criterion was approved, is `results/2026-12-21-fp530-unit/` (not counted).
 
 ## Not included
 
