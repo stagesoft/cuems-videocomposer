@@ -224,8 +224,7 @@ UNIT_TEST(render_master_buffer_failure_draws_the_layers_directly) {
     return true;
 }
 
-UNIT_XFAIL(render_master_colour_does_not_darken_translucent_layers,
-           "the master buffer's alpha drops under a translucent layer and is blended again: the picture darkens") {
+UNIT_TEST(render_master_colour_does_not_darken_translucent_layers) {
     RENDER_RIG(rig, 32, 32);
     Still under(solid(32, 32, kBlue), 1), over(solid(32, 32, kRed), 2);
     over.props().opacity = 0.5f;
@@ -235,8 +234,7 @@ UNIT_XFAIL(render_master_colour_does_not_darken_translucent_layers,
     return true;
 }
 
-UNIT_XFAIL(render_layer_opacity_still_works_after_master_colour,
-           "the master pass ends with glDisable(GL_BLEND) and nothing re-enables it: later frames draw layers opaque") {
+UNIT_TEST(render_layer_opacity_still_works_after_master_colour) {
     RENDER_RIG(rig, 32, 32);
     Still under(solid(32, 32, kBlue), 1), over(solid(32, 32, kRed), 2);
     over.props().opacity = 0.5f;

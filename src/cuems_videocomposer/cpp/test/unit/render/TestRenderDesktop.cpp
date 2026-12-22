@@ -172,8 +172,7 @@ UNIT_TEST(render_desktop_master_colour) {
     return true;
 }
 
-UNIT_XFAIL(render_desktop_master_opacity_fades_the_composite,
-           "the master quad is drawn with GL_REPLACE, which discards the glColor opacity") {
+UNIT_TEST(render_desktop_master_opacity_fades_the_composite) {
     RENDER_DESKTOP(rig, 32, 32);
     Still still(solid(32, 32, kRed));
     rig.renderer.masterProperties().opacity = 0.5f;
@@ -182,8 +181,7 @@ UNIT_XFAIL(render_desktop_master_opacity_fades_the_composite,
     return true;
 }
 
-UNIT_XFAIL(render_desktop_master_transforms_survive_a_colour_setting,
-           "with master colour on, the shader ignores the fixed-function matrices: scale and position are lost") {
+UNIT_TEST(render_desktop_master_transforms_survive_a_colour_setting) {
     RENDER_DESKTOP(rig, 64, 64);
     Still still(solid(64, 64, kRed));
     rig.renderer.masterProperties().scaleX = 0.5f;

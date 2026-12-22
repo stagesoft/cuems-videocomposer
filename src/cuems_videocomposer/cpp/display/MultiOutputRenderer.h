@@ -225,9 +225,10 @@ public:
     void setOutputSinkManager(OutputSinkManager* sinkManager);
     
     /**
-     * Enable/disable frame capture for virtual outputs
+     * Enable or disable frame capture for virtual outputs. width and height give the captured size;
+     * without them it is the canvas size.
      */
-    void setCaptureEnabled(bool enabled);
+    void setCaptureEnabled(bool enabled, int width = 0, int height = 0);
     
     /**
      * Check if capture is enabled
