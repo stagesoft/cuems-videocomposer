@@ -1,6 +1,7 @@
 /*
  * SPDX-FileCopyrightText: 2026 Stagelab Coop SCCL
  * SPDX-License-Identifier: GPL-3.0-or-later
+ * SPDX-FileContributor: Ion Reguera <ion@stagelab.coop>
  */
 // MultiOutputRenderer: one composite on the virtual canvas, a region of it blitted to each output
 // (display/MultiOutputRenderer.h). The outputs here are offscreen framebuffers.
@@ -498,6 +499,34 @@ UNIT_TEST(canvas_multi_capture_resolution_is_honoured) {
     TEST_ASSERT(!frames.empty());
     TEST_ASSERT_EQ(frames.back().width, 32);
     TEST_ASSERT_EQ(frames.back().height, 12);
+    return true;
+}
+
+// "capture enable" without a size means the canvas size, also after an "enable" that gave one.
+UNIT_TEST(canvas_multi_capture_enabled_without_a_size_returns_to_the_canvas) {
+    CANVAS_REQUIRE_GL();
+    Pair pair;
+    TEST_ASSERT(pair.setUp());
+    std::vector<Frame> frames;
+    OutputSinkManager sinks;
+    TEST_ASSERT(sinks.addSink(std::make_unique<RecordingSink>(&frames)));
+    pair.renderer.setOutputSinkManager(&sinks);
+    LayerManager layers;
+    pair.renderer.setCaptureEnabled(true, 32, 12);
+    pair.renderer.render(&layers);
+    pair.renderer.render(&layers);
+    TEST_ASSERT(!frames.empty());
+    TEST_ASSERT_EQ(frames.back().width, 32);
+    TEST_ASSERT_EQ(frames.back().height, 12);
+
+    frames.clear();
+    pair.renderer.setCaptureEnabled(false);
+    pair.renderer.setCaptureEnabled(true);
+    pair.renderer.render(&layers);
+    pair.renderer.render(&layers);
+    TEST_ASSERT(!frames.empty());
+    TEST_ASSERT_EQ(frames.back().width, 64);
+    TEST_ASSERT_EQ(frames.back().height, 24);
     return true;
 }
 

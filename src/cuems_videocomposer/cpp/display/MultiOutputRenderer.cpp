@@ -186,8 +186,11 @@ void MultiOutputRenderer::setOutputSinkManager(OutputSinkManager* sinkManager) {
     outputSinkManager_ = sinkManager;
 }
 
-void MultiOutputRenderer::setCaptureEnabled(bool enabled) {
+void MultiOutputRenderer::setCaptureEnabled(bool enabled, int width, int height) {
     captureEnabled_ = enabled;
+    if (enabled) {
+        setCaptureResolution(width, height);  // none given: the canvas size, not the one of an earlier enable
+    }
 }
 
 void MultiOutputRenderer::setCaptureResolution(int width, int height) {

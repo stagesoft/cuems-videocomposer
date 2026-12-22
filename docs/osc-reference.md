@@ -203,7 +203,7 @@ Ranges are those of §4.6. Changes are not persistent: the log prints the line t
 | Address | Args | Effect | Status |
 |---|---|---|---|
 | `output/list` | — | Logs outputs, their canvas regions and output colour | ✔ |
-| `output/capture` | `s [i i]` `enable`\|`disable`\|`status`, width, height | Frame capture for virtual outputs | ✔ |
+| `output/capture` | `s [i i]` `enable`\|`disable`\|`status`, width, height | Frame capture for virtual outputs. Without a size, the canvas size; with one, the whole canvas is stretched to it | ✔ |
 | `ndi/discover` | `[i] [s]` seconds (1–10, default 3), IPv4 list | Logs NDI sources. The comma-separated IPs are also queried directly. | ✔ |
 
 ### 4.10 On-screen display

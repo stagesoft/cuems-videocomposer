@@ -237,14 +237,19 @@ void OpenGLRenderer::cleanupLayerPBOs(LayerTextureCache& cache) {
     }
 }
 
+// Byte order of a CPU frame. RGBA32 sources (live FFmpeg inputs, HAP decoded on the CPU) store red first,
+// the others blue first
+static GLenum cpuFrameOrder(const FrameBuffer& frame) {
+    return frame.info().format == PixelFormat::RGBA32 ? GL_RGBA : GL_BGRA;
+}
+
 void OpenGLRenderer::uploadCpuFrame(int layerId, LayerTextureCache& cache, const FrameBuffer& frame,
                                     const cpuupload::Identity& id) {
     using Clock = std::chrono::steady_clock;
     const int width = cache.width;
     const int height = cache.height;
     const size_t dataSize = static_cast<size_t>(width) * height * 4;
-    // RGBA32 sources (live FFmpeg inputs, HAP decoded on the CPU) store red first, the others blue first
-    const GLenum order = frame.info().format == PixelFormat::RGBA32 ? GL_RGBA : GL_BGRA;
+    const GLenum order = cpuFrameOrder(frame);
     const Clock::time_point t0 = cpuUploadStatsEnabled_ ? Clock::now() : Clock::time_point();
 
     // Stage THIS draw's frame: orphan the store (the GL keeps the old one alive for any pending read, so
@@ -548,16 +553,17 @@ void OpenGLRenderer::applyLayerTransformFromProps(const LayerProperties& props, 
         src[3].x = -quad_x;
         src[3].y = quad_y;
         
-        // Calculate destination corners (with deformation offsets)
+        // Destination corners. The offsets are relative to the unit quad, as in the shader paths, and this
+        // quad is already fitted: scale them with it
         Point dst[4];
-        dst[0].x = src[0].x + props.cornerDeform.corners[0];
-        dst[0].y = src[0].y + props.cornerDeform.corners[1];
-        dst[1].x = src[1].x + props.cornerDeform.corners[2];
-        dst[1].y = src[1].y + props.cornerDeform.corners[3];
-        dst[2].x = src[2].x + props.cornerDeform.corners[4];
-        dst[2].y = src[2].y + props.cornerDeform.corners[5];
-        dst[3].x = src[3].x + props.cornerDeform.corners[6];
-        dst[3].y = src[3].y + props.cornerDeform.corners[7];
+        dst[0].x = src[0].x + props.cornerDeform.corners[0] * quad_x;
+        dst[0].y = src[0].y + props.cornerDeform.corners[1] * quad_y;
+        dst[1].x = src[1].x + props.cornerDeform.corners[2] * quad_x;
+        dst[1].y = src[1].y + props.cornerDeform.corners[3] * quad_y;
+        dst[2].x = src[2].x + props.cornerDeform.corners[4] * quad_x;
+        dst[2].y = src[2].y + props.cornerDeform.corners[5] * quad_y;
+        dst[3].x = src[3].x + props.cornerDeform.corners[6] * quad_x;
+        dst[3].y = src[3].y + props.cornerDeform.corners[7] * quad_y;
         
         // Calculate homography matrix
         GLfloat homography[16];
@@ -595,7 +601,7 @@ void OpenGLRenderer::applyBlendModeFromProps(const LayerProperties& props) {
 }
 
 // Multiply and screen take their colour already scaled by alpha: the blend factors cannot do it.
-static int needsPremultiply(const LayerProperties& props) {
+static bool needsPremultiply(const LayerProperties& props) {
     return props.blendMode == LayerProperties::MULTIPLY || props.blendMode == LayerProperties::SCREEN;
 }
 
@@ -695,8 +701,9 @@ bool OpenGLRenderer::renderLayer(const VideoLayer* layer) {
                 glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
                 glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
                 glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+                // Allocated in the order it is uploaded in: a driver may otherwise convert every frame
                 glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, layerTextureWidth, layerTextureHeight, 
-                             0, GL_BGRA, GL_UNSIGNED_BYTE, nullptr);
+                             0, cpuFrameOrder(*cpuBuffer), GL_UNSIGNED_BYTE, nullptr);
                 
                 LayerTextureCache cache;
                 cache.textureId = shaderTextureId;
@@ -837,7 +844,7 @@ bool OpenGLRenderer::renderLayer(const VideoLayer* layer) {
         glBindTexture(GL_TEXTURE_RECTANGLE_ARB, layerTextureId);
         glTexSubImage2D(GL_TEXTURE_RECTANGLE_ARB, 0, 0, 0,
                         layerTextureWidth, layerTextureHeight,
-                        GL_BGRA, GL_UNSIGNED_BYTE, cpuBuffer->data());
+                        cpuFrameOrder(*cpuBuffer), GL_UNSIGNED_BYTE, cpuBuffer->data());
         
         // Fixed-function fallback (only if shaders unavailable - legacy systems)
         // Save matrix state before applying transforms
@@ -1261,16 +1268,17 @@ bool OpenGLRenderer::renderLayerFromGPU(const GPUTextureFrameBuffer& gpuFrame, c
         src[3].x = -quad_x;
         src[3].y = quad_y;
         
-        // Calculate destination corners (with deformation offsets)
+        // Destination corners. The offsets are relative to the unit quad, as in the shader paths, and this
+        // quad is already fitted: scale them with it
         Point dst[4];
-        dst[0].x = src[0].x + properties.cornerDeform.corners[0];
-        dst[0].y = src[0].y + properties.cornerDeform.corners[1];
-        dst[1].x = src[1].x + properties.cornerDeform.corners[2];
-        dst[1].y = src[1].y + properties.cornerDeform.corners[3];
-        dst[2].x = src[2].x + properties.cornerDeform.corners[4];
-        dst[2].y = src[2].y + properties.cornerDeform.corners[5];
-        dst[3].x = src[3].x + properties.cornerDeform.corners[6];
-        dst[3].y = src[3].y + properties.cornerDeform.corners[7];
+        dst[0].x = src[0].x + properties.cornerDeform.corners[0] * quad_x;
+        dst[0].y = src[0].y + properties.cornerDeform.corners[1] * quad_y;
+        dst[1].x = src[1].x + properties.cornerDeform.corners[2] * quad_x;
+        dst[1].y = src[1].y + properties.cornerDeform.corners[3] * quad_y;
+        dst[2].x = src[2].x + properties.cornerDeform.corners[4] * quad_x;
+        dst[2].y = src[2].y + properties.cornerDeform.corners[5] * quad_y;
+        dst[3].x = src[3].x + properties.cornerDeform.corners[6] * quad_x;
+        dst[3].y = src[3].y + properties.cornerDeform.corners[7] * quad_y;
         
         // Calculate homography matrix
         GLfloat homography[16];
