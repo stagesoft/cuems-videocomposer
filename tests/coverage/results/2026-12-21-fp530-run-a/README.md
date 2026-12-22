@@ -7,6 +7,8 @@ The run of [`CRITERION.md`](../../CRITERION.md) (approved 2026-12-21) on an FP53
 C15, C16 and C17 need a second monitor and are not in it yet, so the end-to-end and combined figures are
 **without C15–C17**. The unit stage is complete.
 
+**Part B has since run:** the complete figures are in [its record](../2026-12-22-fp530-run-b/README.md).
+
 ## Figures
 
 Lines of `src/cuems_videocomposer/cpp/` without `test/`, all build targets, NDI enabled, `-O0`. Achievement is line
