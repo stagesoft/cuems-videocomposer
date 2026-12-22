@@ -153,6 +153,7 @@ in vec2 vTexCoord;
 
 uniform sampler2D uTexY;   // Luma plane (R8)
 uniform sampler2D uTexUV;  // Chroma plane (RG8)
+uniform bool uFullRange;   // planes use 0-255 instead of video range
 uniform float uOpacity;
 uniform bool uPremultiply;  // multiply and screen take colour scaled by alpha
 
@@ -174,9 +175,11 @@ void main() {
     float y = texture(uTexY, vTexCoord).r;
     vec2 uv = texture(uTexUV, vTexCoord).rg;
     
-    // The planes are video range (Y 16-235, chroma 16-240): expand, so that white is 255
-    vec3 yuv = (vec3(y, uv.r, uv.g) - vec3(16.0, 128.0, 128.0) / 255.0)
-               * vec3(255.0 / 219.0, 255.0 / 224.0, 255.0 / 224.0);
+    // Video range planes (Y 16-235, chroma 16-240) are expanded, so that white is 255; full range ones are not
+    vec3 yuv = vec3(y, uv.r, uv.g) - vec3(uFullRange ? 0.0 : 16.0, 128.0, 128.0) / 255.0;
+    if (!uFullRange) {
+        yuv *= vec3(255.0 / 219.0, 255.0 / 224.0, 255.0 / 224.0);
+    }
     
     // Convert to RGB
     vec3 rgb = yuv2rgb * yuv;
@@ -203,6 +206,7 @@ in vec2 vTexCoord;
 uniform sampler2D uTexY;  // Luma plane (R8)
 uniform sampler2D uTexU;  // U chroma plane (R8)
 uniform sampler2D uTexV;  // V chroma plane (R8)
+uniform bool uFullRange;  // planes use 0-255 instead of video range
 uniform float uOpacity;
 uniform bool uPremultiply;  // multiply and screen take colour scaled by alpha
 
@@ -224,9 +228,11 @@ void main() {
     float u = texture(uTexU, vTexCoord).r;
     float v = texture(uTexV, vTexCoord).r;
     
-    // The planes are video range (Y 16-235, chroma 16-240): expand, so that white is 255
-    vec3 yuv = (vec3(y, u, v) - vec3(16.0, 128.0, 128.0) / 255.0)
-               * vec3(255.0 / 219.0, 255.0 / 224.0, 255.0 / 224.0);
+    // Video range planes (Y 16-235, chroma 16-240) are expanded, so that white is 255; full range ones are not
+    vec3 yuv = vec3(y, u, v) - vec3(uFullRange ? 0.0 : 16.0, 128.0, 128.0) / 255.0;
+    if (!uFullRange) {
+        yuv *= vec3(255.0 / 219.0, 255.0 / 224.0, 255.0 / 224.0);
+    }
     
     // Convert to RGB
     vec3 rgb = yuv2rgb * yuv;

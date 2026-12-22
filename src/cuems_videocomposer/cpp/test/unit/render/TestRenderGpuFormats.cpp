@@ -1,6 +1,7 @@
 /*
  * SPDX-FileCopyrightText: 2026 Stagelab Coop SCCL
  * SPDX-License-Identifier: GPL-3.0-or-later
+ * SPDX-FileContributor: Ion Reguera <ion@stagelab.coop>
  */
 // The texture formats a frame can arrive in, drawn through the GPU path and checked on the output pixels:
 // RGBA, HAP (DXT1), HAP Alpha (DXT5), HAP Q (YCoCg), HAP Q Alpha, NV12 and planar YUV 4:2:0.
@@ -56,15 +57,21 @@ bool hapQ(GPUTextureFrameBuffer& out, Rgba ycocg) {
     return true;
 }
 
-bool nv12(GPUTextureFrameBuffer& out, const std::vector<uint8_t>& luma, uint8_t u, uint8_t v) {
+FrameInfo yuvInfo(bool fullRange) {
+    FrameInfo info = frameInfo(kSize, kSize);
+    info.fullRange = fullRange;
+    return info;
+}
+bool nv12(GPUTextureFrameBuffer& out, const std::vector<uint8_t>& luma, uint8_t u, uint8_t v, bool fullRange = false) {
     std::vector<uint8_t> chroma;
     for (int i = 0; i < (kSize / 2) * (kSize / 2); ++i) chroma.insert(chroma.end(), {u, v});
-    return out.allocateMultiPlane(frameInfo(kSize, kSize), TexturePlaneType::YUV_NV12) &&
+    return out.allocateMultiPlane(yuvInfo(fullRange), TexturePlaneType::YUV_NV12) &&
            out.uploadMultiPlaneData(luma.data(), chroma.data(), nullptr, kSize, kSize, 0);
 }
-bool yuv420(GPUTextureFrameBuffer& out, const std::vector<uint8_t>& luma, uint8_t u, uint8_t v) {
+bool yuv420(GPUTextureFrameBuffer& out, const std::vector<uint8_t>& luma, uint8_t u, uint8_t v,
+            bool fullRange = false) {
     const std::vector<uint8_t> us(kSize * kSize / 4, u), vs(kSize * kSize / 4, v);
-    return out.allocateMultiPlane(frameInfo(kSize, kSize), TexturePlaneType::YUV_420P) &&
+    return out.allocateMultiPlane(yuvInfo(fullRange), TexturePlaneType::YUV_420P) &&
            out.uploadMultiPlaneData(luma.data(), us.data(), vs.data(), kSize, kSize / 2, kSize / 2);
 }
 std::vector<uint8_t> flat(uint8_t y) { return std::vector<uint8_t>(kSize * kSize, y); }
@@ -301,5 +308,27 @@ UNIT_TEST(render_yuv_video_white_reaches_full_white) {
     GPUTextureFrameBuffer frame;
     TEST_ASSERT(nv12(frame, flat(235), 128, 128));
     TEST_ASSERT(nearRgb(drawn(rig, frame), 255, 255, 255));
+    return true;
+}
+
+// Full range planes already use 0-255: expanding them would clip the greys below 16 and above 235.
+UNIT_TEST(render_yuv_full_range_frames_are_not_expanded) {
+    RENDER_RIG(rig, 32, 32);
+    for (const bool planar : {false, true}) {
+        const auto shows = [&](uint8_t y, uint8_t u, uint8_t v, int r, int g, int b) {
+            GPUTextureFrameBuffer frame;
+            if (!(planar ? yuv420(frame, flat(y), u, v, true) : nv12(frame, flat(y), u, v, true))) return false;
+            return nearRgb(drawn(rig, frame), r, g, b);
+        };
+        for (const int grey : {0, 8, 128, 235, 255}) {
+            TEST_ASSERT(shows(static_cast<uint8_t>(grey), 128, 128, grey, grey, grey));
+        }
+        TEST_ASSERT(shows(54, 99, 255, 254, 0, 0));    // BT.709 red
+        TEST_ASSERT(shows(18, 255, 116, 0, 0, 254));   // BT.709 blue
+        // The next video range frame is expanded again
+        GPUTextureFrameBuffer video;
+        TEST_ASSERT(planar ? yuv420(video, flat(235), 128, 128) : nv12(video, flat(235), 128, 128));
+        TEST_ASSERT(nearRgb(drawn(rig, video), 255, 255, 255));
+    }
     return true;
 }

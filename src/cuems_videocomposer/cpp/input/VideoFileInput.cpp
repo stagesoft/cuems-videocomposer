@@ -2104,6 +2104,14 @@ bool VideoFileInput::transferHardwareFrameToGPU(AVFrame* hwFrame, GPUTextureFram
         return false;
     }
 
+    // The range is the decoded frame's; the container's when the stream does not say
+    FrameInfo info = frameInfo_;
+    AVColorRange range = hwFrame->color_range;
+    if (range == AVCOL_RANGE_UNSPECIFIED && streamCodecParams()) {
+        range = streamCodecParams()->color_range;
+    }
+    info.fullRange = range == AVCOL_RANGE_JPEG;
+
 #ifdef HAVE_VAAPI_INTEROP
     // VAAPI ZERO-COPY PATH: Use shared VADisplay for direct GPU-to-GPU transfer
     // Two-phase import:
@@ -2123,7 +2131,7 @@ bool VideoFileInput::transferHardwareFrameToGPU(AVFrame* hwFrame, GPUTextureFram
             // Phase 2: Try to bind textures (needs GL context)
             if (vaapiInterop_->bindTexturesToImages(texY, texUV)) {
                 // Set up the texture buffer with the imported textures
-                if (!textureBuffer.setExternalNV12Textures(texY, texUV, frameInfo_)) {
+                if (!textureBuffer.setExternalNV12Textures(texY, texUV, info)) {
                     LOG_WARNING << "transferHardwareFrameToGPU: Failed to set external NV12 textures";
                     vaapiInterop_->releaseFrame();
                     // Fall through to CPU path
@@ -2192,8 +2200,9 @@ bool VideoFileInput::transferHardwareFrameToGPU(AVFrame* hwFrame, GPUTextureFram
         if (!textureBuffer.isValid() || 
             textureBuffer.getPlaneType() != TexturePlaneType::YUV_NV12 ||
             textureBuffer.info().width != frameInfo_.width || 
-            textureBuffer.info().height != frameInfo_.height) {
-            if (!textureBuffer.allocateMultiPlane(frameInfo_, TexturePlaneType::YUV_NV12)) {
+            textureBuffer.info().height != frameInfo_.height ||
+            textureBuffer.info().fullRange != info.fullRange) {
+            if (!textureBuffer.allocateMultiPlane(info, TexturePlaneType::YUV_NV12)) {
                 LOG_WARNING << "transferHardwareFrameToGPU: Failed to allocate NV12 texture";
                 return false;
             }
@@ -2223,8 +2232,9 @@ bool VideoFileInput::transferHardwareFrameToGPU(AVFrame* hwFrame, GPUTextureFram
         if (!textureBuffer.isValid() || 
             textureBuffer.getPlaneType() != TexturePlaneType::YUV_420P ||
             textureBuffer.info().width != frameInfo_.width || 
-            textureBuffer.info().height != frameInfo_.height) {
-            if (!textureBuffer.allocateMultiPlane(frameInfo_, TexturePlaneType::YUV_420P)) {
+            textureBuffer.info().height != frameInfo_.height ||
+            textureBuffer.info().fullRange != info.fullRange) {
+            if (!textureBuffer.allocateMultiPlane(info, TexturePlaneType::YUV_420P)) {
                 LOG_WARNING << "transferHardwareFrameToGPU: Failed to allocate YUV420P texture";
                 return false;
             }
