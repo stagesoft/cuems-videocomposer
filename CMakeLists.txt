@@ -769,6 +769,16 @@ else()
     endif()
 endif()
 
+# The package must not ship without the contract: the hardware manager reads
+# the node through it, and a VC built without it answers nothing. debian/rules
+# sets this ON; a developer build leaves it OFF and only gets the STATUS line.
+option(CUEMS_CONTRACT_REQUIRED "Fail configure if the contract cannot be built" OFF)
+if(CUEMS_CONTRACT_REQUIRED AND NOT CUEMS_CONTRACT_ACTIVE)
+    message(FATAL_ERROR "CUEMS_CONTRACT_REQUIRED is ON but the hardware-configuration contract "
+                        "is off: it needs the DRM backend (libdrm, GBM, EGL), CUEMS_CONTRACT=ON, "
+                        "nng (libnng-dev) and nlohmann_json (nlohmann-json3-dev)")
+endif()
+
 # HAP direct texture upload (optional, requires snappy)
 option(ENABLE_HAP_DIRECT "Enable HAP direct texture upload (requires snappy)" ON)
 
