@@ -1,3 +1,58 @@
+cuems-videocomposer (0.1.2-17) unstable; urgency=medium
+
+  * UPGRADE NOTE: a site whose display.conf uses blend= must correct it by
+    hand (PR #51). "top" and "bottom" now fade the top and the bottom of the
+    picture as seen: they were swapped, so swap their widths. The ramp now
+    makes up for the projector's gamma: a gamma chosen by eye to hide the
+    dark band (below 1) goes back to the projector's own (2.2). The same
+    holds for /videocomposer/display/blend. A file without blend= needs
+    nothing.
+  * Changed: hardware-decoded video has the right brightness (PR #51). A
+    video-range clip was shown without being expanded, so white came out as
+    grey (measured on an N97: 220, now 255) and black was lifted. Clips look
+    brighter and with more contrast than before: a show whose brightness or
+    contrast was set by eye may need a look. A full-range clip is shown as
+    it is, not expanded.
+  * Fixed: a clip decoded by software (ProRes, any codec VAAPI cannot
+    decode) had other colours than by hardware (1amfwm7pwet, PR #52):
+    BT.709 red came out as 232,0,1. The clip's own matrix is used now, and
+    BT.709 when it has none. Software and hardware agree within 2 levels on
+    an N97; the cost of the conversion is the same. Live inputs carry the
+    same change and were not measured. Not covered: hardware still shows a
+    clip tagged BT.601 as BT.709.
+  * Fixed: colour and layers (PR #50). A master colour no longer darkens
+    translucent layers nor stops opacity and fades from working after it;
+    multiply and screen obey opacity; HAP Q and HAP Q Alpha fade once, not
+    twice (they are brighter halfway through a fade), and take the layer's
+    colour settings; live inputs and HAP decoded by the CPU no longer swap
+    red and blue.
+  * Fixed: geometry and capture (PR #50). A rotated picture keeps its shape;
+    moving one corner of a letterboxed layer moves only that corner;
+    /videocomposer/output/capture honours the size asked for, and without a
+    size gives the canvas size.
+  * Fixed: bad configuration (PR #50). A refresh= that is not a number is
+    ignored with a warning instead of stopping the start; --osc without a
+    port no longer takes the next option as its value; a save that fails
+    says so.
+  * Fixed: OSC layer commands (PR #51). "loop 1 0" loops for ever and "loop
+    1" forgets an earlier count; the minus of a negative timecode applies
+    to all of it; pan is kept when it arrives before the load ends;
+    layer/duplicate copies colour, crop, panorama and corners too; an
+    unknown layer/reorder action is refused.
+  * New: the hardware-configuration contract v1, read only (PR #15, #48).
+    A manager on the same node asks over a local socket
+    (/tmp/cuems-videocomposer.ipc, group cuems) which outputs, modes and
+    configuration the videocomposer runs; nothing in it changes the
+    picture. If the socket cannot be made, the videocomposer logs one
+    WARNING and runs as before. No other package has to be installed for
+    it (PR #53). See docs/contract-v1.md.
+  * Tests: a second set of unit tests that covers every source file (PR
+    #49), off by default. Documentation: OSC reference (PR #46, #47).
+  * Not for show machines until the round on test2 and test3 and the human
+    test battery. Same version on every box of a cluster.
+
+ -- Ion Reguera <ion@stagelab.coop>  Tue, 22 Dec 2026 23:31:52 +0100
+
 cuems-videocomposer (0.1.2-16) unstable; urgency=medium
 
   * Fixed: near every loop wrap of a hardware-decoded (VAAPI) video, every
