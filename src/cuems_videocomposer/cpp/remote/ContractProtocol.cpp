@@ -23,6 +23,8 @@
 
 #include <nlohmann/json.hpp>
 
+#include <cstdio>
+#include <cstdlib>
 #include <filesystem>
 #include <set>
 #include <system_error>
@@ -35,6 +37,14 @@ namespace {
 
 double round2(double v) {
     return static_cast<double>(static_cast<long long>(v * 100.0 + (v >= 0 ? 0.5 : -0.5))) / 100.0;
+}
+
+// A float as the decimal people wrote (1.08f -> 1.08, not 1.0800000429153442):
+// seven significant digits are all a float carries.
+double floatValue(float v) {
+    char buf[32];
+    std::snprintf(buf, sizeof(buf), "%.7g", static_cast<double>(v));
+    return std::strtod(buf, nullptr);
 }
 
 json modeJson(const ContractMode& m) {
@@ -118,8 +128,9 @@ json stateDoc(const ContractSnapshot& s, bool showLoaded) {
             {"connector", o.connector},
             {"enabled", o.enabled},
             {"region", json::array({o.x, o.y, o.width, o.height})},
-            {"blend", json{{"left", o.blendLeft}, {"right", o.blendRight}, {"top", o.blendTop},
-                           {"bottom", o.blendBottom}, {"gamma", o.blendGamma}}},
+            {"blend", json{{"left", floatValue(o.blendLeft)}, {"right", floatValue(o.blendRight)},
+                           {"top", floatValue(o.blendTop)}, {"bottom", floatValue(o.blendBottom)},
+                           {"gamma", floatValue(o.blendGamma)}}},
             {"current", o.modeId.empty() ? json(nullptr) : json(o.modeId)},
         });
     }

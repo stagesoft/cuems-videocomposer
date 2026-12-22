@@ -162,8 +162,13 @@ display/sync/total values, DRM `flags` and `type`). Configuration tools do not n
 - `show_loaded`: the engine's lock file `/tmp/cuems.show.lock` exists. The engines create it when a
   project loads; after an engine crash it can be stale. In v2 configuration writes
   will be refused while it is present.
-- `outputs` lists the outputs of the VC's canvas; `region` is `[x, y, width, height]` in canvas pixels;
-  `current` is the `id` of the mode driven there (as in `get_hardware`), `null` when not driven.
+- `canvas` is the bounding box of every enabled `[output:…]` section of `display.conf` under
+  `canvas_layout=custom`, **driven or not**: the same canvas the engine places layers on. A section whose
+  output is not connected still widens it.
+- `outputs` lists the outputs the VC **drives**, only those: a section that widens `canvas` but has no
+  connected output is not listed. Example from a node with four sections of 1920x1080 side by side and two
+  monitors: `canvas` 7680x1080, `outputs` HDMI-A-1 and HDMI-A-2. `region` is `[x, y, width, height]` in canvas
+  pixels; `current` is the `id` of the mode driven there (as in `get_hardware`).
 
 ## 3. Events
 

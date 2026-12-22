@@ -238,6 +238,15 @@ bool test_Contract_GpuPciAddress() {
            d[0]["gpu_pci"] == "0000:00:02.0" && d[1]["gpu_pci"].is_null();
 }
 
+bool test_Contract_StateBlendAsWritten() {
+    // A real VC served gamma 2.200000047683716 (the float 2.2f widened): blend values go out as written.
+    ContractSnapshot s = sampleSnapshot();
+    s.state.outputs[0].blendLeft = 0.15f;
+    const std::string body = ContractProtocol::stateJson(s, false);
+    return body.find("\"gamma\":2.2") != std::string::npos && body.find("2.2000000") == std::string::npos &&
+           body.find("\"left\":0.15") != std::string::npos;
+}
+
 bool test_Contract_DuplicateModesCollapse() {
     ContractSnapshot s = sampleSnapshot();
     s.hardware[0].modes.push_back(s.hardware[0].modes[0]);  // EDID duplicate
