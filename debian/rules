@@ -18,6 +18,7 @@ override_dh_auto_configure:
 		-DCMAKE_BUILD_TYPE=Release \
 		-DCMAKE_INSTALL_PREFIX=/usr \
 		-DENABLE_NDI=ON \
+		-DCUEMS_CONTRACT_REQUIRED=ON \
 		-DCUEMS_DEB_VERSION=$(DEB_VERSION)
 
 override_dh_auto_build:
