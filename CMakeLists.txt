@@ -1330,3 +1330,26 @@ add_custom_target(distclean
     COMMENT "Removing CMake cache and all build artifacts"
 )
 
+# Extended unit tests: one program with every source of the compositor except main(), and the tests under
+# cpp/test/unit/. OFF by default: it needs OpenGL through EGL (Mesa software rendering is enough), and the package
+# build and CI run whatever is registered with CTest.
+option(BUILD_UNIT_EXTENDED "Build the extended unit tests" OFF)
+if(BUILD_TESTS AND BUILD_UNIT_EXTENDED)
+    file(GLOB_RECURSE VC_UNIT_TEST_SOURCES CONFIGURE_DEPENDS src/cuems_videocomposer/cpp/test/unit/*.cpp)
+    set(VC_UNIT_PROGRAM_SOURCES ${C_SOURCES} ${CPP_SOURCES})
+    list(REMOVE_ITEM VC_UNIT_PROGRAM_SOURCES src/cuems_videocomposer/cpp/main.cpp)
+    add_executable(cuems_videocomposer_unit ${VC_UNIT_PROGRAM_SOURCES} ${VC_UNIT_TEST_SOURCES})
+    add_dependencies(cuems_videocomposer_unit splash_png_embed)
+    # build it exactly as the program is built
+    foreach(_prop INCLUDE_DIRECTORIES COMPILE_DEFINITIONS COMPILE_OPTIONS LINK_LIBRARIES)
+        get_target_property(_value cuems-videocomposer ${_prop})
+        if(_value)
+            set_property(TARGET cuems_videocomposer_unit PROPERTY ${_prop} ${_value})
+        endif()
+    endforeach()
+    target_compile_definitions(cuems_videocomposer_unit PRIVATE CUEMS_VC_TESTING)
+    target_include_directories(cuems_videocomposer_unit PRIVATE src/cuems_videocomposer/cpp)
+    find_library(VC_UNIT_EGL_LIBRARY EGL REQUIRED)
+    target_link_libraries(cuems_videocomposer_unit ${VC_UNIT_EGL_LIBRARY})
+    add_test(NAME cuems_videocomposer_extended_unit_tests COMMAND cuems_videocomposer_unit)
+endif()
