@@ -130,8 +130,7 @@ UNIT_TEST(router_reorder_needs_an_existing_layer_and_an_action) {
     return true;
 }
 
-UNIT_XFAIL(router_reorder_refuses_an_unknown_action,
-           "an action outside the documented words or a number sets zorder to 0 and reports success") {
+UNIT_TEST(router_reorder_refuses_an_unknown_action) {
     Rig rig;
     VideoLayer* a = rig.addLayer("a");
     rig.send("layer/a/zorder", {"5"});

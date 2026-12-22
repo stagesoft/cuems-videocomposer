@@ -217,8 +217,7 @@ UNIT_TEST(router_duplicate_copies_properties_but_no_media) {
     return true;
 }
 
-UNIT_XFAIL(router_duplicate_copies_colour_crop_and_warp,
-           "LayerManager::duplicateLayer copies a subset: colour, crop, panorama and corners are dropped") {
+UNIT_TEST(router_duplicate_copies_colour_crop_and_warp) {
     Rig rig;
     rig.addLayer("a");
     rig.send("layer/a/brightness", {"0.5"});

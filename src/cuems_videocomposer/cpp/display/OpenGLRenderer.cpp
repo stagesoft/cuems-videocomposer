@@ -1060,7 +1060,7 @@ bool OpenGLRenderer::renderLayerFromGPU(const GPUTextureFrameBuffer& gpuFrame, c
             shader->use();
             shader->setUniform("uTexY", 0);   // Texture unit 0
             shader->setUniform("uTexUV", 1);  // Texture unit 1
-            
+            shader->setUniform("uFullRange", gpuFrame.info().fullRange ? 1 : 0);
             
         } else if (planeType == TexturePlaneType::YUV_420P && yuv420pShader_) {
             // YUV420P format (software decoded, some hardware decoders)
@@ -1085,6 +1085,7 @@ bool OpenGLRenderer::renderLayerFromGPU(const GPUTextureFrameBuffer& gpuFrame, c
             shader->setUniform("uTexY", 0);   // Texture unit 0
             shader->setUniform("uTexU", 1);   // Texture unit 1
             shader->setUniform("uTexV", 2);   // Texture unit 2
+            shader->setUniform("uFullRange", gpuFrame.info().fullRange ? 1 : 0);
             
         } else if (planeType == TexturePlaneType::HAP_Q_ALPHA && hapQAlphaShader_) {
             // HAP Q Alpha (dual texture: YCoCg color + alpha)

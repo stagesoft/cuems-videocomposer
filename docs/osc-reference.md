@@ -176,7 +176,7 @@ For the DRM backend. 🔒 = refused while a project is loaded (`/tmp/cuems.show.
 | `mode` 🔒 | `s i i [f]` output, width, height, refresh | Changes video mode | ✔ |
 | `resolution_mode` 🔒 | `[s]` `native`, `maximum`, `1080p`, `720p`, `4k` | Sets the resolution policy. No argument logs the options. | ✔ |
 | `region` 🔒 | `s i i [i i]` output, x, y, width, height | Which part of the canvas the output shows | ✔ |
-| `blend` 🔒 | `s f f f f [f]` output, left, right, top, bottom, gamma | Edge-blend widths in output pixels; gamma shapes the ramp (2.2) | ✔ |
+| `blend` 🔒 | `s f f f f [f]` output, left, right, top, bottom, gamma | Edge-blend widths in output pixels, `top`/`bottom` as seen on screen; gamma is the display's (2.2) and the ramp compensates for it | ✔ |
 | `color` 🔒 | `s s [s\|f]` output, parameter, value | Per-output colour, below | ✔ |
 | `save` | `[s]` path | Saves the display configuration | ✔ |
 | `load` 🔒 | `[s]` path | Loads a display configuration | ✔ |

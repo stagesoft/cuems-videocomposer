@@ -43,6 +43,7 @@ struct FrameInfo {
     double duration = 0.0;
     int64_t fileFrameOffset = 0;
     PixelFormat format = PixelFormat::YUV420P;
+    bool fullRange = false;  // YUV planes use 0-255 instead of video range (Y 16-235, chroma 16-240)
 };
 
 } // namespace videocomposer

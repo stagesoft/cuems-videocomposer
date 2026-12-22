@@ -27,12 +27,12 @@ server, display card or MIDI hardware.
 | `config/` | `config_` | `display.conf`, configuration file and command line |
 | `common/` | | offscreen OpenGL helper and the worked example |
 
-## Expected failures are known defects
+## Expected failures
 
-A test declared with `UNIT_XFAIL(name, "what is wrong")` keeps the correct assertion and fails today. The program
-prints each one as `EXPECTED FAILURE (reason)`; list them with `./cuems_videocomposer_unit | grep EXPECTED`. When a
-defect is fixed the run fails with `UNEXPECTED PASS`: change `UNIT_XFAIL` to `UNIT_TEST`. Some entries are behaviour
-where the code and the documentation disagree, and the decision may be to change the documentation.
+A test declared with `UNIT_XFAIL(name, "what is wrong")` keeps the correct assertion for a defect not yet fixed. The
+program prints each one as `EXPECTED FAILURE (reason)`; list them with `./cuems_videocomposer_unit | grep EXPECTED`.
+When the defect is fixed the run fails with `UNEXPECTED PASS`: change `UNIT_XFAIL` to `UNIT_TEST`. There are none at
+present: the defects these tests found first are fixed.
 
 ## Adding tests
 

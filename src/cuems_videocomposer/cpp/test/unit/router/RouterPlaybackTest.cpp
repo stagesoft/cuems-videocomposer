@@ -112,8 +112,7 @@ UNIT_TEST(router_timecode_offset_before_the_load_assumes_25_fps) {
     return true;
 }
 
-UNIT_XFAIL(router_negative_timecode_offset_keeps_its_sign,
-           "the minus of \"-00:00:10:00\" sits on the zero hours and is lost: +250 is applied") {
+UNIT_TEST(router_negative_timecode_offset_keeps_its_sign) {
     Rig rig;
     VideoLayer* a = rig.addLayer("a");
     Rig::setInput(a, std::make_unique<FakeInput>(1920, 1080, 25.0));
@@ -184,8 +183,7 @@ UNIT_TEST(router_loop_keeps_the_media_looping_at_its_end) {
     return true;
 }
 
-UNIT_XFAIL(router_loop_with_zero_passes_means_forever,
-           "\"loop 1 0\" stores a loop count of 0, so looping is switched off at the first end of file") {
+UNIT_TEST(router_loop_with_zero_passes_means_forever) {
     Rig rig;
     VideoLayer* a = rig.addLayer("a");
     Rig::setInput(a);
@@ -195,8 +193,7 @@ UNIT_XFAIL(router_loop_with_zero_passes_means_forever,
     return true;
 }
 
-UNIT_XFAIL(router_loop_without_passes_forgets_the_earlier_count,
-           "\"loop 1\" keeps the file loop count of an earlier \"loop 1 1\" and stops at the end of file") {
+UNIT_TEST(router_loop_without_passes_forgets_the_earlier_count) {
     Rig rig;
     VideoLayer* a = rig.addLayer("a");
     Rig::setInput(a);
@@ -207,8 +204,7 @@ UNIT_XFAIL(router_loop_without_passes_forgets_the_earlier_count,
     return true;
 }
 
-UNIT_XFAIL(router_loop_without_argument_does_nothing,
-           "\"loop\" with no argument is taken as \"loop 0\" instead of doing nothing (§2)") {
+UNIT_TEST(router_loop_without_argument_does_nothing) {
     Rig rig;
     VideoLayer* a = rig.addLayer("a");
     rig.send("layer/a/loop", {"1"});
