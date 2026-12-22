@@ -146,6 +146,22 @@ by the kernel, without collapsing: the same `id`, plus `mode_id` (unique even ac
 `refresh_hz` (frame rate), `field_rate_hz`, `preferred`, `physical_mm`, and `timing` (`clock_khz`, the h/v
 display/sync/total values, DRM `flags` and `type`). Configuration tools do not need it.
 
+**Naming an output for people.** Three names, each with one use:
+
+| Name | Example | Use |
+|---|---|---|
+| Internal key: (`gpu_pci`, `connector`) | `0000:00:02.0`, `HDMI-A-1` | Joins and stored references. **Never show `gpu_pci` to the operator** |
+| Canonical name: `connector` | `HDMI-A-1` | What the operator sees while the output has no alias, and beside the alias where the socket matters. Fixed |
+| Alias | `Left projector` | Chosen by the operator, free to change; shown instead of the canonical name |
+
+- The VC knows only the first two: an alias never appears in this contract, and renaming an output changes nothing
+  in the VC. CUEMS already keeps this pair in its mappings files: `<name>` is the alias and `<mapped_to>` the
+  canonical name. Use that `<name>`; do not add a second alias.
+- If a node ever has two GPUs with the same connector name, tell them apart in words (`HDMI-A-1 (GPU 2)`), not with
+  the PCI address.
+- A PCI address can change when a card is moved to another slot, and at times with a BIOS change or a new card. If
+  a stored address no longer exists and the node has one GPU, match by `connector`, so that the alias is kept.
+
 ### 2.4 `get_state`
 
 ```json
@@ -177,6 +193,9 @@ display/sync/total values, DRM `flags` and `type`). Configuration tools do not n
   connected output is not listed. Example from a node with four sections of 1920x1080 side by side and two
   monitors: `canvas` 7680x1080, `outputs` HDMI-A-1 and HDMI-A-2. `region` is `[x, y, width, height]` in canvas
   pixels; `current` is the `id` of the mode driven there (as in `get_hardware`).
+- `blend`: the edge-blend widths in output pixels. `left`, `right`, `top` and `bottom` are the edges of the picture
+  **as seen on screen**; `gamma` is the display's, and the ramp compensates for it. The `y` of `region`, in
+  contrast, counts from the bottom of the canvas.
 - `color` (with the `output_color` cap, §2.2): the output's color correction (applied to the output's
   picture before its edge-blend ramp) — the five trims as `display.conf`'s `color_*` keys take them
   (`brightness` −1…1, `contrast` 0…2, `saturation` 0…2, `hue` −180…180 degrees, `gamma` 0.1…3), and
