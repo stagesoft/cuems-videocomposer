@@ -389,6 +389,9 @@ extern bool test_Prime_FirstFollowUpdateDoesNotSeek();
 extern bool test_Prime_FailedPrimeResetsAndNextReadIsFrameZero();
 extern bool test_Prime_IndexOnlyIsNotPrimed();
 extern bool test_SoftwareDecode_ReadFrameDoesNotLeakPackets();
+extern bool test_SwsColor_MatrixOfTheClip();  // 1amfwm7pwet
+extern bool test_SwsColor_RangeOfTheClip();  // 1amfwm7pwet
+extern bool test_SwsColor_SoftwareClipShowsItsColors();  // 1amfwm7pwet
 extern bool test_DecodeQueue_GetFrameReportsReturnedFrame();
 extern bool test_ExportedSurface_ClosesOwnedFds();  // 1amfwm7gq3x
 extern bool test_ExportedSurface_LastCopyCloses();  // 1amfwm7gq3x
@@ -790,6 +793,9 @@ int main() {
     TestFramework::instance().addTest("Prime_FailedPrimeResetsAndNextReadIsFrameZero", test_Prime_FailedPrimeResetsAndNextReadIsFrameZero);
     TestFramework::instance().addTest("Prime_IndexOnlyIsNotPrimed", test_Prime_IndexOnlyIsNotPrimed);
     TestFramework::instance().addTest("SoftwareDecode_ReadFrameDoesNotLeakPackets", test_SoftwareDecode_ReadFrameDoesNotLeakPackets);
+    TestFramework::instance().addTest("SwsColor_MatrixOfTheClip", test_SwsColor_MatrixOfTheClip);
+    TestFramework::instance().addTest("SwsColor_RangeOfTheClip", test_SwsColor_RangeOfTheClip);
+    TestFramework::instance().addTest("SwsColor_SoftwareClipShowsItsColors", test_SwsColor_SoftwareClipShowsItsColors);
     TestFramework::instance().addTest("DecodeQueue_GetFrameReportsReturnedFrame", test_DecodeQueue_GetFrameReportsReturnedFrame);
     TestFramework::instance().addTest("ExportedSurface_ClosesOwnedFds", test_ExportedSurface_ClosesOwnedFds);
     TestFramework::instance().addTest("ExportedSurface_LastCopyCloses", test_ExportedSurface_LastCopyCloses);
