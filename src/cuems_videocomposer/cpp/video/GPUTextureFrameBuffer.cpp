@@ -137,6 +137,12 @@ GPUTextureFrameBuffer::GPUTextureFrameBuffer(GPUTextureFrameBuffer&& other) noex
     other.isHAP_ = false;
     other.ownsTexture_ = false;
     other.hapVariant_ = HapVariant::NONE;
+    // The storage goes with the textures: a moved-from buffer has none
+    hasStorage_ = other.hasStorage_;
+    storageWidth_ = other.storageWidth_;
+    storageHeight_ = other.storageHeight_;
+    storageFormat_ = other.storageFormat_;
+    other.hasStorage_ = false;
 }
 
 GPUTextureFrameBuffer& GPUTextureFrameBuffer::operator=(GPUTextureFrameBuffer&& other) noexcept {
@@ -168,6 +174,11 @@ GPUTextureFrameBuffer& GPUTextureFrameBuffer::operator=(GPUTextureFrameBuffer&& 
         other.isHAP_ = false;
         other.ownsTexture_ = false;
         other.hapVariant_ = HapVariant::NONE;
+        hasStorage_ = other.hasStorage_;
+        storageWidth_ = other.storageWidth_;
+        storageHeight_ = other.storageHeight_;
+        storageFormat_ = other.storageFormat_;
+        other.hasStorage_ = false;
     }
     return *this;
 }
@@ -523,6 +534,9 @@ bool GPUTextureFrameBuffer::uploadMultiPlaneData(const uint8_t* yData, const uin
             return false;
         }
         
+        // Plane rows are as wide as they are: not padded to GL's default 4 bytes
+        glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+
         // Upload Y plane
         glBindTexture(GL_TEXTURE_2D, textureIds_[0]);
         if (yStride != info_.width) {
@@ -547,6 +561,7 @@ bool GPUTextureFrameBuffer::uploadMultiPlaneData(const uint8_t* yData, const uin
             glPixelStorei(GL_UNPACK_ROW_LENGTH, 0);
         }
         
+        glPixelStorei(GL_UNPACK_ALIGNMENT, 4);
         glBindTexture(GL_TEXTURE_2D, 0);
         return checkGLError("uploadMultiPlaneData(NV12)");
         
@@ -560,6 +575,9 @@ bool GPUTextureFrameBuffer::uploadMultiPlaneData(const uint8_t* yData, const uin
         int uvWidth = info_.width / 2;
         int uvHeight = info_.height / 2;
         
+        // Plane rows are as wide as they are: not padded to GL's default 4 bytes
+        glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+
         // Upload Y plane
         glBindTexture(GL_TEXTURE_2D, textureIds_[0]);
         if (yStride != info_.width) {
@@ -593,6 +611,7 @@ bool GPUTextureFrameBuffer::uploadMultiPlaneData(const uint8_t* yData, const uin
             glPixelStorei(GL_UNPACK_ROW_LENGTH, 0);
         }
         
+        glPixelStorei(GL_UNPACK_ALIGNMENT, 4);
         glBindTexture(GL_TEXTURE_2D, 0);
         return checkGLError("uploadMultiPlaneData(YUV420P)");
     }

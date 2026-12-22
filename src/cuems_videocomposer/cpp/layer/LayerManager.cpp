@@ -291,6 +291,11 @@ bool LayerManager::duplicateLayer(int layerId, int* newLayerId) {
     newProps.scaleY = sourceProps.scaleY;
     newProps.rotation = sourceProps.rotation;
     newProps.blendMode = sourceProps.blendMode;
+    newProps.colorAdjust = sourceProps.colorAdjust;
+    newProps.crop = sourceProps.crop;
+    newProps.panoramaMode = sourceProps.panoramaMode;
+    newProps.panOffset = sourceProps.panOffset;
+    newProps.cornerDeform = sourceProps.cornerDeform;
 
     // Note: We can't duplicate the input source easily without cloning
     // This would require InputSource to support cloning

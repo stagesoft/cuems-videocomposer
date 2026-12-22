@@ -1,3 +1,7 @@
+<!-- SPDX-FileCopyrightText: 2026 Stagelab Coop SCCL -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- SPDX-FileContributor: Ion Reguera <ion@stagelab.coop> -->
+
 # CUEMS Video Composer
 
 Multi-layer video compositor for live production, playback, and timecode sync.
@@ -54,7 +58,7 @@ Example:
 cuems-videocomposer --osc 7000 --resolution 1080p --fullscreen video.mov
 ```
 
-Run `cuems-videocomposer --help` for the full list. For OSC commands and layer control, see [OSC reference](OSC_CONTROLS_SUMMARY.md) and [User guide](docs/user-guide.md).
+Run `cuems-videocomposer --help` for the full list. For OSC commands and layer control, see [OSC reference](docs/osc-reference.md) and [User guide](docs/user-guide.md).
 
 ## Building
 
@@ -85,7 +89,7 @@ NDI SDK must be available (e.g. `/opt/NDI SDK for Linux/` or `NDI_SDK_DIR`). Ful
 | [docs/README.md](docs/README.md) | Documentation index |
 | [docs/user-guide.md](docs/user-guide.md) | Usage, layers, sync, OSC, display, NDI, HAP |
 | [docs/building.md](docs/building.md) | CMake and Debian build/install |
-| [OSC_CONTROLS_SUMMARY.md](OSC_CONTROLS_SUMMARY.md) | Full OSC API reference |
+| [docs/osc-reference.md](docs/osc-reference.md) | Full OSC API reference |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Input/render flow and components |
 | [contrib/README.md](contrib/README.md) | Systemd service (cuems-commons) |
 

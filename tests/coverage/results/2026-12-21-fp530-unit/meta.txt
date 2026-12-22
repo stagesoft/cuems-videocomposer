@@ -1,0 +1,8 @@
+tag v0.1.2-16 c8d39332cb1a188ab00eca4faadfdd0000ef869f
+measured commit 8252741ca2c28b217c1691ceb15fa964a818c111 (test/coverage-0.1.2-16; program source identical to the tag)
+host controller   kernel 6.1.0-44-amd64
+cpu 4 threads, GPU 0x1002:0x15d8
+installed package cuems-videocomposer 0.1.2-16
+run 2026-12-21T18:22:27+01:00
+built in a Debian 12 container: g++ 12.2.0, cmake 3.25.1, gcovr 8.9; NDI: on (SDK 6.1.1 r143744, copied from the FP530)
+STAGE: unit only. NOT A COUNTED RUN (CRITERION.md is a draft, not approved)

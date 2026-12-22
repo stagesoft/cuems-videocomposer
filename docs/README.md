@@ -1,3 +1,7 @@
+<!-- SPDX-FileCopyrightText: 2026 Stagelab Coop SCCL -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- SPDX-FileContributor: Ion Reguera <ion@stagelab.coop> -->
+
 # CUEMS Video Composer – Documentation
 
 Index of documentation for users and developers.
@@ -7,7 +11,7 @@ Index of documentation for users and developers.
 | Document | Description |
 |----------|-------------|
 | [User guide](user-guide.md) | Starting the app, loading videos, layers, timecode sync, OSC, display, hardware decode, NDI, HAP |
-| [OSC reference](../OSC_CONTROLS_SUMMARY.md) | Full list of OSC paths and arguments |
+| [OSC reference](osc-reference.md) | Full list of OSC paths and arguments |
 | [Building and installation](building.md) | CMake build and Debian package build/install |
 | [Running as a service](../contrib/README.md) | Systemd unit for cuems-commons (DRI at boot) |
 

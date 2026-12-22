@@ -117,14 +117,15 @@ bool VirtualCanvas::configure(int width, int height) {
     // Create/recreate FBO
     if (!createFBO(width, height)) {
         LOG_ERROR << "VirtualCanvas: Failed to create FBO";
+        // The old framebuffer is gone with it: report no size
+        destroyPBOs();
+        width_ = 0;
+        height_ = 0;
         return false;
     }
     
-    // Recreate PBOs if they exist
-    if (pboInitialized_) {
-        destroyPBOs();
-        initPBOs(width, height);
-    }
+    // A pending capture is of the old canvas; the next one builds its buffers
+    destroyPBOs();
     
     width_ = width;
     height_ = height;
@@ -189,7 +190,7 @@ bool VirtualCanvas::captureRegion(int x, int y, int width, int height,
     }
     
     // Validate region
-    if (x < 0 || y < 0 || x + width > width_ || y + height > height_) {
+    if (width <= 0 || height <= 0 || x < 0 || y < 0 || x + width > width_ || y + height > height_) {
         LOG_ERROR << "VirtualCanvas: Capture region out of bounds";
         return false;
     }
@@ -206,39 +207,78 @@ bool VirtualCanvas::captureRegion(int x, int y, int width, int height,
     return true;
 }
 
-void VirtualCanvas::startAsyncCapture() {
+void VirtualCanvas::startAsyncCapture(int width, int height) {
     if (!initialized_ || fbo_ == 0) {
         LOG_ERROR << "VirtualCanvas: Cannot start async capture - not configured";
         return;
     }
     
+    if (width <= 0 || height <= 0) {
+        width = width_;
+        height = height_;
+    }
+    
+    // A change of capture size drops the frames of the old size
+    if (pboInitialized_ && (width != asyncCaptureWidth_ || height != asyncCaptureHeight_)) {
+        destroyPBOs();
+    }
+    
     // Initialize PBOs if needed
     if (!pboInitialized_) {
-        if (!initPBOs(width_, height_)) {
+        GLint maxSize = 0;
+        glGetIntegerv(GL_MAX_RENDERBUFFER_SIZE, &maxSize);
+        if (width > maxSize || height > maxSize) {
+            LOG_ERROR << "VirtualCanvas: Capture size " << width << "x" << height << " over the GPU's "
+                      << maxSize;
+            return;
+        }
+        if (!initPBOs(width, height)) {
             LOG_ERROR << "VirtualCanvas: Failed to initialize PBOs for async capture";
             return;
         }
+        asyncCaptureWidth_ = width;
+        asyncCaptureHeight_ = height;
+    }
+    
+    // Another size than the canvas: scale into a framebuffer of that size and read from there
+    GLuint source = fbo_;
+    if (width != width_ || height != height_) {
+        GLint drawBefore = 0;
+        glGetIntegerv(GL_DRAW_FRAMEBUFFER_BINDING, &drawBefore);
+        if (scaleFbo_ == 0) {
+            glGenRenderbuffers(1, &scaleRbo_);
+            glBindRenderbuffer(GL_RENDERBUFFER, scaleRbo_);
+            glRenderbufferStorage(GL_RENDERBUFFER, GL_RGBA8, width, height);
+            glBindRenderbuffer(GL_RENDERBUFFER, 0);
+            glGenFramebuffers(1, &scaleFbo_);
+            glBindFramebuffer(GL_DRAW_FRAMEBUFFER, scaleFbo_);
+            glFramebufferRenderbuffer(GL_DRAW_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_RENDERBUFFER, scaleRbo_);
+        }
+        glBindFramebuffer(GL_READ_FRAMEBUFFER, fbo_);
+        glBindFramebuffer(GL_DRAW_FRAMEBUFFER, scaleFbo_);
+        glBlitFramebuffer(0, 0, width_, height_, 0, 0, width, height, GL_COLOR_BUFFER_BIT, GL_LINEAR);
+        glBindFramebuffer(GL_DRAW_FRAMEBUFFER, static_cast<GLuint>(drawBefore));
+        source = scaleFbo_;
     }
     
     // Swap PBO index
     currentPbo_ = (currentPbo_ + 1) % 2;
     
     // Bind FBO for reading
-    glBindFramebuffer(GL_READ_FRAMEBUFFER, fbo_);
+    glBindFramebuffer(GL_READ_FRAMEBUFFER, source);
     
     // Bind PBO for pixel pack
     glBindBuffer(GL_PIXEL_PACK_BUFFER, pbo_[currentPbo_]);
     
     // Start async read (returns immediately)
-    glReadPixels(0, 0, width_, height_, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
+    glReadPixels(0, 0, width, height, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
     
     // Unbind
     glBindBuffer(GL_PIXEL_PACK_BUFFER, 0);
     glBindFramebuffer(GL_READ_FRAMEBUFFER, 0);
     
+    pboFilled_[currentPbo_] = true;
     asyncCaptureInProgress_ = true;
-    asyncCaptureWidth_ = width_;
-    asyncCaptureHeight_ = height_;
 }
 
 bool VirtualCanvas::isAsyncCaptureReady() const {
@@ -249,6 +289,9 @@ bool VirtualCanvas::isAsyncCaptureReady() const {
     // Check if the previous PBO transfer is complete
     // (We read from the previous PBO while the current one is being filled)
     int prevPbo = (currentPbo_ + 1) % 2;
+    if (!pboFilled_[prevPbo]) {
+        return false;  // only one capture has been started
+    }
     
     glBindBuffer(GL_PIXEL_PACK_BUFFER, pbo_[prevPbo]);
     
@@ -277,6 +320,9 @@ bool VirtualCanvas::getAsyncCaptureResult(void* buffer, size_t bufferSize) {
     
     // Read from the previous PBO (double-buffering)
     int prevPbo = (currentPbo_ + 1) % 2;
+    if (!pboFilled_[prevPbo]) {
+        return false;
+    }
     
     glBindBuffer(GL_PIXEL_PACK_BUFFER, pbo_[prevPbo]);
     
@@ -397,6 +443,14 @@ void VirtualCanvas::destroyPBOs() {
     
     pboInitialized_ = false;
     asyncCaptureInProgress_ = false;
+    pboFilled_[0] = pboFilled_[1] = false;
+    
+    if (scaleFbo_ != 0) {
+        glDeleteFramebuffers(1, &scaleFbo_);
+        glDeleteRenderbuffers(1, &scaleRbo_);
+        scaleFbo_ = 0;
+        scaleRbo_ = 0;
+    }
 }
 
 } // namespace videocomposer
