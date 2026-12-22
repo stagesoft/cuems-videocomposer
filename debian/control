@@ -32,7 +32,9 @@ Build-Depends: debhelper (>= 13),
                libva-dev,
                libegl1-mesa-dev,
                libgbm-dev,
-               liblo-dev
+               liblo-dev,
+               libnng-dev,
+               nlohmann-json3-dev
 Standards-Version: 4.6.0
 Homepage: https://github.com/cuems/cuems-videocomposer
 Vcs-Browser: https://github.com/cuems/cuems-videocomposer
