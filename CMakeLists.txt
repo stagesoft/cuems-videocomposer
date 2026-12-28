@@ -1101,6 +1101,7 @@ if(BUILD_TESTS)
         src/cuems_videocomposer/cpp/test/TestDiskReserve.cpp
         src/cuems_videocomposer/cpp/test/TestSoftwareReserve.cpp
         src/cuems_videocomposer/cpp/test/TestDecodeJump.cpp
+        src/cuems_videocomposer/cpp/test/TestVariableRate.cpp
     )
     
     # C++ implementation files needed by tests

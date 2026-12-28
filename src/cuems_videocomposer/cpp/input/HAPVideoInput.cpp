@@ -20,6 +20,7 @@
  */
 
 #include "HAPVideoInput.h"
+#include "PictureTimes.h"
 #include "AsyncWaitPolicy.h"
 #include "../../ffcompat.h"
 #include "../utils/CLegacyBridge.h"
@@ -224,6 +225,10 @@ bool HAPVideoInput::open(const std::string& source) {
     // This makes file opening instant instead of scanning the entire file
     frameCount_ = frameInfo_.totalFrames;
     scanComplete_ = true;
+    const std::vector<int64_t> times = picturetimes::listed(formatCtx_, videoStream_);
+    if (framerate > 0 && !picturetimes::constant(times, avStream->time_base, framerate)) {
+        LOG_WARNING << "variable frame rate: not supported in HAP, it will run ahead: " << source;
+    }
     LOG_INFO << "HAP: Ready for playback (" << frameCount_ << " frames, no indexing needed - all keyframes)";
 
     ready_ = true;

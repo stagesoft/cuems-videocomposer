@@ -199,6 +199,9 @@ public:
     int64_t demuxSeekCount() const { return demuxSeeks_; }
 
 #ifdef CUEMS_VC_TESTING
+    // The time of the picture that readFrame() gave last, in the stream's time base.
+    int64_t shownPtsForTesting() const { return lastDecodedPTS_; }
+
     // Test seam: the next primeSoftwareDecode() (any instance) runs its decode
     // and then reports it failed, leaving the state a real failure leaves.
     static void failNextPrimeForTesting();
@@ -303,6 +306,7 @@ private:
     AVCodecParameters* streamCodecParams() const;
     bool indexFrames();
     bool isIntraFrameCodec() const;  // Check if codec is intra-frame only (all keyframes)
+    void mapIndexToMoments();        // Variable rate: entry n of the index is the picture of moment n (1amfwm7qc44)
     void setupDirectSeekMode();      // Setup direct seek mode for intra-frame codecs
     bool seekToFrame(int64_t frameNumber);
     bool seekByTimestamp(int64_t frameNumber);
@@ -365,6 +369,9 @@ private:
     bool scanComplete_;
     bool byteSeek_;
     bool noIndex_;
+    bool variableRate_ = false;     // the file has holes, and frameIndex_ was mapped to moments
+    bool repeatsPictures_ = false;  // entries of frameIndex_ that follow each other can be the same picture
+    bool loggedPictureMissing_ = false;
 
     // Video properties
     FrameInfo frameInfo_;
