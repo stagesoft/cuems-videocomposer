@@ -280,9 +280,6 @@ bool VideoFileInput::open(const std::string& source) {
             saveCachedIndex();
         }
 
-        // After the save: the index on disk stays one entry for each packet.
-        mapIndexToMoments();
-
         // If indexing completed, use indexed frame count if available
         if (frameCount_ > 0 && frameInfo_.totalFrames == 0) {
             frameInfo_.totalFrames = frameCount_;
@@ -413,6 +410,8 @@ bool VideoFileInput::open(const std::string& source) {
         }
     }
 
+    // After saveCachedIndex(): the index on disk stays one entry for each packet.
+    if (!noIndex_) mapIndexToMoments();
     if (variableRate_ && !asyncDecodeQueue_) {   // the queue says it for itself, at its first hole
         LOG_INFO << "variable frame rate: shown by time: " << source;
     }
@@ -1139,6 +1138,10 @@ void VideoFileInput::mapIndexToMoments() {
     };
     const int64_t total = std::max(frameInfo_.totalFrames, numberOf(times.size() - 1) + 1);
     if (constant && total == static_cast<int64_t>(times.size())) {
+        return;
+    }
+    if (useAsyncDecode_) {   // the queue finds the pictures by itself, only the length is needed
+        frameInfo_.totalFrames = total;
         return;
     }
     // A nominal rate can be absurd (90000 when FFmpeg finds none), and this list

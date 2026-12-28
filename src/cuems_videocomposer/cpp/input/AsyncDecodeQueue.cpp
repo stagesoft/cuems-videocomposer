@@ -26,6 +26,7 @@
  */
 
 #include "AsyncDecodeQueue.h"
+#include "PictureTimes.h"
 #include "../guard/SaturationSignals.h"
 #include "../utils/ExitReporter.h"
 #include "../utils/Logger.h"
@@ -121,7 +122,7 @@ bool AsyncDecodeQueue::open(const std::string& filename, AVBufferRef* hwDeviceCt
     seeks_ = 0;
     previous_ = -1;
     noteLanding(0);
-    variable_ = false;
+    variable_ = loggedHole_ = false;
 
     // Open format context
     formatCtx_ = nullptr;
@@ -292,6 +293,10 @@ bool AsyncDecodeQueue::open(const std::string& filename, AVBufferRef* hwDeviceCt
         frameRateQ_ = {25, 1};
         framerate_ = 25.0;
     }
+    // The list has decode times here; those have the same holes. For a container
+    // without a whole list, the first hole that is decoded tells.
+    const std::vector<int64_t> listed = picturetimes::listed(formatCtx_, videoStream_);
+    variable_ = !listed.empty() && !picturetimes::constant(listed, stream->time_base, framerate_);
     
     // Calculate frame count
     if (stream->nb_frames > 0) {
@@ -424,7 +429,9 @@ const AsyncDecodeQueue::QueuedFrame* AsyncDecodeQueue::find(int64_t frameNumber)
     const int64_t tf = totalFrames_.load();
     if (tf > 0) {
         for (const auto& qf : frameQueue_) {
-            if (qf.answers(tf + frameNumber)) return &qf;
+            // Only a picture of the next pass: the last one of the file answers
+            // for every number after it when there is no loop.
+            if (qf.from >= tf && qf.answers(tf + frameNumber)) return &qf;
         }
     }
     return nullptr;
@@ -1194,8 +1201,8 @@ void AsyncDecodeQueue::insertSorted(QueuedFrame&& qf) {
         for (auto& e : frameQueue_) {
             if (e.frameNumber == previous_) e.until = qf.from - 1;
         }
-        if (!variable_ && qf.from > previous_ + 1) {
-            variable_ = true;
+        if (!loggedHole_ && qf.from > previous_ + 1) {
+            variable_ = loggedHole_ = true;
             LOG_INFO << "variable frame rate: shown by time: " << filename_ << " (no picture for "
                      << (qf.from - previous_ - 1) << " numbers of " << framerate_ << " fps, after " << previous_ << ")";
         }

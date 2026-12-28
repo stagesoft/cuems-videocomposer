@@ -306,6 +306,7 @@ public:
     std::pair<int, int> forwardJumpsForTesting() const { return {forwardJumps_.load(), decodedOn_.load()}; }
     /** Seeks of the file since open(): asked for, or made by the queue itself. A loop makes none. */
     int seeksForTesting() const { return seeks_.load(); }
+    bool variableForTesting() const { return variable_; }   // with the decode thread at rest
 #endif
 
     /**
@@ -472,7 +473,8 @@ private:
     int64_t landedDts_ = AV_NOPTS_VALUE;   // its decode time, when it is a keyframe
     int64_t landedBefore_ = INT64_MAX;     // where landedLate() went back to; each time it must be earlier
     bool atStart_ = true;                  // that seek went to the start of the file
-    bool variable_ = false;                // a hole was seen: this file is of variable rate
+    bool variable_ = false;                // this file is of variable rate: from its list at open, or a hole was seen
+    bool loggedHole_ = false;
 
     // The decode thread's export of a frame it is about to queue (1amfwm7gq3x).
     // Outside queueMutex_. Null when not exported.

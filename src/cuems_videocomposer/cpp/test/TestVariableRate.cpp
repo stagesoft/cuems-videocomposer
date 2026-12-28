@@ -226,7 +226,7 @@ REGISTER_TEST(VariableRate_TheQueueShowsByTime) {
         AsyncDecodeQueue q;
         if (!q.open(path)) return false;
         for (const Run& run : runs(truth)) {
-            q.setLoopMode(run.loop, run.loop ? truth.total : 0);
+            q.setLoopMode(run.loop, truth.total);   // the total also without the loop, as the layer does
             const int seeks = q.seeksForTesting();
             int jumps = 1;
             q.seek(run.ask[0]);
@@ -262,6 +262,11 @@ REGISTER_TEST(VariableRate_TheQueueShowsByTime) {
                 return false;
             }
         }
+        q.close();
+        if (q.variableForTesting() == truth.constant()) {   // a jump is not a hole
+            std::cerr << name << ": number of holes: the queue takes it for " << (truth.constant() ? "variable" : "constant") << "\n";
+            return false;
+        }
         return true;
     });
 }
@@ -296,6 +301,50 @@ REGISTER_TEST(VariableRate_TheQueueLoopsAfterTheEnd) {
     TEST_ASSERT(q.getNewestFrame() >= truth.total);
     for (int64_t n = 0; n < 20; ++n) TEST_ASSERT(shows(q, truth, n));
     return true;
+}
+
+// Played to the end without a loop, and then an earlier number is asked for
+// before the seek: the last picture is not the one of that number.
+REGISTER_TEST(VariableRate_TheLastPictureIsNotAnEarlierOne) {
+    NEED_CLIPS();
+    for (const char* name : {"/constant-h264.mp4", "/end-h264.mp4", "/hole-h264.mp4"}) {
+        const std::string path = Clips::get().dir + name;
+        const Truth truth(path);
+        AsyncDecodeQueue q;
+        TEST_ASSERT(q.open(path));
+        q.setLoopMode(false, truth.total);
+        for (int64_t n = 0; n < truth.total; ++n) TEST_ASSERT(shows(q, truth, n));
+        TEST_ASSERT(shows(q, truth, truth.total + 50));   // the end is in, it stays
+        for (int64_t n : {0, 40}) {
+            TEST_ASSERT_FALSE(q.hasFrame(n));
+            int64_t got = -1;
+            AVFrame* f = q.getFrame(n, got, 0);
+            TEST_ASSERT(got != n || (f && f->best_effort_timestamp == truth.at(n)));
+        }
+    }
+    return true;
+}
+
+// The first thing asked of a file just opened is a moment in a hole, right
+// before a keyframe: that keyframe is not the answer.
+REGISTER_TEST(VariableRate_TheFirstJumpIntoAHole) {
+    NEED_CLIPS();
+    return everyClip([](const std::string& name) {
+        const std::string path = Clips::get().dir + "/" + name;
+        const Truth truth(path);
+        if (truth.constant() || truth.rate > 100 || name.find(".mp4") == std::string::npos) return true;
+        for (int64_t n = 1; n + 1 < truth.total; ++n) {
+            if (truth.at(n) != truth.at(n - 1) || truth.at(n) == truth.at(n + 1)) continue;   // the last number of a hole
+            AsyncDecodeQueue q;
+            if (!q.open(path)) return false;
+            q.seek(n);
+            int64_t shown = -1;
+            if (shows(q, truth, n, &shown)) continue;
+            std::cerr << name << ": number " << n << " gave " << shown << ", not " << truth.at(n) << "\n";
+            return false;
+        }
+        return true;
+    });
 }
 
 // A file that does not start at 0 s has real numbers past the end of the loop.
