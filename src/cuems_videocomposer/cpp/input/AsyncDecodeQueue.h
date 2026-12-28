@@ -26,6 +26,7 @@
 #include "../video/GPUTextureFrameBuffer.h"
 #include "../hwdec/ExportedSurface.h"
 #include "DiskReserveLog.h"
+#include "KeyframeIndex.h"
 #include "PacketReserve.h"
 #include <string>
 #include <memory>
@@ -301,6 +302,8 @@ public:
     void setReserveOptions(const PacketReserve::Options& o) { reserveOptions_ = o; }
 #ifdef CUEMS_VC_TESTING
     PacketReserve::Stats reserveStatsForTesting() const { return reserve_.stats(); }
+    /** Behind by more than FORWARD_JUMP_THRESHOLD: times it jumped, and times it went on decoding. Since open(). */
+    std::pair<int, int> forwardJumpsForTesting() const { return {forwardJumps_.load(), decodedOn_.load()}; }
 #endif
 
     /**
@@ -546,8 +549,12 @@ private:
     // clear the queue and seek forward instead of chewing through the backlog
     // sequentially while the renderer shows stale frames. Guards against
     // CPU stalls / GPU contention. Does NOT fire at the loop boundary
-    // (handled by the backward-jump path — target wraps LOW there).
+    // (handled by the backward-jump path — target wraps LOW there), nor when
+    // the jump would not gain more than this many frames (keyframes_).
     static constexpr int64_t FORWARD_JUMP_THRESHOLD = 15;
+    KeyframeIndex keyframes_;            // written by open() before the thread starts, then read only
+    std::atomic<int> forwardJumps_{0};
+    std::atomic<int> decodedOn_{0};
     std::deque<QueuedFrame> frameQueue_;
     mutable std::mutex queueMutex_;
     std::condition_variable queueCond_;
@@ -560,7 +567,8 @@ private:
     std::atomic<bool> seekRequested_{false};
     std::atomic<int64_t> seekTarget_{0};
     // Post-seek catch-up goal: set to the requested target whenever the
-    // worker processes a seek, cleared once lastDecodedFrame_ catches up.
+    // worker processes a seek, cleared once lastDecodedFrame_ catches up. Set
+    // too when a jump would not gain: the decoder goes on to the target.
     // While >=0, the forward-jump check is suppressed so the decoder can
     // walk from the keyframe-≤-target landing point up to the target
     // without re-triggering clear+seek on every iteration.

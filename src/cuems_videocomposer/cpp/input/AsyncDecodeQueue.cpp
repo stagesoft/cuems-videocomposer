@@ -116,6 +116,8 @@ bool AsyncDecodeQueue::open(const std::string& filename, AVBufferRef* hwDeviceCt
     seekTarget_ = 0;
     loopMode_ = false;
     totalFrames_ = 0;
+    forwardJumps_ = 0;
+    decodedOn_ = 0;
 
     // Open format context
     formatCtx_ = nullptr;
@@ -296,6 +298,8 @@ bool AsyncDecodeQueue::open(const std::string& filename, AVBufferRef* hwDeviceCt
         frameCount_ = 0;
     }
     
+    keyframes_ = KeyframeIndex::read(formatCtx_, videoStream_, filename, framerate_);
+
     // From here on the file belongs to the reserve: nothing else may touch it.
     AVFormatContext* file = formatCtx_;
     if (!reserve_.open(file, videoStream_, [file]() mutable { avformat_close_input(&file); },
@@ -626,6 +630,7 @@ void AsyncDecodeQueue::decodeThreadFunc() {
                             }
                         }
                         virtualOffset_ = 0;
+                        seekGoal_ = -1;   // a goal of the last pass means nothing in this one
                         if (!frameQueue_.empty()) {
                             lastDecodedFrame_ = frameQueue_.back().frameNumber;
                         } else {
@@ -685,14 +690,24 @@ void AsyncDecodeQueue::decodeThreadFunc() {
                 virtualOffset_.load() == 0 &&
                 !inPostSeekCatchUp &&
                 current > lastDecodedFrame_.load() + FORWARD_JUMP_THRESHOLD) {
-                LOG_INFO << "AsyncDecodeQueue: Forward jump detected (target=" << current
-                         << ", lastDecoded=" << lastDecodedFrame_.load() << ") - clearing and seeking";
-                frameQueue_.clear();
-                seekTarget_ = current;
-                seekRequested_ = true;
-                lastDecodedFrame_ = -1;
-                eofReached_ = false;
-                continue;
+                if (keyframes_.jumpGains(lastDecodedFrame_.load(), current, FORWARD_JUMP_THRESHOLD)) {
+                    LOG_INFO << "AsyncDecodeQueue: Forward jump detected (target=" << current
+                             << ", lastDecoded=" << lastDecodedFrame_.load() << ") - clearing and seeking";
+                    ++forwardJumps_;
+                    frameQueue_.clear();
+                    seekTarget_ = current;
+                    seekRequested_ = true;
+                    lastDecodedFrame_ = -1;
+                    eofReached_ = false;
+                    continue;
+                }
+                // The last keyframe before the target is behind us, or hardly
+                // ahead: a jump would lose frames we have (1amfwm7q13a). Go on
+                // decoding, and look again once this target is reached.
+                LOG_INFO << "AsyncDecodeQueue: behind (target=" << current << ", lastDecoded="
+                         << lastDecodedFrame_.load() << "), no keyframe to gain by - decoding on";
+                ++decodedOn_;
+                seekGoal_ = current;
             }
         }
         
