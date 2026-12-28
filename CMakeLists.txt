@@ -1099,6 +1099,7 @@ if(BUILD_TESTS)
         src/cuems_videocomposer/cpp/test/TestAsyncQueueExport.cpp
         src/cuems_videocomposer/cpp/test/TestPacketReserve.cpp
         src/cuems_videocomposer/cpp/test/TestDiskReserve.cpp
+        src/cuems_videocomposer/cpp/test/TestSoftwareReserve.cpp
         src/cuems_videocomposer/cpp/test/TestDecodeJump.cpp
     )
     

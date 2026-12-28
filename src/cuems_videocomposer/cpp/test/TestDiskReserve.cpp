@@ -171,6 +171,26 @@ bool playsOnWithTheDiskStopped(int64_t period) {
     return true;
 }
 
+// AC2 d): 1 and 20 frames on, and over keyframes, with the disk stopped.
+template <typename Decoder>
+bool skipsWithTheDiskStopped() {
+    auto disk = std::make_shared<Disk>();
+    Decoder d;
+    d.d.setReserveOptions(reserve(3.0, disk));
+    TEST_ASSERT(d.open());
+    TEST_ASSERT_EQ(d.frame(0, 3000).number, 0);
+    TEST_ASSERT(waitFor([&] { return d.d.reserveStatsForTesting().idle; }));
+    disk->stop(true);
+    const int seeks = disk->seeks;
+    bool all = true;
+    for (int64_t n : {2, 22, 42, 95, 97}) all = all && d.frame(n, 1000).number == n;
+    const int seeksNow = disk->seeks;
+    disk->stop(false);
+    TEST_ASSERT(all);
+    TEST_ASSERT_EQ(seeksNow, seeks);
+    return true;
+}
+
 // AC2 e): close() while the decoder waits for the disk, in a read and in a seek.
 template <typename Decoder>
 bool closeDoesNotWait() {
@@ -217,6 +237,9 @@ REGISTER_TEST(DiskReserve_QueuePlaysTheSame) { NEED_CLIPS(); return playsTheSame
 REGISTER_TEST(DiskReserve_HapPlaysTheSame) { NEED_CLIPS(); return playsTheSame<Hap>(); }
 REGISTER_TEST(DiskReserve_QueuePlaysOnWithTheDiskStopped) { NEED_CLIPS(); return playsOnWithTheDiskStopped<Queue>(FRAMES) && playsOnWithTheDiskStopped<Queue>(FRAMES - 30); }
 REGISTER_TEST(DiskReserve_HapPlaysOnWithTheDiskStopped) { NEED_CLIPS(); return playsOnWithTheDiskStopped<Hap>(FRAMES) && playsOnWithTheDiskStopped<Hap>(FRAMES - 30); }
+
+REGISTER_TEST(DiskReserve_QueueSkipsWithTheDiskStopped) { NEED_CLIPS(); return skipsWithTheDiskStopped<Queue>(); }
+REGISTER_TEST(DiskReserve_HapSkipsWithTheDiskStopped) { NEED_CLIPS(); return skipsWithTheDiskStopped<Hap>(); }
 
 // The start of the next pass is decoded while the last frames are on screen,
 // so frame 0 is there at the wrap without any wait. Before 1amfwm7q13a the
