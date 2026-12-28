@@ -24,16 +24,14 @@
 // Clips are made with the ffmpeg CLI; skipped without it.
 
 #include "TestFramework.h"
+#include "ReserveTestDisk.h"
 #include "../input/PacketReserve.h"
 #include <atomic>
 #include <chrono>
-#include <condition_variable>
 #include <cstdlib>
-#include <dirent.h>
 #include <iostream>
 #include <map>
 #include <memory>
-#include <mutex>
 #include <random>
 #include <string>
 #include <thread>
@@ -47,30 +45,9 @@ extern "C" {
 
 using namespace videocomposer;
 using namespace videocomposer::test;
-using Clock = std::chrono::steady_clock;
+using namespace videocomposer::reservetest;
 
 namespace {
-
-double msSince(Clock::time_point t) { return std::chrono::duration<double, std::milli>(Clock::now() - t).count(); }
-
-template <typename F>
-bool waitFor(F f, int ms = 10000) {
-    const auto t = Clock::now();
-    while (!f()) {
-        if (msSince(t) > ms) return false;
-        std::this_thread::sleep_for(std::chrono::milliseconds(1));
-    }
-    return true;
-}
-
-int openFiles() {
-    int n = 0;
-    if (DIR* d = opendir("/proc/self/fd")) {
-        while (readdir(d)) ++n;
-        closedir(d);
-    }
-    return n;
-}
 
 // One directory of clips for the whole run.
 class Clips {
@@ -146,38 +123,6 @@ std::vector<Pkt> plainRead(const std::string& path) {
     av_packet_free(&p);
     return all;
 }
-
-// The disk: can be stopped, or made to fail.
-struct Disk {
-    std::mutex m;
-    std::condition_variable cv;
-    bool stopped = false;
-    std::atomic<int> reads{0}, seeks{0}, waiting{0}, waitingSeek{0};
-    std::atomic<bool> failing{false};
-
-    void stop(bool s) {
-        { std::lock_guard<std::mutex> l(m); stopped = s; }
-        cv.notify_all();
-    }
-    void pass(std::atomic<int>& w) {
-        std::unique_lock<std::mutex> l(m);
-        ++w;
-        cv.wait(l, [this] { return !stopped; });
-        --w;
-    }
-    PacketReserve::Io io() {
-        return {[this](AVFormatContext* c, AVPacket* p) {
-                    ++reads;
-                    pass(waiting);
-                    return failing ? AVERROR(EIO) : av_read_frame(c, p);
-                },
-                [this](AVFormatContext* c, int s, int64_t t, int f) {
-                    ++seeks;
-                    pass(waitingSeek);
-                    return av_seek_frame(c, s, t, f);
-                }};
-    }
-};
 
 struct Reserved {
     std::shared_ptr<Disk> disk = std::make_shared<Disk>();

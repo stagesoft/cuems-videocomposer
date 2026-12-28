@@ -296,6 +296,20 @@ bool AsyncDecodeQueue::open(const std::string& filename, AVBufferRef* hwDeviceCt
         frameCount_ = 0;
     }
     
+    // From here on the file belongs to the reserve: nothing else may touch it.
+    AVFormatContext* file = formatCtx_;
+    if (!reserve_.open(file, videoStream_, [file]() mutable { avformat_close_input(&file); },
+                       reserveOptions_ ? *reserveOptions_ : PacketReserve::defaultOptions())) {
+        LOG_ERROR << "AsyncDecodeQueue: Failed to set up reading of " << filename;
+        av_frame_free(&decodeFrame_);
+        avcodec_free_context(&codecCtx_);
+        avformat_close_input(&formatCtx_);
+        lastOpenFailure_ = OpenFailure::INTERNAL;
+        return false;
+    }
+    formatCtx_ = nullptr;
+    reserveLog_.reset();
+
     ready_ = true;
 
     // Join the live-decoder census (F1). Paired with close() through ready_,
@@ -330,6 +344,7 @@ void AsyncDecodeQueue::close() {
     // Stop decode thread
     if (decodeThread_) {
         threadStop_ = true;
+        reserve_.abort();   // it may be waiting for the disk, and this is the render thread
         queueCond_.notify_all();
         seekCond_.notify_all();
         if (decodeThread_->joinable()) {
@@ -364,9 +379,7 @@ void AsyncDecodeQueue::close() {
         avcodec_free_context(&codecCtx_);
     }
     
-    if (formatCtx_) {
-        avformat_close_input(&formatCtx_);
-    }
+    reserve_.close();   // closes the file, when the read in progress returns
     
     ready_ = false;
 }
@@ -518,6 +531,7 @@ void AsyncDecodeQueue::setTargetFrame(int64_t frameNumber) {
 void AsyncDecodeQueue::setLoopMode(bool loop, int64_t totalFrames) {
     loopMode_ = loop;
     totalFrames_ = totalFrames;
+    reserve_.setLoop(loop);
     if (loop) {
         eofReached_ = false;  // Entering loop mode: resume decode if at EOF
     } else {
@@ -546,13 +560,15 @@ void AsyncDecodeQueue::decodeThreadFunc() {
     LOG_INFO << "AsyncDecodeQueue: Decode thread started";
     
     while (!threadStop_) {
+        reserveLog_.tick(reserve_, filename_);
+
         // Check for seek request
         if (seekRequested_) {
             seekRequested_ = false;
             eofReached_ = false;  // New seek clears EOF state
             int64_t seekFrame = seekTarget_.load();
             
-            if (!seekInternal(seekFrame)) {
+            if (!seekInternal(seekFrame) && !threadStop_) {
                 LOG_WARNING << "AsyncDecodeQueue: Seek to frame " << seekFrame << " failed";
             }
 
@@ -711,12 +727,12 @@ void AsyncDecodeQueue::decodeThreadFunc() {
         }
 
         if (shouldDecode && !threadStop_) {
-            if (!decodeNextFrame()) {
+            if (!decodeNextFrame() && !threadStop_) {
                 // Decode failed or EOF - wait a bit
                 std::unique_lock<std::mutex> lock(queueMutex_);
                 queueCond_.wait_for(lock, std::chrono::milliseconds(10));
             }
-        } else {
+        } else if (!threadStop_) {
             // Nothing to do - wait for signal
             std::unique_lock<std::mutex> lock(queueMutex_);
             queueCond_.wait_for(lock, std::chrono::milliseconds(5));
@@ -859,7 +875,7 @@ bool AsyncDecodeQueue::decodeNextFrame() {
         }
         
         // Read next packet
-        ret = av_read_frame(formatCtx_, packet);
+        ret = reserve_.readPacket(packet);
         if (ret < 0) {
             if (ret == AVERROR_EOF) {
                 // Drain remaining frames from the codec's B-frame reorder buffer.
@@ -926,8 +942,8 @@ bool AsyncDecodeQueue::decodeNextFrame() {
 
                 if (loopMode_ && totalFrames_ > 0) {
                     // Loop mode: seek to start and pre-buffer frames with virtual numbers
-                    if (formatCtx_->pb) formatCtx_->pb->eof_reached = 0;
-                    av_seek_frame(formatCtx_, videoStream_, 0, AVSEEK_FLAG_BACKWARD);
+                    // With a reserve the start is in hand already.
+                    reserve_.seek(0, AVSEEK_FLAG_BACKWARD, videoStream_);
                     lastDecodedFrame_ = -1;
                     virtualOffset_ = totalFrames_.load();
                     LOG_INFO << "AsyncDecodeQueue: EOF in loop mode, pre-buffering start frames (virtualOffset="
@@ -941,6 +957,10 @@ bool AsyncDecodeQueue::decodeNextFrame() {
                     av_packet_free(&packet);
                     return false;
                 }
+            } else if (ret == AVERROR_EXIT) {
+                // close() is waiting for this thread: not a fault of the file.
+                av_packet_free(&packet);
+                return false;
             } else {
                 recordDecodeError(ret, "av_read_frame");
                 av_packet_free(&packet);
@@ -1234,7 +1254,7 @@ std::shared_ptr<const ExportedSurface> AsyncDecodeQueue::exportVaapi(const AVFra
 }
 
 bool AsyncDecodeQueue::seekInternal(int64_t frameNumber) {
-    if (!formatCtx_ || videoStream_ < 0) {
+    if (!reserve_.isOpen() || videoStream_ < 0) {
         return false;
     }
     
@@ -1242,16 +1262,12 @@ bool AsyncDecodeQueue::seekInternal(int64_t frameNumber) {
     int64_t timestamp = av_rescale_q(frameNumber, av_inv_q(frameRateQ_), timeBase_);
     
     // Seek with BACKWARD flag to ensure we land at or before the target
-    int ret = av_seek_frame(formatCtx_, videoStream_, timestamp, AVSEEK_FLAG_BACKWARD);
-    if (ret < 0) {
+    // (PacketReserve::seek also clears the AVIO EOF flag, which some demuxers
+    // leave set: av_read_frame() would keep returning AVERROR_EOF.)
+    int ret = reserve_.seek(timestamp, AVSEEK_FLAG_BACKWARD, videoStream_);
+    if (ret < 0 && ret != AVERROR_EXIT) {
         // Try seeking by byte position or other method
-        ret = av_seek_frame(formatCtx_, -1, timestamp * AV_TIME_BASE / av_q2d(timeBase_), AVSEEK_FLAG_BACKWARD);
-    }
-    
-    // Clear AVIO EOF flag — some demuxers (MOV/MP4) don't reset it after seek,
-    // causing av_read_frame() to keep returning AVERROR_EOF even though the seek succeeded.
-    if (ret >= 0 && formatCtx_->pb) {
-        formatCtx_->pb->eof_reached = 0;
+        ret = reserve_.seek(timestamp * AV_TIME_BASE / av_q2d(timeBase_), AVSEEK_FLAG_BACKWARD, -1);
     }
     
     return ret >= 0;

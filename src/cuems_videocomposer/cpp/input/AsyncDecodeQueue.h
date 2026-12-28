@@ -25,8 +25,11 @@
 #include "../video/FrameBuffer.h"
 #include "../video/GPUTextureFrameBuffer.h"
 #include "../hwdec/ExportedSurface.h"
+#include "DiskReserveLog.h"
+#include "PacketReserve.h"
 #include <string>
 #include <memory>
+#include <optional>
 #include <thread>
 #include <mutex>
 #include <condition_variable>
@@ -291,6 +294,16 @@ public:
 #endif
 
     /**
+     * How the file is read ahead (1amfwm7q13a), in place of
+     * PacketReserve::defaultOptions(). Set it before open(); kept across
+     * reopens. Tests use it to stop the disk.
+     */
+    void setReserveOptions(const PacketReserve::Options& o) { reserveOptions_ = o; }
+#ifdef CUEMS_VC_TESTING
+    PacketReserve::Stats reserveStatsForTesting() const { return reserve_.stats(); }
+#endif
+
+    /**
      * Seek to a new position (flushes queue)
      * @param frameNumber Target frame number
      */
@@ -454,7 +467,12 @@ private:
     bool seekInternal(int64_t frameNumber);
     
     // FFmpeg objects (owned by decode thread)
+    // The file while open() looks at it. Then reserve_ owns it, and every read
+    // and seek goes through reserve_ (1amfwm7q13a): nothing here may touch it.
     AVFormatContext* formatCtx_;
+    PacketReserve reserve_;
+    DiskReserveLog reserveLog_;   // decode thread
+    std::optional<PacketReserve::Options> reserveOptions_;
     AVCodecContext* codecCtx_;
     AVFrame* decodeFrame_;
     SwsContext* swsCtx_;

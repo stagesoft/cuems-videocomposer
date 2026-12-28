@@ -44,7 +44,8 @@ namespace videocomposer {
  * packets from the queue, or wait.
  *
  * Threads: readPacket(), seek() and close() belong to the decoder's side, one
- * call at a time. abort(), setLoop() and stats() may come from any thread.
+ * call at a time. abort(), setLoop() and stats() may come from any thread. None
+ * of them frees packets while others wait: that is left to the reserve's thread.
  *
  * Only libavformat and the standard library: no logging, no compositor types.
  */
@@ -70,6 +71,10 @@ public:
         size_t packets = 0;
         size_t limitBytes = 0;                     ///< this file's part of the total, now
         bool idle = false;                         ///< nothing being read: full, at the end, or an error in hand
+        double fullSeconds = 0.0;                  ///< what was in hand when it was last idle; 0 until then, and after a
+                                                   ///< seek that went to the file or a wait counted below
+        int waits = 0;                             ///< times it was used up and readPacket() waited for the disk
+        double lastWaitMs = 0.0;                   ///< how long, the last of those times
     };
 
     PacketReserve();
@@ -101,6 +106,13 @@ public:
 
     bool isOpen() const { return core_ != nullptr; }
     Stats stats() const;
+
+    /**
+     * What the decoders of this process ask for (--disk-reserve). 0, no
+     * reserve, until somebody sets it: cuems-videoindexer never does.
+     */
+    static void setDefaultSeconds(double seconds);
+    static Options defaultOptions();
 
     /** All reserves together. 0 restores the default, 1/16 of the RAM. */
     static void setTotalLimit(size_t bytes);

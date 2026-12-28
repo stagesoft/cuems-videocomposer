@@ -39,6 +39,7 @@
 
 #include "TestFramework.h"
 #include "../input/AsyncDecodeQueue.h"
+#include "../input/PacketReserve.h"
 #include "../hwdec/ExportedSurface.h"
 
 #include <atomic>
@@ -100,6 +101,9 @@ using Access = AsyncDecodeQueueTestAccess;
 namespace {
 
 int fdCount() {
+    // With a disk reserve the file of a closed queue is closed by the reserve's
+    // thread, a moment after close() (1amfwm7q13a).
+    PacketReserve::waitForClosedFiles(2000);
     int n = 0;
     DIR* d = opendir("/proc/self/fd");
     if (!d) return -1;

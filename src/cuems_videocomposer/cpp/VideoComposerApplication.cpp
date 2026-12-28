@@ -36,6 +36,7 @@
 #include "display/HeadlessDisplay.h"
 #endif
 #include "input/HAPVideoInput.h"
+#include "input/PacketReserve.h"
 #include "input/FFmpegLiveInput.h"
 #ifdef HAVE_NDI_SDK
 #include "input/NDIVideoInput.h"
@@ -140,6 +141,16 @@ bool VideoComposerApplication::initialize(int argc, char** argv) {
     }
 
     // Before anything can be loaded or played.
+    {
+        const double seconds = std::clamp(config_->getDouble("disk_reserve", 3.0), 0.0, 10.0);
+        PacketReserve::setDefaultSeconds(seconds);
+        if (seconds > 0.0) {
+            LOG_INFO << "disk reserve: up to " << seconds << " s of each video read ahead, "
+                     << PacketReserve::totalLimit() / 1000000 << " MB for all of them";
+        } else {
+            LOG_INFO << "disk reserve: off (--disk-reserve=0)";
+        }
+    }
     if (!initializeHangGuard()) {
         return false;
     }
@@ -738,6 +749,11 @@ void VideoComposerApplication::shutdown() {
     if (remoteControl_) {
         remoteControl_->shutdown();
         remoteControl_.reset();
+    }
+
+    // The files of the videos just closed: their threads may be inside a read.
+    if (!PacketReserve::waitForClosedFiles(3000)) {
+        LOG_WARNING << "disk reserve: the disk does not answer, leaving with files still open";
     }
     
     if (displayBackend_) {

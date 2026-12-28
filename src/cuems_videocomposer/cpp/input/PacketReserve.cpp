@@ -22,6 +22,7 @@
 #include "PacketReserve.h"
 
 #include <algorithm>
+#include <atomic>
 #include <chrono>
 #include <condition_variable>
 #include <deque>
@@ -45,6 +46,9 @@ using PacketPtr = std::unique_ptr<AVPacket, PacketDeleter>;
 
 /// What a packet costs besides its data: AVPacket, buffer reference, side data.
 constexpr size_t PACKET_OVERHEAD = 512;
+
+/// A shorter wait is not a pause of the disk.
+constexpr double COUNTED_WAIT_MS = 20.0;
 
 struct Item {
     enum class Kind { Packet, End, Error };
@@ -105,6 +109,9 @@ struct PacketReserve::Core {
     size_t bytes = 0;
     size_t packets = 0;
     size_t part = 0;                  ///< bytes this file may hold now
+    double fullSeconds = 0.0;         ///< see Stats
+    int waits = 0;
+    double lastWaitMs = 0.0;
     bool loop = false;
     bool aborted = false;
     bool closing = false;
@@ -150,11 +157,15 @@ struct PacketReserve::Core {
         forReader.notify_one();
         return i;
     }
-    void clear() {
-        items.clear();
-        seconds = 0.0;
+    /// Empties the queue. The caller frees what it gets without the mutex:
+    /// it can be 128 MB, and the render thread may be waiting in setLoop().
+    std::deque<Item> takeAll() {
+        std::deque<Item> old;
+        old.swap(items);
+        seconds = fullSeconds = 0.0;
         bytes = packets = 0;
         errorInHand = false;
+        return old;
     }
 
     bool hasRoom() const {
@@ -176,10 +187,13 @@ struct PacketReserve::Core {
         return false;
     }
 
-    void cutToPart() {
-        if (!overPart()) return;
+    /// True when packets were dropped.
+    bool cutToPart(std::unique_lock<std::mutex>& lock) {
+        if (!overPart()) return false;
+        std::vector<Item> dropped;
         while (overPart()) {
             account(items.back(), -1);
+            dropped.push_back(std::move(items.back()));
             items.pop_back();
         }
         while (items.back().kind == Item::Kind::Error) items.pop_back();
@@ -191,16 +205,22 @@ struct PacketReserve::Core {
         // An end mark as the last thing in hand is the ordinary state at the
         // end of the file: nothing to remember.
         ended = items.back().kind == Item::Kind::End;
+        fullSeconds = std::min(fullSeconds, seconds);
         cut = !ended;
-        if (!cut) return;
-        cutAttempt = 0;
-        cutAfter = Mark::of(items.back());
-        cutKey = Mark{};
-        for (auto i = items.rbegin(); i != items.rend() && i->pass == pass && i->isPacket(); ++i) {
-            if (i->isKey()) { cutKey = Mark::of(*i); break; }
+        if (cut) {
+            cutAttempt = 0;
+            cutAfter = Mark::of(items.back());
+            cutKey = Mark{};
+            for (auto i = items.rbegin(); i != items.rend() && i->pass == pass && i->isPacket(); ++i) {
+                if (i->isKey()) { cutKey = Mark::of(*i); break; }
+            }
+            if (!cutKey.valid && lastKeyOut.valid && lastKeyOut.pass == pass) cutKey = lastKeyOut;
+            if (!cutKey.valid) cutKey = cutAfter;
         }
-        if (!cutKey.valid && lastKeyOut.valid && lastKeyOut.pass == pass) cutKey = lastKeyOut;
-        if (!cutKey.valid) cutKey = cutAfter;
+        lock.unlock();
+        dropped.clear();
+        lock.lock();
+        return true;
     }
 
     /// Index of the item a seek would land on, or -1 when it is not in hand.
@@ -351,8 +371,9 @@ struct PacketReserve::Core {
         std::unique_lock<std::mutex> lock(mutex);
         while (!closing) {
             if (seekWanted) { serveSeek(lock); continue; }
-            cutToPart();
+            if (cutToPart(lock)) continue;
             if (!wantsMore()) {
+                if (!errorInHand) fullSeconds = seconds;
                 waiting = true;
                 forReader.wait(lock);
                 waiting = false;
@@ -362,7 +383,9 @@ struct PacketReserve::Core {
             if (cut) { seekToCut(lock); continue; }
             readOne(lock);
         }
+        std::deque<Item> old = takeAll();
         lock.unlock();
+        old.clear();
         if (closeFile) closeFile();
         closeFile = nullptr;
     }
@@ -376,6 +399,7 @@ struct Registry {
     std::condition_variable threadEnded;
     size_t limit = defaultTotalLimit();
     int threads = 0;
+    std::atomic<double> defaultSeconds{0.0};
 };
 /// Never destroyed: a thread may still be waiting for the disk when the process ends.
 Registry& registry() {
@@ -468,7 +492,16 @@ int PacketReserve::readPacket(AVPacket* out) {
 
     av_packet_unref(out);
     std::unique_lock<std::mutex> lock(c.mutex);
-    c.forUser.wait(lock, [&c] { return c.aborted || !c.items.empty(); });
+    if (c.items.empty() && !c.aborted) {
+        const auto t = std::chrono::steady_clock::now();
+        c.forUser.wait(lock, [&c] { return c.aborted || !c.items.empty(); });
+        const double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t).count();
+        if (!c.aborted && c.fullSeconds > 0.0 && ms >= COUNTED_WAIT_MS) {
+            ++c.waits;
+            c.lastWaitMs = ms;
+            c.fullSeconds = 0.0;   // once for each time it is used up
+        }
+    }
     if (c.aborted) return AVERROR_EXIT;
     // The end stays until a seek, as with av_read_frame().
     if (c.items.front().kind == Item::Kind::End) return AVERROR_EOF;
@@ -486,19 +519,24 @@ int PacketReserve::seek(int64_t timestamp, int flags, int streamIndex) {
     Core& c = *core_;
     if (!c.threaded) return c.fileSeek(streamIndex, timestamp, flags);
 
-    std::unique_lock<std::mutex> lock(c.mutex);
+    std::deque<Item> old;
+    std::unique_lock<std::mutex> lock(c.mutex);   // released before old is freed
     if (c.aborted) return AVERROR_EXIT;
     const int found = c.findInHand(timestamp, flags, streamIndex);
     if (found >= 0) {
-        for (int n = 0; n < found; ++n) c.popFront();
+        for (int n = 0; n < found; ++n) old.push_back(c.popFront());
+        c.fullSeconds = std::min(c.fullSeconds, c.seconds);
         return 0;
     }
-    c.clear();
+    old = c.takeAll();
     c.seekTime = timestamp;
     c.seekFlags = flags;
     c.seekStream = streamIndex;
     c.seekWanted = true;
     c.forReader.notify_one();
+    lock.unlock();
+    old.clear();
+    lock.lock();
     c.forUser.wait(lock, [&c] { return c.aborted || !c.seekWanted; });
     return c.aborted ? AVERROR_EXIT : c.seekResult;
 }
@@ -531,11 +569,9 @@ void PacketReserve::close() {
         cores.erase(std::remove(cores.begin(), cores.end(), core), cores.end());
         shareOut<std::shared_ptr<Core>>();
     }
-    std::deque<Item> old;   // freed after the lock
+    // An unload runs on the render thread: the reserve's thread frees the packets.
     std::lock_guard<std::mutex> lock(core->mutex);
     core->aborted = core->closing = true;
-    old.swap(core->items);
-    core->clear();
     core->forUser.notify_all();
     core->forReader.notify_one();
 }
@@ -548,9 +584,20 @@ PacketReserve::Stats PacketReserve::stats() const {
     s.bytes = core_->bytes;
     s.packets = core_->packets;
     s.limitBytes = core_->part;
+    s.fullSeconds = core_->fullSeconds;
+    s.waits = core_->waits;
+    s.lastWaitMs = core_->lastWaitMs;
     // Woken but not running yet still counts as waiting, so ask what it will find.
     s.idle = core_->waiting && !core_->seekWanted && !core_->overPart() && !core_->wantsMore();
     return s;
+}
+
+void PacketReserve::setDefaultSeconds(double seconds) { registry().defaultSeconds = seconds; }
+
+PacketReserve::Options PacketReserve::defaultOptions() {
+    Options o;
+    o.seconds = registry().defaultSeconds;
+    return o;
 }
 
 void PacketReserve::setTotalLimit(size_t bytes) {
