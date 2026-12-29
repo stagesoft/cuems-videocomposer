@@ -99,6 +99,7 @@ struct PacketReserve::Core {
     std::function<void()> closeFile;
     Options opt;
     bool threaded = false;
+    bool noThread = false;   // wanted one, got none; set before anybody else sees the core
 
     // ---- under mutex ----
     mutable std::mutex mutex;
@@ -460,6 +461,7 @@ bool PacketReserve::open(AVFormatContext* ctx, int videoStream, std::function<vo
         shareOut<std::shared_ptr<Core>>();
         ++r.threads;
         try {
+            if (options.beforeThread) options.beforeThread();
             // Detached: close() must not wait for a read in progress. The thread
             // owns the core until the file is closed.
             std::thread([core]() mutable {
@@ -471,12 +473,13 @@ bool PacketReserve::open(AVFormatContext* ctx, int videoStream, std::function<vo
                 reg.threadEnded.notify_all();
             }).detach();
         } catch (const std::system_error&) {
-            // No thread to be had: read as without a reserve.
+            // No thread to be had: read as without a reserve. The journal says so.
             --r.threads;
             openCores<std::shared_ptr<Core>>().pop_back();
             shareOut<std::shared_ptr<Core>>();
             for (unsigned i = 0; i < ctx->nb_streams; ++i) ctx->streams[i]->discard = before[i];
             core->threaded = false;
+            core->noThread = true;
         }
     } else {
         core->closeFile = std::move(closeFile);
@@ -587,6 +590,7 @@ PacketReserve::Stats PacketReserve::stats() const {
     s.fullSeconds = core_->fullSeconds;
     s.waits = core_->waits;
     s.lastWaitMs = core_->lastWaitMs;
+    s.noThread = core_->noThread;
     // Woken but not running yet still counts as waiting, so ask what it will find.
     s.idle = core_->waiting && !core_->seekWanted && !core_->overPart() && !core_->wantsMore();
     return s;

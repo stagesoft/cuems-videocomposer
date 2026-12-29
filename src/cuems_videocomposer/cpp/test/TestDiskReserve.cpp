@@ -309,6 +309,16 @@ REGISTER_TEST(DiskReserve_JournalLines) {
     s.fullSeconds = 0.13;
     s.seconds = 0.02;
     TEST_ASSERT(log.next(s, now).level == Level::None);
+    // no thread, no reserve: one line for each file, not one for each turn
+    s = {};
+    s.noThread = true;
+    for (int file = 0; file < 2; ++file) {
+        log.reset();
+        const auto none = log.next(s, now);
+        TEST_ASSERT(none.level == Level::Warning);
+        TEST_ASSERT_EQ(none.text, std::string("none, its thread could not be created: a pause of the disk can be seen"));
+        TEST_ASSERT(log.next(s, now).level == Level::None);
+    }
     return true;
 }
 
