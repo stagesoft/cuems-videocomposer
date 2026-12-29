@@ -55,23 +55,24 @@ bool AsyncHapDecoder::open(const std::string& filename) {
 
     filename_ = filename;
 
-    if (!mediaReader_.open(filename)) {
+    mediaReader_ = std::make_shared<cuems_mediadecoder::MediaFileReader>();
+    if (!mediaReader_->open(filename)) {
         LOG_ERROR << "AsyncHapDecoder: [HAP-DECODE] failed to open " << filename;
         return false;
     }
 
-    videoStream_ = mediaReader_.findStream(AVMEDIA_TYPE_VIDEO);
+    videoStream_ = mediaReader_->findStream(AVMEDIA_TYPE_VIDEO);
     if (videoStream_ < 0) {
         LOG_ERROR << "AsyncHapDecoder: [HAP-DECODE] no video stream in " << filename;
-        mediaReader_.close();
+        mediaReader_->close();
         return false;
     }
 
-    AVStream* stream = mediaReader_.getStream(videoStream_);
-    AVCodecParameters* codecpar = mediaReader_.getCodecParameters(videoStream_);
+    AVStream* stream = mediaReader_->getStream(videoStream_);
+    AVCodecParameters* codecpar = mediaReader_->getCodecParameters(videoStream_);
     if (!stream || !codecpar) {
         LOG_ERROR << "AsyncHapDecoder: [HAP-DECODE] failed to get stream metadata";
-        mediaReader_.close();
+        mediaReader_->close();
         return false;
     }
 
@@ -106,10 +107,20 @@ bool AsyncHapDecoder::open(const std::string& filename) {
         framerate_ = 25.0;
     }
 
-    double duration = mediaReader_.getDuration();
+    double duration = mediaReader_->getDuration();
     frameCount_ = (framerate_ > 0 && duration > 0)
         ? static_cast<int64_t>(framerate_ * duration)
         : 0;
+
+    // From here on the file belongs to the reserve: nothing else may touch it.
+    auto file = std::move(mediaReader_);
+    if (!reserve_.open(file->getFormatContext(), videoStream_, [file] { file->close(); },
+                       reserveOptions_ ? *reserveOptions_ : PacketReserve::defaultOptions())) {
+        LOG_ERROR << "AsyncHapDecoder: [HAP-DECODE] failed to set up reading of " << filename;
+        if (codecCtx_) avcodec_free_context(&codecCtx_);
+        return false;
+    }
+    reserveLog_.reset();
 
     ready_ = true;
 
@@ -127,6 +138,7 @@ bool AsyncHapDecoder::open(const std::string& filename) {
 void AsyncHapDecoder::close() {
     if (decodeThread_) {
         threadStop_ = true;
+        reserve_.abort();   // it may be waiting for the disk, and this is the render thread
         queueCond_.notify_all();
         if (decodeThread_->joinable()) {
             decodeThread_->join();
@@ -137,13 +149,15 @@ void AsyncHapDecoder::close() {
     {
         std::lock_guard<std::mutex> lock(queueMutex_);
         frameQueue_.clear();
+        nextPass_.clear();
+        inNextPass_ = false;
     }
     borrowedFrame_ = HapDecodedFrame{};
 
     if (codecCtx_) {
         avcodec_free_context(&codecCtx_);
     }
-    mediaReader_.close();
+    reserve_.close();   // closes the file, when the read in progress returns
 
     videoStream_ = -1;
     ready_ = false;
@@ -157,31 +171,44 @@ const HapDecodedFrame* AsyncHapDecoder::borrowFrame(const HapDecodedFrame& src) 
     return &borrowedFrame_;
 }
 
+const HapDecodedFrame* AsyncHapDecoder::findFrame(int64_t frameNumber) const {
+    for (const auto* queue : {&frameQueue_, &nextPass_}) {
+        for (const auto& qf : *queue) {
+            if (qf.frameNumber == frameNumber && qf.ready) return &qf;
+        }
+    }
+    return nullptr;
+}
+
+bool AsyncHapDecoder::takeNextPass(int64_t target) {
+    // Behind all that is left of this pass. The target may already be past what
+    // the next one has ready (a very short clip): decoding goes on from there.
+    const int64_t oldest = frameQueue_.empty() ? lastDecodedFrame_.load() : frameQueue_.front().frameNumber;
+    if (nextPass_.empty() || target >= oldest) return false;
+    frameQueue_ = std::move(nextPass_);
+    nextPass_.clear();
+    inNextPass_ = false;
+    lastDecodedFrame_ = frameQueue_.back().frameNumber;
+    return true;
+}
+
 const HapDecodedFrame* AsyncHapDecoder::getFrame(int64_t frameNumber, int maxWaitMs) {
     std::unique_lock<std::mutex> lock(queueMutex_);
 
     targetFrame_ = frameNumber;
 
-    for (auto& qf : frameQueue_) {
-        if (qf.frameNumber == frameNumber && qf.ready) {
-            return borrowFrame(qf);
-        }
-    }
+    if (const HapDecodedFrame* hit = findFrame(frameNumber)) return borrowFrame(*hit);
 
     if (maxWaitMs > 0) {
         auto deadline = std::chrono::steady_clock::now() + std::chrono::milliseconds(maxWaitMs);
         while (std::chrono::steady_clock::now() < deadline) {
             queueCond_.notify_one();
             queueCond_.wait_for(lock, std::chrono::milliseconds(1));
-            for (auto& qf : frameQueue_) {
-                if (qf.frameNumber == frameNumber && qf.ready) {
-                    return borrowFrame(qf);
-                }
-            }
+            if (const HapDecodedFrame* hit = findFrame(frameNumber)) return borrowFrame(*hit);
         }
     }
 
-    // Fall back to closest earlier frame (hold-last semantics)
+    // Fall back to closest earlier frame (hold-last semantics), of this pass only
     const HapDecodedFrame* closest = nullptr;
     int64_t closestDiff = INT64_MAX;
     for (auto& qf : frameQueue_) {
@@ -206,6 +233,8 @@ void AsyncHapDecoder::seek(int64_t frameNumber) {
     {
         std::lock_guard<std::mutex> lock(queueMutex_);
         frameQueue_.clear();
+        nextPass_.clear();
+        inNextPass_ = false;
     }
     targetFrame_ = frameNumber;
     lastDecodedFrame_ = -1;
@@ -214,10 +243,7 @@ void AsyncHapDecoder::seek(int64_t frameNumber) {
 
 bool AsyncHapDecoder::hasFrame(int64_t frameNumber) const {
     std::lock_guard<std::mutex> lock(queueMutex_);
-    for (const auto& qf : frameQueue_) {
-        if (qf.frameNumber == frameNumber && qf.ready) return true;
-    }
-    return false;
+    return findFrame(frameNumber) != nullptr;
 }
 
 void AsyncHapDecoder::setTargetFrame(int64_t frameNumber) {
@@ -227,6 +253,7 @@ void AsyncHapDecoder::setTargetFrame(int64_t frameNumber) {
 
 void AsyncHapDecoder::setLoopMode(bool loop) {
     loopMode_ = loop;
+    reserve_.setLoop(loop);
     if (loop) {
         eofReached_ = false;  // resume decode if we'd stopped at EOF
         queueCond_.notify_one();
@@ -253,6 +280,11 @@ int64_t AsyncHapDecoder::getNewestFrame() const {
 void AsyncHapDecoder::insertFrameSorted(HapDecodedFrame&& qf) {
     std::lock_guard<std::mutex> lock(queueMutex_);
     int64_t fn = qf.frameNumber;
+    if (inNextPass_) {
+        nextPass_.push_back(std::move(qf));   // HAP has no reordering
+        return;
+    }
+    lastDecodedFrame_ = fn;
     for (auto it = frameQueue_.begin(); it != frameQueue_.end(); ++it) {
         if (it->frameNumber == fn) {
             *it = std::move(qf);  // dedup: newer decode replaces older
@@ -270,15 +302,20 @@ void AsyncHapDecoder::decodeThreadFunc() {
     LOG_INFO << "AsyncHapDecoder: [HAP-DECODE] worker thread started";
 
     while (!threadStop_) {
+        reserveLog_.tick(reserve_, filename_);
+
         if (seekRequested_) {
             seekRequested_ = false;
             eofReached_ = false;
             int64_t seekFrame = seekTarget_.load();
-            if (!seekInternal(seekFrame)) {
+            if (!seekInternal(seekFrame) && !threadStop_) {
                 LOG_WARNING << "AsyncHapDecoder: [HAP-DECODE] seek to frame " << seekFrame << " failed";
             }
             if (codecCtx_) avcodec_flush_buffers(codecCtx_);
             lastDecodedFrame_ = seekFrame - 1;
+            std::lock_guard<std::mutex> lock(queueMutex_);
+            nextPass_.clear();
+            inNextPass_ = false;
         }
 
         // Backward/forward jump detection
@@ -286,7 +323,9 @@ void AsyncHapDecoder::decodeThreadFunc() {
             std::lock_guard<std::mutex> lock(queueMutex_);
             int64_t current = targetFrame_.load();
 
-            if (!frameQueue_.empty()) {
+            if (takeNextPass(current)) {
+                // The wrap: its first frames were ready.
+            } else if (!frameQueue_.empty()) {
                 int64_t oldest = frameQueue_.front().frameNumber;
                 if (oldest > current + static_cast<int64_t>(MAX_QUEUE_SIZE)) {
                     LOG_INFO << "AsyncHapDecoder: [HAP-DECODE] backward jump oldest=" << oldest
@@ -309,21 +348,12 @@ void AsyncHapDecoder::decodeThreadFunc() {
             }
 
             // Forward jump: render target has skipped ahead of what we've decoded.
-            // Suppressed during the post-EOF-loop wrap-skew window — see the
-            // justEofLooped_ comment in the header. The window opens when the
-            // worker does an EOF-loop seek and closes when the render thread
-            // observes its own wrap (current drops to the new loop's early
-            // portion). frameCount_ is set once in open() before the worker
-            // thread starts; safe to read here without atomic.
+            // Not while the next pass is being decoded: this one is complete, and
+            // a target past its last frame (sound longer than the picture) holds it.
             int64_t lastDec = lastDecodedFrame_.load();
-            int64_t tf = frameCount_;
-            if (justEofLooped_.load() && loopMode_.load() && tf > 0 &&
-                current < tf / 4) {
-                justEofLooped_ = false;
-            }
             bool isForwardJump = (lastDec >= 0)
                               && (current > lastDec + FORWARD_JUMP_THRESHOLD);
-            if (!justEofLooped_.load() && isForwardJump) {
+            if (!inNextPass_ && isForwardJump) {
                 LOG_INFO << "AsyncHapDecoder: [HAP-DECODE] forward jump target=" << current
                          << " lastDecoded=" << lastDec << " — seeking";
                 frameQueue_.clear();
@@ -341,8 +371,8 @@ void AsyncHapDecoder::decodeThreadFunc() {
         int64_t newestInQueue = -1;
         {
             std::lock_guard<std::mutex> lock(queueMutex_);
-            queueSize = frameQueue_.size();
-            if (!frameQueue_.empty()) newestInQueue = frameQueue_.back().frameNumber;
+            queueSize = frameQueue_.size() + nextPass_.size();
+            if (!frameQueue_.empty() && !inNextPass_) newestInQueue = frameQueue_.back().frameNumber;
         }
 
         bool shouldDecode = false;
@@ -356,11 +386,11 @@ void AsyncHapDecoder::decodeThreadFunc() {
         }
 
         if (shouldDecode && !threadStop_) {
-            if (!decodeNextFrame()) {
+            if (!decodeNextFrame() && !threadStop_) {
                 std::unique_lock<std::mutex> lock(queueMutex_);
                 queueCond_.wait_for(lock, std::chrono::milliseconds(10));
             }
-        } else {
+        } else if (!threadStop_) {
             std::unique_lock<std::mutex> lock(queueMutex_);
             queueCond_.wait_for(lock, std::chrono::milliseconds(5));
         }
@@ -387,22 +417,35 @@ bool AsyncHapDecoder::decodeNextFrame() {
     int bailout = 100;  // skip non-video packets
     while (bailout-- > 0 && !threadStop_) {
         av_packet_unref(packet);
-        int err = mediaReader_.readPacket(packet);
+        int err = reserve_.readPacket(packet);
         if (err < 0) {
             if (err == AVERROR_EOF) {
                 if (loopMode_) {
-                    // Seek to start and continue. HAP is all-keyframes so seek
-                    // is ~1-2 ms; no need for virtual-frame pre-buffering.
-                    AVFormatContext* fctx = mediaReader_.getFormatContext();
-                    if (fctx && fctx->pb) fctx->pb->eof_reached = 0;
-                    if (!mediaReader_.seekToTime(0.0, videoStream_, AVSEEK_FLAG_BACKWARD)) {
+                    {
+                        // A clip so short that the next pass is complete too: enough.
+                        std::lock_guard<std::mutex> lock(queueMutex_);
+                        if (!nextPass_.empty()) {
+                            av_packet_free(&packet);
+                            return false;
+                        }
+                    }
+                    // Seek to start and go on into nextPass_.
+                    // With a reserve the start is in hand already.
+                    const int ret = reserve_.seek(0, AVSEEK_FLAG_BACKWARD, videoStream_);
+                    if (ret == AVERROR_EXIT) {   // close() is waiting for this thread
+                        av_packet_free(&packet);
+                        return false;
+                    }
+                    if (ret < 0) {
                         LOG_WARNING << "AsyncHapDecoder: [HAP-DECODE] EOF loop seek failed";
                         av_packet_free(&packet);
                         return false;
                     }
                     if (codecCtx_) avcodec_flush_buffers(codecCtx_);
-                    lastDecodedFrame_ = -1;
-                    justEofLooped_ = true;
+                    {
+                        std::lock_guard<std::mutex> lock(queueMutex_);
+                        inNextPass_ = true;
+                    }
                     LOG_INFO << "AsyncHapDecoder: [HAP-DECODE] EOF in loop, seeking to 0";
                     continue;  // re-read from start
                 } else {
@@ -457,7 +500,9 @@ bool AsyncHapDecoder::decodeNextFrame() {
         double seconds = pts * av_q2d(timeBase_);
         frameNum = static_cast<int64_t>(seconds * framerate_ + 0.5);
     } else {
-        frameNum = lastDecodedFrame_.load() + 1;
+        std::lock_guard<std::mutex> lock(queueMutex_);
+        if (!inNextPass_) frameNum = lastDecodedFrame_.load() + 1;
+        else if (!nextPass_.empty()) frameNum = nextPass_.back().frameNumber + 1;
     }
 
     av_packet_free(&packet);
@@ -468,7 +513,6 @@ bool AsyncHapDecoder::decodeNextFrame() {
     qf.textures = std::move(textures);
     qf.ready = true;
     insertFrameSorted(std::move(qf));
-    lastDecodedFrame_ = frameNum;
 
     auto decodeMs = std::chrono::duration_cast<std::chrono::microseconds>(t1 - t0).count() / 1000.0;
     LOG_DEBUG << "AsyncHapDecoder: [HAP-DECODE] decoded frame=" << frameNum
@@ -479,14 +523,12 @@ bool AsyncHapDecoder::decodeNextFrame() {
 }
 
 bool AsyncHapDecoder::seekInternal(int64_t frameNumber) {
-    if (videoStream_ < 0 || framerate_ <= 0) return false;
+    if (!reserve_.isOpen() || videoStream_ < 0 || framerate_ <= 0) return false;
     double targetTime = static_cast<double>(frameNumber) / framerate_;
-    bool ok = mediaReader_.seekToTime(targetTime, videoStream_, AVSEEK_FLAG_BACKWARD);
-    AVFormatContext* fctx = mediaReader_.getFormatContext();
-    if (ok && fctx && fctx->pb) {
-        fctx->pb->eof_reached = 0;
-    }
-    return ok;
+    // The time as MediaFileReader::seekToTime() turns it into a timestamp.
+    const int64_t timestamp = av_rescale_q(static_cast<int64_t>(targetTime * AV_TIME_BASE),
+                                           AVRational{1, AV_TIME_BASE}, timeBase_);
+    return reserve_.seek(timestamp, AVSEEK_FLAG_BACKWARD, videoStream_) >= 0;
 }
 
 } // namespace videocomposer
