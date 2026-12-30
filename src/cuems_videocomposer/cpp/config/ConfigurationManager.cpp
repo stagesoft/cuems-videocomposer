@@ -28,6 +28,7 @@
 #include <cstring>
 #include <algorithm>
 #include <cctype>
+#include <charconv>
 
 namespace videocomposer {
 
@@ -209,6 +210,26 @@ int ConfigurationManager::parseCommandLine(int argc, char** argv) {
                 return 2;
             }
             setString("display_backend", displaybackend::name(kind));
+        } else if (arg == "--disk-reserve" || arg.rfind("--disk-reserve=", 0) == 0) {
+            // Seconds of compressed video read ahead for each file
+            // (1amfwm7q13a). A bad value stops the start, like --hang-guard=<bad>.
+            std::string value;
+            const size_t eq = arg.find('=');
+            if (eq != std::string::npos) {
+                value = arg.substr(eq + 1);
+            } else if (i + 1 < argc && argv[i + 1][0] != '-') {
+                value = argv[++i];
+            }
+            double seconds = -1.0;
+            const char* end = value.data() + value.size();
+            const auto parsed = std::from_chars(value.data(), end, seconds);
+            if (parsed.ec != std::errc() || parsed.ptr != end || !(seconds >= 0.0 && seconds <= 10.0)) {
+                std::cerr << "videocomposer: --disk-reserve=" << value
+                          << " is not a valid value (expected seconds, 0 to 10; 0 is off)"
+                          << std::endl;
+                return 2;
+            }
+            setDouble("disk_reserve", seconds);
         } else if (arg.rfind("--hang-guard", 0) == 0 || arg.rfind("--vc-profile", 0) == 0
                    || arg.rfind("--saturation-monitor", 0) == 0) {
             // Operator flags for the hang guard, delivered through
@@ -382,6 +403,8 @@ void ConfigurationManager::printUsage() const {
 #ifdef HAVE_NDI_SDK
     printf("  --discover-ndi [SEC]  discover and list available NDI sources (optional timeout in seconds)\n");
 #endif
+    printf("  --disk-reserve=SEC     seconds of video read ahead from the disk for each\n");
+    printf("                         file, 0 to 10 (default: 3; 0 turns it off)\n");
     printf("  --no-splash            disable startup logo splash\n");
     printf("  --display-backend=drm|x11|wayland\n");
     printf("                         display backend (default: drm, whatever DISPLAY or\n");

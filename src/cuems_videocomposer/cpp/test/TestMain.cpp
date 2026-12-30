@@ -20,6 +20,8 @@
  */
 
 #include "TestFramework.h"
+#include "../input/PacketReserve.h"
+#include <cstdlib>
 
 // Forward declarations of test functions
 extern bool test_LayerManager_AddLayer();
@@ -461,6 +463,9 @@ extern bool test_MtcHold_DoubledQuarterFramesHoldThenRecover();
 #endif
 
 int main() {
+    // The whole suite with the disk reserve on: VC_TEST_DISK_RESERVE=3 (1amfwm7q13a)
+    if (const char* s = std::getenv("VC_TEST_DISK_RESERVE")) videocomposer::PacketReserve::setDefaultSeconds(std::atof(s));
+
     // Register all tests
     TestFramework::instance().addTest("LayerManager_AddLayer", test_LayerManager_AddLayer);
     TestFramework::instance().addTest("LayerManager_RemoveLayer", test_LayerManager_RemoveLayer);

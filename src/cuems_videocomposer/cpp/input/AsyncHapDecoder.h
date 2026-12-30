@@ -24,9 +24,12 @@
 
 #include "../hap/HapDecoder.h"
 #include "../video/GPUTextureFrameBuffer.h"
+#include "DiskReserveLog.h"
+#include "PacketReserve.h"
 #include <cuems_mediadecoder/MediaFileReader.h>
 #include <string>
 #include <memory>
+#include <optional>
 #include <thread>
 #include <mutex>
 #include <condition_variable>
@@ -53,8 +56,9 @@ namespace videocomposer {
  *  - Payload is CPU-side DXT blobs (HapDecodedFrame), not VAAPI surfaces.
  *  - No hwDeviceCtx / vaSyncSurface / EGL import path.
  *  - HAP is intra-only: no B-frame reorder drain, no GOP climb on seek.
- *  - Loop wraparound uses a simple seek-to-0 (HAP keyframes are cheap) rather
- *    than the virtual-frame trick AsyncDecodeQueue needs for h264-VAAPI.
+ *  - Loop wraparound: the first frames of the next pass wait in a queue of
+ *    their own until the target wraps (AsyncDecodeQueue gives them virtual
+ *    frame numbers instead).
  *  - Owns its own MediaFileReader so the parent HAPVideoInput's reader is
  *    untouched and remains usable for the synchronous FFmpeg fallback.
  */
@@ -103,8 +107,18 @@ public:
     bool hasFrame(int64_t frameNumber) const;
     void setTargetFrame(int64_t frameNumber);
 
-    /** Enable loop wraparound: on EOF the worker seeks back to packet 0. */
+    /** Enable loop wraparound: on EOF the worker decodes the start of the next pass. */
     void setLoopMode(bool loop);
+
+    /**
+     * How the file is read ahead (1amfwm7q13a), in place of
+     * PacketReserve::defaultOptions(). Set it before open(); kept across
+     * reopens. Tests use it to stop the disk.
+     */
+    void setReserveOptions(const PacketReserve::Options& o) { reserveOptions_ = o; }
+#ifdef CUEMS_VC_TESTING
+    PacketReserve::Stats reserveStatsForTesting() const { return reserve_.stats(); }
+#endif
 
     bool isReady() const { return ready_; }
     int getWidth() const { return width_; }
@@ -121,9 +135,18 @@ private:
     bool seekInternal(int64_t frameNumber);
     void insertFrameSorted(HapDecodedFrame&& qf);
     const HapDecodedFrame* borrowFrame(const HapDecodedFrame& src);
+    // The frame with this number, or null. Caller holds queueMutex_.
+    const HapDecodedFrame* findFrame(int64_t frameNumber) const;
+    // The target has wrapped: the next pass becomes the current one. Caller holds queueMutex_.
+    bool takeNextPass(int64_t target);
 
-    // Owned demuxer (separate from HAPVideoInput::mediaReader_)
-    cuems_mediadecoder::MediaFileReader mediaReader_;
+    // Own demuxer (separate from HAPVideoInput::mediaReader_), while open()
+    // looks at the file. Then reserve_ owns it, and every read and seek goes
+    // through reserve_ (1amfwm7q13a): nothing here may touch it.
+    std::shared_ptr<cuems_mediadecoder::MediaFileReader> mediaReader_;
+    PacketReserve reserve_;
+    DiskReserveLog reserveLog_;     // decode thread
+    std::optional<PacketReserve::Options> reserveOptions_;
     AVCodecContext* codecCtx_;      // used only for avcodec_flush_buffers on seek
     int videoStream_;
     AVRational timeBase_;
@@ -142,6 +165,12 @@ private:
     static constexpr size_t MAX_QUEUE_SIZE = 8;
     static constexpr int64_t FORWARD_JUMP_THRESHOLD = 15;
     std::deque<HapDecodedFrame> frameQueue_;
+    // Loop: the start of the next pass, decoded while the target is still at
+    // the end of this one. In frameQueue_ it would be trimmed as stale, and
+    // the worker would run on through the clip and need a seek at the wrap
+    // (one frame lost at every wrap, 1amfwm7q13a).
+    std::deque<HapDecodedFrame> nextPass_;
+    bool inNextPass_ = false;       // the file is read in the next pass; under queueMutex_
     mutable std::mutex queueMutex_;
     std::condition_variable queueCond_;
 
@@ -155,12 +184,6 @@ private:
 
     std::atomic<bool> loopMode_{false};
     std::atomic<bool> eofReached_{false};
-    // Set when the worker does an EOF-loop seek and the render thread hasn't
-    // observed the wrap yet. Suppresses the forward-jump check during that
-    // race window (current=high, lastDec=low — looks like a giant forward
-    // jump but is actually a benign wrap-skew). Cleared once render's
-    // current value drops to the new loop's early portion.
-    std::atomic<bool> justEofLooped_{false};
 
     // Borrow slot: held under queueMutex_ during copy; render-thread-only consumer
     HapDecodedFrame borrowedFrame_;

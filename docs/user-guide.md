@@ -81,6 +81,7 @@ Common options:
 | `-a`, `--ontop` | Window on top |
 | `--hw-decode MODE` | `auto`, `vaapi`, `cuda`, `software` |
 | `-r`, `--resolution MODE` | `1080p`, `720p`, `4k`, `native`, `maximum` |
+| `--disk-reserve=SEC` | Seconds of video read ahead from the disk for each file, 0 to 10 (default 3; 0 turns it off) |
 | `--no-splash` | Disable startup logo |
 | `-q`, `--quiet` | Less output |
 | `-v`, `--verbose` | More output |

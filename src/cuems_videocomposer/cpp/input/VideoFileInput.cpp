@@ -409,7 +409,35 @@ bool VideoFileInput::open(const std::string& source) {
         }
     }
 
+    openReserve();
     return true;
+}
+
+// 1amfwm7q13a. mediaReader_ goes on answering about the stream while the video
+// plays, so the reserve, whose thread must be alone with its file, gets a
+// second one. This runs on the loader's thread.
+void VideoFileInput::openReserve() {
+    const PacketReserve::Options options = reserveOptions_ ? *reserveOptions_ : PacketReserve::defaultOptions();
+    if (useHardwareDecoding_ || !codecCtx_ || indexOnly_ || options.seconds <= 0.0) {
+        return;
+    }
+    auto file = std::make_shared<cuems_mediadecoder::MediaFileReader>();
+    if (!file->open(currentFile_) || file->findStream(AVMEDIA_TYPE_VIDEO) != videoStream_ ||
+        !reserve_.open(file->getFormatContext(), videoStream_, [file] { file->close(); }, options)) {
+        LOG_WARNING << "disk reserve: none, the file could not be opened a second time (" << currentFile_ << ") "
+                    << file->getLastError();
+    }
+}
+
+int VideoFileInput::readPacket(AVPacket* packet) {
+    return reserve_.isOpen() ? reserve_.readPacket(packet) : mediaReader_.readPacket(packet);
+}
+
+bool VideoFileInput::seekPackets(int64_t timestamp, int flags) {
+    ++demuxSeeks_;
+    newestKeyframeSent_ = AV_NOPTS_VALUE;
+    return reserve_.isOpen() ? reserve_.seek(timestamp, flags, videoStream_) >= 0
+                             : mediaReader_.seek(timestamp, videoStream_, flags);
 }
 
 void VideoFileInput::close() {
@@ -1412,7 +1440,11 @@ bool VideoFileInput::seekToFrame(int64_t frameNumber) {
     } else if (lastDecodedPTS_ > timestamp) {
         needSeek = true;
     } else if ((frameNumber - lastDecodedFrameNo_) != 1) {
-        if (idx.seekpts != frameIndex_[lastDecodedFrameNo_].seekpts) {
+        // Another keyframe. The decoder is some packets ahead of what it has
+        // shown: if it already has that keyframe there is nothing to seek, and
+        // going back for it would read the disk again (1amfwm7q13a).
+        if (idx.seekpts != frameIndex_[lastDecodedFrameNo_].seekpts &&
+            (newestKeyframeSent_ == AV_NOPTS_VALUE || idx.seekpts > newestKeyframeSent_)) {
             needSeek = true;
         }
     }
@@ -1421,12 +1453,11 @@ bool VideoFileInput::seekToFrame(int64_t frameNumber) {
     lastDecodedFrameNo_ = -1;
 
     if (needSeek) {
-        ++demuxSeeks_;
         bool seekResult;
         if (byteSeek_ && idx.seekpos > 0) {
-            seekResult = mediaReader_.seek(idx.seekpos, videoStream_, AVSEEK_FLAG_BACKWARD | AVSEEK_FLAG_BYTE);
+            seekResult = seekPackets(idx.seekpos, AVSEEK_FLAG_BACKWARD | AVSEEK_FLAG_BYTE);
         } else {
-            seekResult = mediaReader_.seek(idx.seekpts, videoStream_, AVSEEK_FLAG_BACKWARD);
+            seekResult = seekPackets(idx.seekpts, AVSEEK_FLAG_BACKWARD);
         }
 
         if (!seekResult) {
@@ -1452,10 +1483,9 @@ bool VideoFileInput::seekByTimestamp(int64_t frameNumber) {
     // Calculate target timestamp from frame number
     double targetTime = (double)frameNumber / frameInfo_.framerate;
 
-    // Seek to the target timestamp using MediaFileReader
-    ++demuxSeeks_;
-    bool seekResult = mediaReader_.seekToTime(targetTime, videoStream_, AVSEEK_FLAG_BACKWARD);
-    if (!seekResult) {
+    const AVStream* stream = mediaReader_.getStream(videoStream_);
+    if (!stream || !seekPackets(av_rescale_q(static_cast<int64_t>(targetTime * AV_TIME_BASE), AVRational{1, AV_TIME_BASE},
+                                             stream->time_base), AVSEEK_FLAG_BACKWARD)) {
         return false;
     }
 
@@ -1542,6 +1572,10 @@ bool VideoFileInput::readFrame(int64_t frameNumber, FrameBuffer& buffer) {
         }
     }
 
+    if (reserve_.isOpen()) {
+        reserveLog_.tick(reserve_, currentFile_);
+    }
+
     // Decode frame
     AVPacket* packet = av_packet_alloc();
     if (!packet) {
@@ -1605,7 +1639,7 @@ bool VideoFileInput::readFrame(int64_t frameNumber, FrameBuffer& buffer) {
     
     while (bailout > 0 && maxPackets > 0) {
         av_packet_unref(packet);
-        int err = mediaReader_.readPacket(packet);
+        int err = readPacket(packet);
         if (err < 0) {
             if (err == AVERROR_EOF) {
                 // Drain remaining frames
@@ -1659,6 +1693,9 @@ bool VideoFileInput::readFrame(int64_t frameNumber, FrameBuffer& buffer) {
         if (err < 0 && err != AVERROR(EAGAIN)) {
             --bailout;
             continue;
+        }
+        if (err == 0 && (packet->flags & AV_PKT_FLAG_KEY)) {
+            newestKeyframeSent_ = packet->pts != AV_NOPTS_VALUE ? packet->pts : packet->dts;
         }
 
         // Drain ALL available frames
@@ -2388,6 +2425,11 @@ void VideoFileInput::cleanup() {
     videoDecoder_.close();
     codecCtx_ = nullptr;
 
+    // Never waits for the disk: this may be the render thread.
+    reserve_.close();
+    reserveLog_.reset();
+    newestKeyframeSent_ = AV_NOPTS_VALUE;
+
     // Close media reader (closes format context)
     mediaReader_.close();
         formatCtx_ = nullptr;
@@ -2418,6 +2460,7 @@ void VideoFileInput::setLoopMode(bool loop, int64_t totalFrames) {
     // deliberately clears every latched playback state, loop mode included.
     loopModeActive_ = loop;
     loopTotalFrames_ = totalFrames;
+    reserve_.setLoop(loop);   // software decoding; the hardware queue has its own
 
     // try_lock, not lock: this runs on the OSC/render path, and a recovery can
     // hold the gate for seconds. Nothing is lost by skipping - the worker
