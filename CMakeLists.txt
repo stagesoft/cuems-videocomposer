@@ -637,6 +637,7 @@ set(CPP_SOURCES
     src/cuems_videocomposer/cpp/config/ConfigurationManager.cpp
     src/cuems_videocomposer/cpp/input/VideoFileInput.cpp
     src/cuems_videocomposer/cpp/input/AsyncDecodeQueue.cpp
+    src/cuems_videocomposer/cpp/input/PacketReserve.cpp
     src/cuems_videocomposer/cpp/input/AsyncHapDecoder.cpp
     src/cuems_videocomposer/cpp/input/AsyncVideoLoader.cpp
     src/cuems_videocomposer/cpp/input/HAPVideoInput.cpp
@@ -935,6 +936,7 @@ set(VIDEOINDEXER_SOURCES
     src/cuems-videoindexer/main.cpp
     src/cuems_videocomposer/cpp/input/VideoFileInput.cpp
     src/cuems_videocomposer/cpp/input/AsyncDecodeQueue.cpp
+    src/cuems_videocomposer/cpp/input/PacketReserve.cpp
     src/cuems_videocomposer/cpp/input/HardwareDecoder.cpp
     src/cuems_videocomposer/cpp/video/FrameBuffer.cpp
     src/cuems_videocomposer/cpp/video/GPUTextureFrameBuffer.cpp
@@ -1095,6 +1097,10 @@ if(BUILD_TESTS)
         src/cuems_videocomposer/cpp/test/TestSharedPromotion.cpp
         src/cuems_videocomposer/cpp/test/TestExportedSurface.cpp
         src/cuems_videocomposer/cpp/test/TestAsyncQueueExport.cpp
+        src/cuems_videocomposer/cpp/test/TestPacketReserve.cpp
+        src/cuems_videocomposer/cpp/test/TestDiskReserve.cpp
+        src/cuems_videocomposer/cpp/test/TestSoftwareReserve.cpp
+        src/cuems_videocomposer/cpp/test/TestDecodeJump.cpp
     )
     
     # C++ implementation files needed by tests
@@ -1122,6 +1128,7 @@ if(BUILD_TESTS)
         src/cuems_videocomposer/cpp/display/CPUImageProcessor.cpp
         src/cuems_videocomposer/cpp/input/VideoFileInput.cpp
         src/cuems_videocomposer/cpp/input/AsyncDecodeQueue.cpp
+        src/cuems_videocomposer/cpp/input/PacketReserve.cpp
         src/cuems_videocomposer/cpp/input/AsyncHapDecoder.cpp
         src/cuems_videocomposer/cpp/input/AsyncVideoLoader.cpp
         src/cuems_videocomposer/cpp/input/HAPVideoInput.cpp

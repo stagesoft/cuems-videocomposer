@@ -25,6 +25,8 @@
 #include "InputSource.h"
 #include "HardwareDecoder.h"
 #include "AsyncDecodeQueue.h"
+#include "DiskReserveLog.h"
+#include "PacketReserve.h"
 #include "RecoveryPolicy.h"
 #include "../guard/HangGuard.h"
 #include "../video/GPUTextureFrameBuffer.h"
@@ -32,6 +34,7 @@
 #include <cuems_mediadecoder/VideoDecoder.h>
 #include <string>
 #include <memory>
+#include <optional>
 #include <cstdint>
 #include <thread>
 #include <mutex>
@@ -135,6 +138,14 @@ public:
      * @param totalFrames total frame count of the loaded video
      */
     void setLoopMode(bool loop, int64_t totalFrames);
+
+    /**
+     * How a software decode reads ahead from the disk. Without a call,
+     * PacketReserve::defaultOptions(). Set it before open().
+     */
+    void setReserveOptions(const PacketReserve::Options& o) { reserveOptions_ = o; }
+
+    PacketReserve::Stats reserveStatsForTesting() const { return reserve_.stats(); }
 
 #ifdef HAVE_VAAPI_INTEROP
     /**
@@ -295,6 +306,12 @@ private:
     void setupDirectSeekMode();      // Setup direct seek mode for intra-frame codecs
     bool seekToFrame(int64_t frameNumber);
     bool seekByTimestamp(int64_t frameNumber);
+
+    // Software decoding reads ahead from the disk (1amfwm7q13a). Playback reads
+    // and seeks go through these two; the index passes stay on mediaReader_.
+    void openReserve();
+    int readPacket(AVPacket* packet);
+    bool seekPackets(int64_t timestamp, int flags);
     int64_t parsePTSFromFrame(AVFrame* frame);
     // `exported`: the decode thread's DRM PRIME export of hwFrame, or null to
     // export it here (1amfwm7gq3x). Must belong to hwFrame (checked by the caller).
@@ -309,6 +326,12 @@ private:
     // Media decoder module
     cuems_mediadecoder::MediaFileReader mediaReader_;
     cuems_mediadecoder::VideoDecoder videoDecoder_;
+
+    // Closed when there is no reserve (hardware, index-only, --disk-reserve=0,
+    // or the second open failed): then mediaReader_ is read, as before.
+    PacketReserve reserve_;
+    DiskReserveLog reserveLog_;
+    std::optional<PacketReserve::Options> reserveOptions_;
     
     // FFmpeg objects (kept for compatibility and advanced operations)
     AVFormatContext* formatCtx_;  // Access via mediaReader_.getFormatContext()
@@ -338,6 +361,7 @@ private:
     int64_t frameCount_;
     int64_t lastDecodedPTS_;
     int64_t lastDecodedFrameNo_;
+    int64_t newestKeyframeSent_ = AV_NOPTS_VALUE;   // to the software decoder, since the last seek
     bool scanComplete_;
     bool byteSeek_;
     bool noIndex_;
