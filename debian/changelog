@@ -1,3 +1,36 @@
+cuems-videocomposer (0.1.2-18) unstable; urgency=medium
+
+  * Fixed: a pause of the disk no longer shows as a hitch on every output
+    (1amfwm7q13a, PR #55). An SSD can leave a read waiting while it tidies
+    up what was written before: 217 ms on an FP530, up to 1.6 s in a disk
+    test on another box. Only some 150 ms of pictures were kept, so it was
+    seen. Each loaded video now keeps up to 3 s of compressed video in
+    memory, read ahead by a thread of its own: H.264 and HEVC by hardware,
+    HAP, and clips decoded by the CPU (ProRes). Measured with the disk
+    stopped on purpose for up to 2.5 s: no stop seen in 40 with four
+    1080p60 videos on an FP530, nor in 40 on an N100; with the reserve off,
+    all 20 seen on each.
+  * New: --disk-reserve=SEC sets it (1amfwm7q13a), 0 to 10, 3 by default;
+    0 turns it off. It takes at most 128 MB for a video and 1/16 of the
+    memory for all of them, so with many videos loaded each one has less
+    than 3 s. The journal says at each load how much a video has, and
+    gives one WARNING if its reading thread cannot be created.
+  * Changed: after a stop longer than the reserve, a video that is behind
+    goes to another keyframe only when that gains more than 15 frames
+    (1amfwm7q13a). Before, it could do so several times in a row and fall
+    behind again each time. After a stop of 5 s the picture freezes and is
+    in step again at most 1.3 s after the disk answers.
+  * Known, not changed by this release: a loop cut before the end of its
+    clip misses 3 refreshes at every wrap, with the reserve on or off
+    (1amfwm7qhcz).
+  * Verified (1amfwm7q13a): 441/441 unit tests on an N97 for this source;
+    rig rows on test3, on the controller of test2 and on another FP530
+    with a trial package without the last commit (the WARNING above).
+    Not for show machines until the round on test2 and test3 and the
+    human test battery. Same version on every box of a cluster.
+
+ -- Ion Reguera <ion@stagelab.coop>  Wed, 30 Dec 2026 14:00:06 +0100
+
 cuems-videocomposer (0.1.2-17) unstable; urgency=medium
 
   * UPGRADE NOTE: a site whose display.conf uses blend= must correct it by
