@@ -74,9 +74,13 @@ struct AsyncDecodeQueueTestAccess {
                        std::shared_ptr<const ExportedSurface> exported) {
         QF qf;
         qf.frameNumber = number;
+        qf.from = number;   // as both decode paths write it (1amfwm7qc44)
         qf.frame = frame;
         qf.ready = true;
         qf.exported = std::move(exported);
+        // Each entry stands alone, as after a seek: entries put in by hand are
+        // not consecutive pictures of one file.
+        q.previous_ = -1;
         q.insertSorted(std::move(qf));
     }
 
