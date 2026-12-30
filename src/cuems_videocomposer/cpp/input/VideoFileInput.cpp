@@ -20,6 +20,7 @@
  */
 
 #include "VideoFileInput.h"
+#include "PictureTimes.h"
 #include "AsyncWaitPolicy.h"
 #include "SwsColor.h"
 #include "../../ffcompat.h"
@@ -407,6 +408,12 @@ bool VideoFileInput::open(const std::string& source) {
             ready_ = false;
             return false;
         }
+    }
+
+    // After saveCachedIndex(): the index on disk stays one entry for each packet.
+    if (!noIndex_) mapIndexToMoments();
+    if (variableRate_ && !asyncDecodeQueue_) {   // the queue says it for itself, at its first hole
+        LOG_INFO << "variable frame rate: shown by time: " << source;
     }
 
     openReserve();
@@ -1081,6 +1088,95 @@ void VideoFileInput::setupDirectSeekMode() {
     byteSeek_ = false;  // Use timestamp seeking
 }
 
+// The layer asks for number n, which is the moment n / nominal rate. In a
+// constant file that is the n-th picture, and the index has it at entry n. A
+// file of variable rate has pictures missing: there entry n becomes the last
+// picture whose time has come, so that readFrame() always looks for one that
+// the file has (1amfwm7qc44). A constant file keeps its index as it is; when
+// its sound is longer than its video, the numbers after the last picture are
+// that picture.
+void VideoFileInput::mapIndexToMoments() {
+    variableRate_ = repeatsPictures_ = loggedPictureMissing_ = false;
+    AVStream* s = mediaReader_.getStream(videoStream_);
+    if (!s || !frameIndex_ || frameCount_ < 2 || frameInfo_.framerate <= 0) {
+        return;
+    }
+
+    struct Picture { int64_t pts, seekpts, seekpos; };
+    std::vector<Picture> pictures;
+
+    bool everyOneAKeyframe = true;
+    for (int64_t i = 0; i < frameCount_ && everyOneAKeyframe; ++i) {
+        everyOneAKeyframe = frameIndex_[i].key != 0;
+    }
+    if (everyOneAKeyframe) {
+        // Then the index may hold calculated times (setupDirectSeekMode, and the
+        // 500 keyframes of indexFrames). The real ones are in the container.
+        const std::vector<int64_t> times = picturetimes::listed(formatCtx_, videoStream_);
+        const int64_t shift = times.empty() || isIntraFrameCodec() ? 0 : frameIndex_[0].pkt_pts - times[0];
+        for (int64_t t : times) pictures.push_back({t + shift, t + shift, -1});
+    }
+    if (pictures.empty()) {
+        std::vector<const FrameIndex*> shown;
+        for (int64_t i = 0; i < frameCount_; ++i) shown.push_back(&frameIndex_[i]);
+        std::stable_sort(shown.begin(), shown.end(),
+                         [](const FrameIndex* a, const FrameIndex* b) { return a->pkt_pts < b->pkt_pts; });
+        // Decoded from the last keyframe shown before it: pictures shown before a
+        // keyframe but stored after it may need the one before.
+        const FrameIndex* key = shown[0];
+        for (const FrameIndex* f : shown) {
+            if (f->key) key = f;
+            pictures.push_back({f->pkt_pts, key->pkt_pts, key->frame_pos});
+        }
+    }
+
+    std::vector<int64_t> times;
+    for (const Picture& p : pictures) times.push_back(p.pts);
+    const bool constant = picturetimes::constant(times, s->time_base, frameInfo_.framerate);
+    const auto numberOf = [&](size_t i) {
+        return picturetimes::numberOf(times[i], times[0], s->time_base, frameInfo_.framerate);
+    };
+    const int64_t total = std::max(frameInfo_.totalFrames, numberOf(times.size() - 1) + 1);
+    if (constant && total == static_cast<int64_t>(times.size())) {
+        return;
+    }
+    if (useAsyncDecode_) {   // the queue finds the pictures by itself, only the length is needed
+        frameInfo_.totalFrames = total;
+        return;
+    }
+    // A nominal rate can be absurd (90000 when FFmpeg finds none), and this list
+    // has an entry for each number: 2 million are 9 h at 60 fps, and 128 MB.
+    constexpr int64_t MOST = 2000000;
+    auto* moments = total <= MOST ? static_cast<FrameIndex*>(calloc(total, sizeof(FrameIndex))) : nullptr;
+    if (!moments) {
+        LOG_WARNING << "variable frame rate: not shown by time, it would need " << total << " entries at "
+                    << frameInfo_.framerate << " fps: " << currentFile_;
+        return;
+    }
+    size_t k = 0;
+    for (int64_t n = 0; n < total; ++n) {
+        while (k + 1 < pictures.size() && numberOf(k + 1) <= n) ++k;
+        const Picture& p = pictures[k];
+        FrameIndex& m = moments[n];
+        if (constant && n < std::min<int64_t>(frameCount_, times.size())) {
+            m = frameIndex_[n];
+            continue;
+        }
+        m.key = p.seekpts == p.pts ? 1 : 0;
+        m.pkt_pts = m.frame_pts = p.pts;
+        m.pkt_pos = m.frame_pos = -1;
+        m.timestamp = std::max<int64_t>(0, times[0] + av_rescale_q(n, frameRateQ_, s->time_base));
+        m.seekpts = p.seekpts;
+        m.seekpos = p.seekpos;
+    }
+    free(frameIndex_);
+    frameIndex_ = moments;
+    frameCount_ = total;
+    frameInfo_.totalFrames = total;
+    variableRate_ = !constant;
+    repeatsPictures_ = true;
+}
+
 bool VideoFileInput::indexFrames() {
     // Check if codec is intra-frame only (all keyframes)
     // These codecs don't need the expensive 3-pass indexing
@@ -1526,6 +1622,11 @@ bool VideoFileInput::readFrame(int64_t frameNumber, FrameBuffer& buffer) {
     // QUICK WIN #1: Early return for same frame (xjadeo: if (!force_update && dispFrame == timestamp) return;)
     // If same frame is requested and we have valid decoded data, just re-run color conversion
     // This skips the expensive decode loop but still handles different output buffers
+    // In a file of variable rate the next number can be the same picture.
+    if (repeatsPictures_ && currentFrame_ >= 0 && frameNumber >= 0 && frameNumber < frameCount_ &&
+        lastDecodedFrameNo_ >= 0 && lastDecodedPTS_ == frameIndex_[frameNumber].frame_pts && swsCtx_) {
+        currentFrame_ = lastDecodedFrameNo_ = frameNumber;
+    }
     if (currentFrame_ == frameNumber && frame_ && frame_->data[0]) {
         // Same frame requested - frame_ still has decoded YUV data
         // Just re-run color conversion to output buffer (much faster than re-decoding)
@@ -1768,6 +1869,13 @@ bool VideoFileInput::readFrame(int64_t frameNumber, FrameBuffer& buffer) {
 #endif
 
     if (!frameFinished) {
+        if (isIntraFrameCodec() && !repeatsPictures_ && !loggedPictureMissing_ && targetTimestamp >= 0 &&
+            lastDecodedPTS_ > targetTimestamp + oneFrame) {
+            // An MKV of an intra codec: its real times are not known at open.
+            loggedPictureMissing_ = true;
+            LOG_WARNING << "variable frame rate: not supported for this codec in this container, pictures will be missing: "
+                        << currentFile_;
+        }
         // Log detailed error information for debugging format-specific issues
         if (targetTimestamp >= 0) {
             LOG_WARNING << "Failed to decode target frame " << frameNumber 

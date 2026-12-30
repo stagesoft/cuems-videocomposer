@@ -304,6 +304,9 @@ public:
     PacketReserve::Stats reserveStatsForTesting() const { return reserve_.stats(); }
     /** Behind by more than FORWARD_JUMP_THRESHOLD: times it jumped, and times it went on decoding. Since open(). */
     std::pair<int, int> forwardJumpsForTesting() const { return {forwardJumps_.load(), decodedOn_.load()}; }
+    /** Seeks of the file since open(): asked for, or made by the queue itself. A loop makes none. */
+    int seeksForTesting() const { return seeks_.load(); }
+    bool variableForTesting() const { return variable_; }   // with the decode thread at rest
 #endif
 
     /**
@@ -389,6 +392,15 @@ private:
     // Decoded frame in queue
     struct QueuedFrame {
         int64_t frameNumber;
+        // The numbers this picture answers for: from its own time to the next
+        // picture of the file (1amfwm7qc44). `until` is written when that next
+        // picture comes, with no seek in between; -1 = not known, and then only
+        // its own number is sure. In a constant file: from == until == frameNumber.
+        int64_t from = -1;
+        int64_t until = -1;
+        // Older than the trim window, held only because its `until` is not known
+        // yet. Never given as "the closest earlier one".
+        bool held = false;
         AVFrame* frame;  // Owned by this struct
         bool ready;
         // The frame's DRM PRIME export, or null (1amfwm7gq3x). It belongs to
@@ -397,6 +409,7 @@ private:
         std::shared_ptr<const ExportedSurface> exported;
 
         QueuedFrame() : frameNumber(-1), frame(nullptr), ready(false) {}
+        bool answers(int64_t n) const { return ready && (n == frameNumber || (n >= from && n <= until)); }
         ~QueuedFrame() {
             if (frame) {
                 av_frame_free(&frame);
@@ -405,7 +418,8 @@ private:
         
         // Move-only
         QueuedFrame(QueuedFrame&& other) noexcept 
-            : frameNumber(other.frameNumber), frame(other.frame), ready(other.ready),
+            : frameNumber(other.frameNumber), from(other.from), until(other.until), held(other.held),
+              frame(other.frame), ready(other.ready),
               exported(std::move(other.exported)) {
             other.frame = nullptr;
         }
@@ -413,6 +427,9 @@ private:
             if (this != &other) {
                 if (frame) av_frame_free(&frame);
                 frameNumber = other.frameNumber;
+                from = other.from;
+                until = other.until;
+                held = other.held;
                 frame = other.frame;
                 ready = other.ready;
                 exported = std::move(other.exported);
@@ -435,6 +452,29 @@ private:
     // Queue a decoded entry in frame order. An entry with the same number is
     // replaced, frame and export together. Takes queueMutex_.
     void insertSorted(QueuedFrame&& qf);
+
+    // ---- Pictures by their time (1amfwm7qc44, plan cuems-RELATIONS
+    // Plans/2026-12-28-vc-variable-rate-1amfwm7qc44.md) ----
+    // The entry for a number, or for the same number of the next pass of a
+    // loop; null when none is sure. With queueMutex_ held.
+    const QueuedFrame* find(int64_t frameNumber) const;
+    // The last picture of the file is in: it answers up to `until`. Takes queueMutex_.
+    void closeLast(int64_t until);
+    // After a seek: is the first picture too late for the number asked for?
+    // Then the demuxer is one keyframe further back, and that picture is not queued.
+    bool landedLate(int64_t number);
+    void noteLanding(int64_t frameNumber);
+    int64_t jumpThreshold() const;
+    // The number of the last picture queued since the last seek, -1 = none. Under queueMutex_.
+    int64_t previous_ = -1;
+    // Decode thread only, from here on.
+    int64_t landing_ = 0;                  // the number the last seek was for, until its first picture is out; then -1
+    bool landed_ = false;                  // the first packet after that seek was read
+    int64_t landedDts_ = AV_NOPTS_VALUE;   // its decode time, when it is a keyframe
+    int64_t landedBefore_ = INT64_MAX;     // where landedLate() went back to; each time it must be earlier
+    bool atStart_ = true;                  // that seek went to the start of the file
+    bool variable_ = false;                // this file is of variable rate: from its list at open, or a hole was seen
+    bool loggedHole_ = false;
 
     // The decode thread's export of a frame it is about to queue (1amfwm7gq3x).
     // Outside queueMutex_. Null when not exported.
@@ -555,6 +595,7 @@ private:
     KeyframeIndex keyframes_;            // written by open() before the thread starts, then read only
     std::atomic<int> forwardJumps_{0};
     std::atomic<int> decodedOn_{0};
+    std::atomic<int> seeks_{0};
     std::deque<QueuedFrame> frameQueue_;
     mutable std::mutex queueMutex_;
     std::condition_variable queueCond_;

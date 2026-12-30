@@ -26,6 +26,7 @@
  */
 
 #include "AsyncDecodeQueue.h"
+#include "PictureTimes.h"
 #include "../guard/SaturationSignals.h"
 #include "../utils/ExitReporter.h"
 #include "../utils/Logger.h"
@@ -118,6 +119,10 @@ bool AsyncDecodeQueue::open(const std::string& filename, AVBufferRef* hwDeviceCt
     totalFrames_ = 0;
     forwardJumps_ = 0;
     decodedOn_ = 0;
+    seeks_ = 0;
+    previous_ = -1;
+    noteLanding(0);
+    variable_ = loggedHole_ = false;
 
     // Open format context
     formatCtx_ = nullptr;
@@ -275,17 +280,23 @@ bool AsyncDecodeQueue::open(const std::string& filename, AVBufferRef* hwDeviceCt
     height_ = codecCtx_->height;
     timeBase_ = stream->time_base;
     
-    // Calculate framerate
-    if (stream->avg_frame_rate.num > 0 && stream->avg_frame_rate.den > 0) {
-        frameRateQ_ = stream->avg_frame_rate;
-        framerate_ = av_q2d(stream->avg_frame_rate);
-    } else if (stream->r_frame_rate.num > 0 && stream->r_frame_rate.den > 0) {
+    // Calculate framerate. The nominal one first: the layer asks for numbers of
+    // that rate (VideoFileInput), and in a file of variable rate the average is
+    // another one (1amfwm7qc44).
+    if (stream->r_frame_rate.num > 0 && stream->r_frame_rate.den > 0) {
         frameRateQ_ = stream->r_frame_rate;
         framerate_ = av_q2d(stream->r_frame_rate);
+    } else if (stream->avg_frame_rate.num > 0 && stream->avg_frame_rate.den > 0) {
+        frameRateQ_ = stream->avg_frame_rate;
+        framerate_ = av_q2d(stream->avg_frame_rate);
     } else {
         frameRateQ_ = {25, 1};
         framerate_ = 25.0;
     }
+    // The list has decode times here; those have the same holes. For a container
+    // without a whole list, the first hole that is decoded tells.
+    const std::vector<int64_t> listed = picturetimes::listed(formatCtx_, videoStream_);
+    variable_ = !listed.empty() && !picturetimes::constant(listed, stream->time_base, framerate_);
     
     // Calculate frame count
     if (stream->nb_frames > 0) {
@@ -410,6 +421,22 @@ AVFrame* AsyncDecodeQueue::borrowFrame(const QueuedFrame* src) {
     return borrowedFrame_;
 }
 
+const AsyncDecodeQueue::QueuedFrame* AsyncDecodeQueue::find(int64_t frameNumber) const {
+    for (const auto& qf : frameQueue_) {
+        if (qf.answers(frameNumber)) return &qf;
+    }
+    // Virtual frames (pre-buffered loop start: stored as totalFrames_ + realFrame)
+    const int64_t tf = totalFrames_.load();
+    if (tf > 0) {
+        for (const auto& qf : frameQueue_) {
+            // Only a picture of the next pass: the last one of the file answers
+            // for every number after it when there is no loop.
+            if (qf.from >= tf && qf.answers(tf + frameNumber)) return &qf;
+        }
+    }
+    return nullptr;
+}
+
 AVFrame* AsyncDecodeQueue::getFrame(int64_t frameNumber, int64_t& returnedFrame, int maxWaitMs) {
     std::unique_lock<std::mutex> lock(queueMutex_);
     returnedFrame = -1;
@@ -418,25 +445,11 @@ AVFrame* AsyncDecodeQueue::getFrame(int64_t frameNumber, int64_t& returnedFrame,
     targetFrame_ = frameNumber;
 
     // Look for frame in queue
-    int64_t tf = totalFrames_.load();
-    for (auto& qf : frameQueue_) {
-        if (qf.frameNumber == frameNumber && qf.ready) {
-            AVFrame* hit = borrowFrame(&qf);
-            returnedFrame = hit ? frameNumber : -1;
-            return hit;
-        }
-    }
-
-    // Also check for virtual frames (pre-buffered loop start: stored as totalFrames_ + realFrame)
-    if (tf > 0) {
-        int64_t virtualNum = tf + frameNumber;
-        for (auto& qf : frameQueue_) {
-            if (qf.frameNumber == virtualNum && qf.ready) {
-                AVFrame* hit = borrowFrame(&qf);
-                returnedFrame = hit ? frameNumber : -1;
-                return hit;
-            }
-        }
+    const int64_t tf = totalFrames_.load();
+    if (const QueuedFrame* qf = find(frameNumber)) {
+        AVFrame* hit = borrowFrame(qf);
+        returnedFrame = hit ? frameNumber : -1;
+        return hit;
     }
 
     // Frame not ready - wait if requested
@@ -450,24 +463,11 @@ AVFrame* AsyncDecodeQueue::getFrame(int64_t frameNumber, int64_t& returnedFrame,
             // Wait for frame
             queueCond_.wait_for(lock, std::chrono::milliseconds(1));
 
-            // Check again (exact match)
-            for (auto& qf : frameQueue_) {
-                if (qf.frameNumber == frameNumber && qf.ready) {
-                    AVFrame* hit = borrowFrame(&qf);
-                    returnedFrame = hit ? frameNumber : -1;
-                    return hit;
-                }
-            }
-            // Also check virtual match
-            if (tf > 0) {
-                int64_t virtualNum = tf + frameNumber;
-                for (auto& qf : frameQueue_) {
-                    if (qf.frameNumber == virtualNum && qf.ready) {
-                        AVFrame* hit = borrowFrame(&qf);
-                        returnedFrame = hit ? frameNumber : -1;
-                        return hit;
-                    }
-                }
+            // Check again
+            if (const QueuedFrame* qf = find(frameNumber)) {
+                AVFrame* hit = borrowFrame(qf);
+                returnedFrame = hit ? frameNumber : -1;
+                return hit;
             }
         }
     }
@@ -478,7 +478,7 @@ AVFrame* AsyncDecodeQueue::getFrame(int64_t frameNumber, int64_t& returnedFrame,
     int64_t closestDiff = INT64_MAX;
 
     for (auto& qf : frameQueue_) {
-        if (qf.ready && qf.frameNumber <= frameNumber) {
+        if (qf.ready && !qf.held && qf.frameNumber <= frameNumber) {
             int64_t diff = frameNumber - qf.frameNumber;
             if (diff < closestDiff) {
                 closestDiff = diff;
@@ -520,7 +520,7 @@ void AsyncDecodeQueue::seek(int64_t frameNumber) {
 bool AsyncDecodeQueue::hasFrame(int64_t frameNumber) const {
     std::lock_guard<std::mutex> lock(queueMutex_);
     for (const auto& qf : frameQueue_) {
-        if (qf.frameNumber == frameNumber && qf.ready) {
+        if (qf.answers(frameNumber)) {
             return true;
         }
     }
@@ -586,6 +586,9 @@ void AsyncDecodeQueue::decodeThreadFunc() {
             // iterations. seekGoal_ suppresses the forward-jump check
             // during that climb (see the check below).
             seekGoal_ = seekFrame;
+            noteLanding(seekFrame);
+            std::lock_guard<std::mutex> lock(queueMutex_);
+            previous_ = -1;
         }
         
         // Detect backward jump (e.g. cue loop): if the oldest queued frame is more than
@@ -604,7 +607,7 @@ void AsyncDecodeQueue::decodeThreadFunc() {
             int64_t tf = totalFrames_.load();
 
             if (!frameQueue_.empty()) {
-                int64_t oldest = frameQueue_.front().frameNumber;
+                int64_t oldest = frameQueue_.front().from;
 
                 if (oldest > current + static_cast<int64_t>(MAX_QUEUE_SIZE)) {
                     // Check if the queue contains virtual pre-buffered frames
@@ -615,7 +618,7 @@ void AsyncDecodeQueue::decodeThreadFunc() {
                         }
                     }
 
-                    if (hasVirtual && tf > 0 && current < static_cast<int64_t>(MAX_QUEUE_SIZE) * 2) {
+                    if (hasVirtual && tf > 0 && current < std::max(static_cast<int64_t>(MAX_QUEUE_SIZE) * 2, jumpThreshold())) {
                         // Loop boundary: target has wrapped to near 0 and we have
                         // pre-buffered virtual frames. Convert them to real in-place
                         // so frame 0 is immediately available without a seek.
@@ -627,8 +630,14 @@ void AsyncDecodeQueue::decodeThreadFunc() {
                         for (auto& qf : frameQueue_) {
                             if (qf.frameNumber >= tf) {
                                 qf.frameNumber -= tf;
+                                qf.from -= tf;
+                                if (qf.until >= 0) qf.until -= tf;
                             }
                         }
+                        // Not when the end was not reached yet: a file that does not
+                        // start at 0 s has real numbers past totalFrames_, and what
+                        // comes next is not the next picture of these.
+                        previous_ = virtualOffset_.load() > 0 && previous_ >= tf ? previous_ - tf : -1;
                         virtualOffset_ = 0;
                         seekGoal_ = -1;   // a goal of the last pass means nothing in this one
                         if (!frameQueue_.empty()) {
@@ -688,9 +697,10 @@ void AsyncDecodeQueue::decodeThreadFunc() {
 
             if (lastDecodedFrame_.load() >= 0 &&
                 virtualOffset_.load() == 0 &&
+                !eofReached_ &&   // the last picture is in, there is nothing to gain
                 !inPostSeekCatchUp &&
-                current > lastDecodedFrame_.load() + FORWARD_JUMP_THRESHOLD) {
-                if (keyframes_.jumpGains(lastDecodedFrame_.load(), current, FORWARD_JUMP_THRESHOLD)) {
+                current > lastDecodedFrame_.load() + jumpThreshold()) {
+                if (keyframes_.jumpGains(lastDecodedFrame_.load(), current, jumpThreshold())) {
                     LOG_INFO << "AsyncDecodeQueue: Forward jump detected (target=" << current
                              << ", lastDecoded=" << lastDecodedFrame_.load() << ") - clearing and seeking";
                     ++forwardJumps_;
@@ -716,12 +726,18 @@ void AsyncDecodeQueue::decodeThreadFunc() {
         
         // Get queue state
         size_t queueSize;
+        size_t ahead = 0;
+        bool startsLate = false;   // the first picture of the file is there, for numbers before its own
         int64_t newestInQueue = -1;
         {
             std::lock_guard<std::mutex> lock(queueMutex_);
             queueSize = frameQueue_.size();
             if (!frameQueue_.empty()) {
                 newestInQueue = frameQueue_.back().frameNumber;
+            }
+            for (const auto& qf : frameQueue_) {
+                if (qf.frameNumber > target) ++ahead;
+                if (qf.from < qf.frameNumber) startsLate = true;
             }
         }
         
@@ -737,6 +753,11 @@ void AsyncDecodeQueue::decodeThreadFunc() {
             if (newestInQueue < 0) {
                 shouldDecode = true;
             } else if (newestInQueue < target + static_cast<int64_t>(fillDepth_.load())) {
+                shouldDecode = true;
+            } else if ((variable_ || startsLate) && ahead < 2 && virtualOffset_.load() == 0) {
+                // Up to where a picture is right is known with the next one.
+                // Between holes, or with a nominal rate far above the real one,
+                // that many numbers are less than one picture (1amfwm7qc44).
                 shouldDecode = true;
             }
         }
@@ -760,13 +781,16 @@ void AsyncDecodeQueue::decodeThreadFunc() {
             int64_t tf = totalFrames_.load();
 
             while (!frameQueue_.empty()) {
-                int64_t fn = frameQueue_.front().frameNumber;
-                if (tf > 0 && fn >= tf) break;
-                if (fn < current - 2) {
-                    frameQueue_.pop_front();
-                } else {
+                QueuedFrame& front = frameQueue_.front();
+                if (tf > 0 && front.frameNumber >= tf) break;
+                const int64_t last = std::max(front.until, front.frameNumber);
+                if (last >= current - 2) break;
+                if (front.until < 0 && front.frameNumber == previous_) {
+                    // The next picture may show that this one is still right.
+                    front.held = true;
                     break;
                 }
+                frameQueue_.pop_front();
             }
         }
     }
@@ -915,6 +939,13 @@ bool AsyncDecodeQueue::decodeNextFrame() {
                         drainFrameNum = lastReal + 1;
                     }
 
+                    if (landedLate(drainFrameNum)) {
+                        av_packet_free(&packet);
+                        return true;
+                    }
+                    const bool firstOfFile = landing_ >= 0 && atStart_;
+                    landing_ = -1;
+
                     // Apply virtual offset (should be 0 at end-of-file)
                     int64_t voff = virtualOffset_.load();
                     if (voff > 0) drainFrameNum += voff;
@@ -936,6 +967,7 @@ bool AsyncDecodeQueue::decodeNextFrame() {
                     // Queue the drained frame
                     QueuedFrame qf;
                     qf.frameNumber = drainFrameNum;
+                    qf.from = firstOfFile ? std::min(drainFrameNum, voff) : drainFrameNum;
                     qf.frame = av_frame_alloc();
                     if (qf.frame) {
                         av_frame_move_ref(qf.frame, decodeFrame_);
@@ -958,7 +990,9 @@ bool AsyncDecodeQueue::decodeNextFrame() {
                 if (loopMode_ && totalFrames_ > 0) {
                     // Loop mode: seek to start and pre-buffer frames with virtual numbers
                     // With a reserve the start is in hand already.
+                    closeLast(totalFrames_.load() - 1);
                     reserve_.seek(0, AVSEEK_FLAG_BACKWARD, videoStream_);
+                    noteLanding(0);
                     lastDecodedFrame_ = -1;
                     virtualOffset_ = totalFrames_.load();
                     LOG_INFO << "AsyncDecodeQueue: EOF in loop mode, pre-buffering start frames (virtualOffset="
@@ -967,6 +1001,7 @@ bool AsyncDecodeQueue::decodeNextFrame() {
                 } else {
                     // Non-loop mode: stop decoding and hold last frames.
                     // Clean end of stream, not a fault - do NOT count it.
+                    closeLast(INT64_MAX);
                     eofReached_ = true;
                     LOG_INFO << "AsyncDecodeQueue: EOF reached, stopping decode (non-loop)";
                     av_packet_free(&packet);
@@ -989,6 +1024,14 @@ bool AsyncDecodeQueue::decodeNextFrame() {
             continue;
         }
         
+        if (!landed_) {
+            // A demuxer without an index (MPEG-TS) does not land on keyframes:
+            // going back from there would be packet by packet, so it is not done.
+            landed_ = true;
+            landedDts_ = !(packet->flags & AV_PKT_FLAG_KEY) ? AV_NOPTS_VALUE
+                         : packet->dts != AV_NOPTS_VALUE    ? packet->dts : packet->pts;
+        }
+
         // Send to decoder
         ret = avcodec_send_packet(codecCtx_, packet);
         av_packet_unref(packet);
@@ -1029,6 +1072,13 @@ bool AsyncDecodeQueue::decodeNextFrame() {
         frameNum = lastReal + 1;
     }
 
+    if (landedLate(frameNum)) {
+        return true;
+    }
+    // The first picture of the file answers for the numbers before it.
+    const bool firstOfFile = landing_ >= 0 && atStart_;
+    landing_ = -1;
+
     // Apply virtual offset for loop pre-buffering
     int64_t voff = virtualOffset_.load();
     if (voff > 0) {
@@ -1059,6 +1109,7 @@ bool AsyncDecodeQueue::decodeNextFrame() {
     // Create queue entry
     QueuedFrame qf;
     qf.frameNumber = frameNum;
+    qf.from = firstOfFile ? std::min(frameNum, voff) : frameNum;
     qf.frame = av_frame_alloc();
     if (!qf.frame) {
         recordDecodeError(AVERROR(ENOMEM), "av_frame_alloc");
@@ -1093,14 +1144,75 @@ bool AsyncDecodeQueue::decodeNextFrame() {
     return true;
 }
 
+int64_t AsyncDecodeQueue::jumpThreshold() const {
+    // The nominal rate of a file of variable rate can be 1000 and more: then
+    // these numbers are the quarter of a second that they are at 60 fps.
+    return variable_ ? std::max(FORWARD_JUMP_THRESHOLD, static_cast<int64_t>(framerate_ / 4)) : FORWARD_JUMP_THRESHOLD;
+}
+
+void AsyncDecodeQueue::noteLanding(int64_t frameNumber) {
+    landing_ = std::max<int64_t>(0, frameNumber);
+    landed_ = false;
+    landedDts_ = AV_NOPTS_VALUE;
+    landedBefore_ = INT64_MAX;
+    atStart_ = frameNumber <= 0;
+}
+
+bool AsyncDecodeQueue::landedLate(int64_t number) {
+    // The container looks for the keyframe by decode time. Before a hole, that
+    // keyframe can be shown long after the number asked for, and then the
+    // picture of that moment is before it. In a constant file it is late by the
+    // reordering at most (MPEG-4: and one more): that is played on, as always,
+    // it is over sooner than decoding a whole group of pictures.
+    if (landing_ < 0 || atStart_ || landedDts_ == AV_NOPTS_VALUE) return false;
+    if (number <= landing_ + (variable_ ? 0 : codecCtx_->has_b_frames + 1)) return false;
+    // Each step goes to an earlier keyframe, so this ends; at the first one, or
+    // where the container cannot go back, the start of the file is the answer.
+    const int64_t goal = landing_, back = landedDts_ - 1;
+    const bool stuck = back >= landedBefore_;
+    noteLanding(goal);
+    landedBefore_ = back;
+    ++seeks_;
+    if (stuck || reserve_.seek(back, AVSEEK_FLAG_BACKWARD, videoStream_) < 0) {
+        reserve_.seek(0, AVSEEK_FLAG_BACKWARD, videoStream_);
+        atStart_ = true;
+    }
+    avcodec_flush_buffers(codecCtx_);
+    av_frame_unref(decodeFrame_);
+    return true;
+}
+
+void AsyncDecodeQueue::closeLast(int64_t until) {
+    std::lock_guard<std::mutex> lock(queueMutex_);
+    for (auto& e : frameQueue_) {
+        // INT64_MAX: this end was reached before, without the loop.
+        if (e.frameNumber == previous_ || e.until == INT64_MAX) e.until = std::max(until, e.frameNumber);
+    }
+    previous_ = -1;
+}
+
 void AsyncDecodeQueue::insertSorted(QueuedFrame&& qf) {
     // One copy of the sorted, deduplicated insert for the drain path and the
     // normal path (they used to be two copies, 1amfwm7gq3x).
     std::lock_guard<std::mutex> lock(queueMutex_);
+    if (previous_ >= 0 && qf.frameNumber > previous_) {
+        // The next picture of the file: now it is known up to where the last one
+        // is right. Without the entry (trimmed already) nobody needs to know.
+        for (auto& e : frameQueue_) {
+            if (e.frameNumber == previous_) e.until = qf.from - 1;
+        }
+        if (!loggedHole_ && qf.from > previous_ + 1) {
+            variable_ = loggedHole_ = true;
+            LOG_INFO << "variable frame rate: shown by time: " << filename_ << " (no picture for "
+                     << (qf.from - previous_ - 1) << " numbers of " << framerate_ << " fps, after " << previous_ << ")";
+        }
+    }
+    previous_ = qf.frameNumber;
     for (auto it = frameQueue_.begin(); it != frameQueue_.end(); ++it) {
         if (it->frameNumber == qf.frameNumber) {
             // Duplicate: the newer decode replaces the entry, frame and export
             // together - the old export belongs to the old frame.
+            qf.from = std::min(qf.from, it->from);
             *it = std::move(qf);
             return;
         }
@@ -1273,6 +1385,8 @@ bool AsyncDecodeQueue::seekInternal(int64_t frameNumber) {
         return false;
     }
     
+    ++seeks_;
+
     // Calculate timestamp
     int64_t timestamp = av_rescale_q(frameNumber, av_inv_q(frameRateQ_), timeBase_);
     
