@@ -63,6 +63,7 @@ public:
         size_t minPackets = 8;                     ///< kept in hand whatever the limits say
         size_t maxPackets = 1000;                  ///< bounds a very short clip in a loop
         Io io;                                     ///< empty: av_read_frame / av_seek_frame
+        std::function<void()> beforeThread;        ///< for tests: throws std::system_error as std::thread would
     };
 
     struct Stats {
@@ -75,6 +76,8 @@ public:
                                                    ///< seek that went to the file or a wait counted below
         int waits = 0;                             ///< times it was used up and readPacket() waited for the disk
         double lastWaitMs = 0.0;                   ///< how long, the last of those times
+        bool noThread = false;                     ///< a reserve was asked for, but its thread could not be created:
+                                                   ///< the file is read as with seconds = 0
     };
 
     PacketReserve();

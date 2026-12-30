@@ -33,8 +33,8 @@ namespace videocomposer {
 
 /**
  * The journal lines of one PacketReserve (1amfwm7q13a): how much it holds once
- * it is full, that the disk has paused, and that the pause was longer than the
- * reserve. The decode thread that reads from the reserve calls tick() on every
+ * it is full, that the disk has paused, that the pause was longer than the
+ * reserve, and that there is no reserve for want of a thread. The decode thread that reads from the reserve calls tick() on every
  * turn of its loop.
  */
 class DiskReserveLog {
@@ -50,6 +50,11 @@ public:
 
     /** At most one line for each call: what is left comes with the next ones. */
     Line next(const PacketReserve::Stats& s, Clock::time_point now) {
+        if (s.noThread) {
+            if (noThreadSaid_) return {};
+            noThreadSaid_ = true;
+            return {Level::Warning, "none, its thread could not be created: a pause of the disk can be seen"};
+        }
         if (s.waits != waitsSaid_) {
             waitsSaid_ = s.waits;
             return {Level::Warning, format("used up, the decoder waited %.0f ms for the disk", s.lastWaitMs)};
@@ -87,6 +92,7 @@ private:
         return text;
     }
 
+    bool noThreadSaid_ = false;
     bool fullSaid_ = false;
     bool pauseSaid_ = false;
     Clock::time_point pauseSaidAt_{};

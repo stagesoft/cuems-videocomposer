@@ -34,6 +34,7 @@
 #include <memory>
 #include <random>
 #include <string>
+#include <system_error>
 #include <thread>
 #include <unistd.h>
 #include <vector>
@@ -228,6 +229,44 @@ REGISTER_TEST(PacketReserve_ReadsTheSameToTheEnd) {
             TEST_ASSERT_EQ(r.read(k), AVERROR_EOF);   // and again
         }
     }
+    return true;
+}
+
+// No thread to be had (the limit of threads of the process or of the unit): the
+// file reads and seeks as with seconds = 0, it says so, and it takes no part of
+// the total from the others.
+REGISTER_TEST(PacketReserve_WithoutItsThreadReadsPlainly) {
+    NEED_CLIPS();
+    const std::string path = Clips::get().path("h264.mp4");
+    const auto all = plainRead(path);
+    Reserved other;
+    TEST_ASSERT(other.open(path));
+    const size_t part = other.r.stats().limitBytes;
+    PacketReserve::Options o;
+    o.beforeThread = [] { throw std::system_error(std::make_error_code(std::errc::resource_unavailable_try_again)); };
+    Reserved r;
+    TEST_ASSERT(r.open(path, o));
+    TEST_ASSERT(r.r.stats().noThread);
+    TEST_ASSERT(!other.r.stats().noThread);
+    TEST_ASSERT_EQ(other.r.stats().limitBytes, part);
+    size_t n = 0;
+    int others = 0;
+    while (r.r.readPacket(r.p) >= 0) {
+        if (r.p->stream_index != r.stream) ++others;
+        else TEST_ASSERT(n < all.size() && describe(*r.p).same(all[n++]));
+        av_packet_unref(r.p);
+    }
+    TEST_ASSERT_EQ(n, all.size());
+    TEST_ASSERT(others > 0);                    // plain FFmpeg: the sound comes too, as with 0
+    TEST_ASSERT(r.r.seek(all[90].pts, AVSEEK_FLAG_BACKWARD, r.stream) >= 0);
+    TEST_ASSERT_EQ(r.r.stats().packets, size_t(0));
+    r.r.close();
+    TEST_ASSERT_EQ(r.closed->load(), 1);        // at once, by close()
+    // the next file gets its thread again
+    Reserved again;
+    TEST_ASSERT(again.open(path));
+    TEST_ASSERT(!again.r.stats().noThread);
+    TEST_ASSERT(again.settle());
     return true;
 }
 
